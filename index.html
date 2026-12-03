@@ -43,22 +43,30 @@
 }
 body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
 
+/* ─── MOTION RULES ───
+   Entrances start at scale .97 + opacity 0. Buttons sink to .97 while pressed (the 'scale'
+   property, so it stacks with any hover transform; rules below that set their own transition
+   list keep 'scale 150ms ease-out' in it). Anything that moves uses transform, never top/left.
+   height:auto can animate, for the bits that open like accordions. */
+:root{interpolate-size:allow-keywords}
+button,.btn,[role="button"]{transition:scale 150ms ease-out}
+:is(button,.btn,[role="button"]):active:not(:disabled):not([aria-disabled="true"]){scale:.97}
+@keyframes fieldShake{
+  0%{transform:translateX(0)} 17%{transform:translateX(-10px)} 33%{transform:translateX(10px)}
+  50%{transform:translateX(-6px)} 67%{transform:translateX(6px)} 83%{transform:translateX(-3px)} 100%{transform:translateX(0)}
+}
+
 /* ─── CREATIVE UI ANIMATIONS ─── */
 @keyframes popIn {
-  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  from { opacity: 0; transform: scale(0.97); }
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-6px); }
-  75% { transform: translateX(6px); }
-}
 @keyframes sectionEntrance {
-  from { opacity: 0; transform: scale(0.9) translateX(-20px); }
+  from { opacity: 0; transform: scale(0.97); }
   to { opacity: 1; transform: scale(1) translateX(0); }
 }
 @keyframes songOpen {
-  from { opacity: 0; transform: scale(0.985) translateY(14px); }
+  from { opacity: 0; transform: scale(0.97); }
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
 #view-editor.just-opened { animation: songOpen 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -76,7 +84,7 @@ body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;overflow:
 .auth-box { 
     background: var(--bg2); padding: 40px; border-radius: 12px; border: 1px solid var(--border); 
     width: 90%; max-width: 400px; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .auth-input { 
     width: 100%; padding: 12px; margin: 10px 0; background: var(--bg3); 
@@ -84,7 +92,9 @@ body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;overflow:
     font-family: inherit; outline: none; transition: border-color 0.2s;
 }
 .auth-input:focus { border-color: var(--accent); background: var(--bg4); }
-.shake-err { animation: shake 0.3s ease-in-out 2; }
+/* a field that was wrong: red, and shaken once (JS restarts it on each failed try) */
+.auth-input.field-err, .auth-input.field-err:focus { border-color: var(--red); outline-color: var(--red); }
+.auth-input.field-err.shaking { animation: fieldShake 360ms ease-out; }
 .btn.google-btn {
     width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
     background: #fff; color: #1f1f1f; border: 1px solid #dadce0; font-weight: 600;
@@ -118,7 +128,7 @@ body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;overflow:
   background:transparent;border:1px solid var(--border2);border-radius:0;
   color:var(--muted);font-family:var(--mono);font-size:10.5px;font-weight:400;
   letter-spacing:.14em;text-transform:uppercase;padding:11px 17px;
-  transition:color .16s,border-color .16s,background .16s;
+  transition:color .16s,border-color .16s,background .16s,scale 150ms ease-out;
 }
 #lib-actions .btn:hover{
   background:transparent;border-color:var(--accent);color:var(--accent);transform:none;
@@ -151,7 +161,7 @@ body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;overflow:
   container-type:inline-size;
   animation:tileIn .45s ease backwards;
 }
-@keyframes tileIn{from{opacity:0}to{opacity:1}}
+@keyframes tileIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 .tile-art{
   position:absolute;inset:0;background-size:cover;background-position:center;
   filter:saturate(.8) brightness(.86);
@@ -222,7 +232,7 @@ body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;overflow:
   border:1px solid rgba(255,255,255,.18);background:rgba(10,9,8,.62);
   backdrop-filter:blur(6px);color:var(--text);
   font-family:var(--font);font-size:clamp(9px,4.6cqw,11px);line-height:1;cursor:pointer;
-  transition:background .18s,border-color .18s,color .18s;
+  transition:background .18s,border-color .18s,color .18s,scale 150ms ease-out;
 }
 .tile-act:hover{background:var(--accent);border-color:var(--accent);color:#1a1206}
 .tile-act.danger:hover{background:var(--red);border-color:var(--red);color:#fff}
@@ -347,7 +357,7 @@ body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;overflow:
   border:1px solid var(--border);cursor:grab; transition: all 0.2s;
 }
 /* bounce-in only when the chart is first opened (class added in JS), not on every re-render */
-.section-block.anim-in{ animation: sectionEntrance 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+.section-block.anim-in{ animation: sectionEntrance 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 .section-block:active{cursor:grabbing}
 .section-block.dragging{opacity:.35}
 .section-block.drag-over-top{border-top:2px solid var(--accent)}
@@ -383,7 +393,7 @@ body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;overflow:
 ═══════════════════════════════ */
 #perf-overlay{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;background:var(--bg);color:var(--text)}
 #perf-overlay.active{display:flex;animation:tpIn .22s ease}
-@keyframes tpIn{from{opacity:0}to{opacity:1}}
+@keyframes tpIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 
 
 /* AUTO ADVANCE CONTROLS — the board's control strip */
@@ -435,12 +445,22 @@ body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;overflow:
   background:#1a1a1a;border:1px solid var(--border2);
   color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase;
   padding:10px 18px;border-radius:5px;
-  opacity:0;transform:translateY(6px);
+  opacity:0;transform:scale(.97);
   transition:opacity .2s,transform .2s;pointer-events:none;
 }
-#save-toast.show{opacity:1;transform:translateY(0)}
+#save-toast.show{opacity:1;transform:none}
 #save-toast.saved{border-color:var(--green);color:var(--green)}
 #save-toast.error{border-color:var(--red);color:var(--red)}
+
+/* ── tooltips (see the tooltips block in the script): only the first one waits ── */
+#tip{position:fixed;left:0;top:0;z-index:3000;max-width:280px;padding:6px 9px;pointer-events:none;
+  background:var(--bg4);border:1px solid var(--border2);box-shadow:0 8px 20px rgba(0,0,0,.45);
+  color:var(--text);font-family:var(--mono);font-size:11px;line-height:1.35;letter-spacing:.02em;white-space:normal;
+  opacity:0;visibility:hidden;transform:translate(var(--x,0),var(--y,0)) scale(.97);
+  transition:opacity .14s ease-out,transform .14s ease-out,visibility 0s .14s}
+#tip.show{opacity:1;visibility:visible;transform:translate(var(--x,0),var(--y,0));transition:opacity .14s ease-out,transform .14s ease-out,visibility 0s}
+#tip.instant{transition:none}
+#tip.measure{visibility:hidden;transition:none}
 
 /* ── right-click context menu ── */
 #ctx-menu{
@@ -474,10 +494,10 @@ body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;overflow:
 /* ═══════════════════════════════
    ADDED FEATURES — animations, fills, numbering, modifiers, audio
 ═══════════════════════════════ */
-@keyframes fadeSlideUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeSlideUp { from{opacity:0;transform:scale(.97)} to{opacity:1;transform:none} }
 @keyframes pulseGlow { 0%,100%{box-shadow:0 0 0 0 rgba(232,197,71,0)} 50%{box-shadow:0 0 14px 2px rgba(232,197,71,.35)} }
 @keyframes fillFlash { 0%{background:#ff3b30} 50%{background:#ff7a72} 100%{background:#ff3b30} }
-@keyframes spinIn { from{opacity:0;transform:rotate(-8deg) scale(.9)} to{opacity:1;transform:rotate(0) scale(1)} }
+@keyframes spinIn { from{opacity:0;transform:scale(.97)} to{opacity:1;transform:none} }
 @keyframes barFlash { 0%{transform:scale(1)} 40%{transform:scale(1.18)} 100%{transform:scale(1)} }
 
 /* smoother default transitions on interactive bits */
@@ -502,7 +522,7 @@ body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;overflow:
 }
 .ftl-odd-ts:hover{ box-shadow:0 0 0 2px rgba(255,140,43,.35); }
 .ftl-odd-ts.nocount{ color:var(--accent); background:transparent; box-shadow:inset 0 0 0 1px var(--accent); }
-.ftl-insert{ position:absolute; top:-2px; bottom:-2px; width:3px; margin-left:-1px; background:var(--accent); box-shadow:0 0 10px var(--accent); pointer-events:none; z-index:5; }
+.ftl-insert{ position:absolute; left:0; top:-2px; bottom:-2px; width:3px; margin-left:-1px; background:var(--accent); box-shadow:0 0 10px var(--accent); pointer-events:none; z-index:5; }
 .ftl-measure.ftl-nocount{ background:repeating-linear-gradient(135deg,rgba(255,140,43,.10) 0 6px,transparent 6px 12px); }
 .ftl-odd-ts.dragging{ cursor:grabbing; box-shadow:0 0 0 2px var(--accent); }
 .ftl-measure.ftl-odd-target{ box-shadow:inset 0 0 0 2px var(--accent); }
@@ -520,7 +540,7 @@ body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;overflow:
 .ftl-ghost{ opacity:.6; pointer-events:none; }
 .ftl-fill-label{ font-size:10px; color:#1a1a1a; font-weight:700; padding:0 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none; }
 .ftl-fill-resize{ position:absolute; right:0; top:0; bottom:0; width:9px; cursor:ew-resize; background:rgba(0,0,0,.18); border-radius:0 4px 4px 0; }
-.ftl-playhead{ position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--green); box-shadow:0 0 8px var(--green); display:none; pointer-events:none; z-index:3; }
+.ftl-playhead{ position:absolute; left:0; top:-2px; bottom:-2px; width:2px; will-change:transform; background:var(--green); box-shadow:0 0 8px var(--green); display:none; pointer-events:none; z-index:3; }
 .ftl-playhead::before{ content:''; position:absolute; top:-4px; left:-4px; width:10px; height:10px; border-radius:50%; background:var(--green); }
 .section-block.playing{ box-shadow:0 0 0 1px var(--green); }
 .fill-note-input{
@@ -606,7 +626,7 @@ body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;overflow:
 #shared-chart{max-width:900px;margin:0 auto}
 .sv-row{
   display:flex;align-items:stretch;margin-bottom:8px;border-radius:6px;overflow:hidden;
-  border:1px solid var(--border);background:var(--bg2);animation:sectionEntrance .3s cubic-bezier(.34,1.56,.64,1) backwards;
+  border:1px solid var(--border);background:var(--bg2);animation:sectionEntrance .3s cubic-bezier(.22,1,.36,1) backwards;
 }
 .sv-bar{width:8px;flex-shrink:0}
 .sv-body{flex:1;padding:14px 18px;min-width:0}
@@ -812,7 +832,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   width:32px;height:32px;padding:0;flex-shrink:0;border-radius:50%;
   display:inline-grid;place-items:center;
   background:transparent;border:1px solid var(--border2);color:var(--muted);
-  cursor:pointer;transition:color .15s,border-color .15s,background .15s;
+  cursor:pointer;transition:color .15s,border-color .15s,background .15s,scale 150ms ease-out;
 }
 .circ .i{width:14px;height:14px}
 .circ:hover{border-color:var(--accent);color:var(--accent)}
@@ -825,7 +845,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 15px;
   background:transparent;border:1px solid var(--border2);border-radius:0;color:var(--muted);
   font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
-  cursor:pointer;transition:color .15s,border-color .15s,background .15s;
+  cursor:pointer;transition:color .15s,border-color .15s,background .15s,scale 150ms ease-out;
 }
 .rect .i{width:12px;height:12px}
 .rect:hover{border-color:var(--accent);color:var(--accent)}
@@ -841,7 +861,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;
   background:transparent;border:1px solid var(--border2);border-radius:0;color:var(--muted2);
   font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
-  cursor:pointer;transition:color .15s,border-color .15s,background .15s,opacity .15s;
+  cursor:pointer;transition:color .15s,border-color .15s,background .15s,opacity .15s,scale 150ms ease-out;
 }
 .chip .i{width:11px;height:11px}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
@@ -930,7 +950,7 @@ kbd{font-family:var(--mono)}
 .tap-key{position:relative;flex-shrink:0;display:grid;place-items:center;width:17px;height:17px;border:1px solid currentColor;font-family:var(--mono);font-size:9.5px;line-height:1;opacity:.6}
 @media (hover:none){ .tap-key{display:none} }
 /* how much of the song is cued, as a fill along the button's bottom edge */
-.tap-fill{position:absolute;left:0;bottom:0;height:3px;background:currentColor;opacity:.55;transition:width .25s}
+.tap-fill{position:absolute;left:0;bottom:0;width:100%;height:3px;background:currentColor;opacity:.55;transform-origin:left;transition:transform .25s ease-out}
 .tr-missing{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:260px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
 .tr-missing span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tr-missing .i{flex-shrink:0;width:13px;height:13px;color:var(--blue)}
@@ -946,7 +966,7 @@ kbd{font-family:var(--mono)}
 #view-editor .palette-item{
   display:flex;align-items:center;gap:11px;width:100%;height:38px;margin:0;padding:0 10px 0 10px;
   background:transparent;border:0;border-left:2px solid transparent;border-radius:0;
-  color:var(--text);text-align:left;cursor:pointer;user-select:none;transition:background .12s,border-color .12s;
+  color:var(--text);text-align:left;cursor:pointer;user-select:none;transition:background .12s,border-color .12s,scale 150ms ease-out;
 }
 #view-editor .palette-item:hover{background:var(--bg2);border-left-color:var(--sec)}
 #view-editor .palette-item:active{background:var(--bg3)}
@@ -989,7 +1009,7 @@ kbd{font-family:var(--mono)}
 #view-editor .section-block.drag-over-top{border:0;box-shadow:0 -3px 0 var(--accent)}
 #view-editor .section-block.drag-over-bot{border:0;box-shadow:0 3px 0 var(--accent)}
 #view-editor .section-block.anim-in{animation:ledgerIn .26s cubic-bezier(.2,.7,.2,1) backwards}
-@keyframes ledgerIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes ledgerIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 
 /* left: the colour block — bar count, unit, time signature */
 .lg-block{
@@ -1036,7 +1056,7 @@ kbd{font-family:var(--mono)}
 }
 .lg-num-input:focus{border-color:var(--accent)}
 .lg-chips{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px;margin-left:auto}
-.lg-chips > *{transition:opacity .15s}
+.lg-chips > *{transition:opacity .15s,scale 150ms ease-out}
 .lg-chips > :not(.on){opacity:.28}
 #view-editor .section-block:is(:hover,.selected) .lg-chips > *,.lg-chips:focus-within > *{opacity:1}
 .lg-color{position:relative;display:block;width:22px;height:22px;flex-shrink:0;margin-left:6px;border-radius:50%;background:var(--sec);border:1px solid rgba(255,255,255,.18);overflow:hidden;cursor:pointer}
@@ -1091,7 +1111,9 @@ kbd{font-family:var(--mono)}
 }
 #fills-box::before{content:'';position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:var(--sec)}
 @keyframes fmFade{from{opacity:0}to{opacity:1}}
-@keyframes fmRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#fills-box .step-in{animation:fmStep .26s cubic-bezier(.22,1,.36,1)}
+@keyframes fmStep{from{opacity:0;transform:translateX(var(--step-from))}to{opacity:1;transform:none}}
+@keyframes fmRise{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 .fm-head{display:flex;align-items:center;gap:10px;padding:18px 16px 14px}
 .fm-titles{min-width:0;padding:0 4px}
 .fm-title{font-family:var(--display);font-weight:900;font-stretch:70%;font-size:26px;line-height:1;letter-spacing:-.2px;text-transform:uppercase;color:var(--sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1150,7 +1172,7 @@ kbd{font-family:var(--mono)}
   z-index:1300;min-width:232px;padding:5px;background:var(--bg3);border:1px solid var(--border2);border-radius:0;
   box-shadow:0 18px 44px rgba(0,0,0,.55);animation:ctxIn .12s ease;
 }
-@keyframes ctxIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes ctxIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 #ctx-menu .ctx-item{display:flex;align-items:center;gap:11px;height:34px;padding:0 10px;border-radius:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.01em;line-height:1;color:var(--text)}
 #ctx-menu .ctx-item:hover{background:var(--bg4)}
 #ctx-menu .ctx-ico{width:16px;height:16px;display:grid;place-items:center;flex-shrink:0;opacity:1;color:var(--muted)}
@@ -1191,6 +1213,12 @@ kbd{font-family:var(--mono)}
 #ctx-menu.sheet .ctx-has-sub{flex-wrap:wrap;height:auto;min-height:46px}
 #ctx-menu.sheet .ctx-has-sub > .ctx-sub{position:static;flex:1 1 100%;margin:4px -10px 6px 17px;padding:2px 0;min-width:0;border:0;border-left:1px solid var(--border2);box-shadow:none;animation:none}
 #ctx-menu.sheet .ctx-has-sub.sub-open .ctx-arrow{transform:rotate(90deg)}
+/* on the phone sheet a submenu opens in place like an accordion: height 0 → auto (interpolate-size) */
+#ctx-menu.sheet .ctx-has-sub > .ctx-sub{display:block;height:0;overflow:hidden;visibility:hidden;margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0;
+  transition:height .24s cubic-bezier(.22,1,.36,1),margin .24s cubic-bezier(.22,1,.36,1),padding .24s cubic-bezier(.22,1,.36,1),visibility 0s .24s}
+#ctx-menu.sheet .ctx-has-sub.sub-open > .ctx-sub{height:auto;visibility:visible;margin-top:4px;margin-bottom:6px;padding-top:2px;padding-bottom:2px;
+  transition:height .24s cubic-bezier(.22,1,.36,1),margin .24s cubic-bezier(.22,1,.36,1),padding .24s cubic-bezier(.22,1,.36,1),visibility 0s}
+#ctx-menu.sheet .ctx-arrow{transition:transform .2s ease-out}
 @media (hover:none) and (pointer:coarse){ #ctx-menu .ctx-key{display:none} }
 
 /* ── toast + library tile delete, in the same language ── */
@@ -1348,10 +1376,9 @@ kbd{font-family:var(--mono)}
 .tp-row.now .tp-fills{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .tp-row.now .tp-fills:empty{display:none}
 .tp-row.now .tp-prog{display:block;position:absolute;left:var(--blk);right:0;bottom:0;height:3px;background:var(--bg4)}
-.tp-prog i{display:block;width:0;height:100%;background:var(--sec)}
-.tp-fill{display:inline-flex;align-items:center;gap:8px;padding:5px 9px;background:none;border:1px solid transparent;border-radius:0;font-family:var(--mono);font-size:clamp(13px,1.45vw,18px);letter-spacing:.02em;text-align:left;color:var(--accent);cursor:pointer;transition:opacity .2s,border-color .15s,transform 120ms cubic-bezier(.23,1,.32,1)}
+.tp-prog i{display:block;width:100%;height:100%;background:var(--sec);transform:scaleX(0);transform-origin:left}
+.tp-fill{display:inline-flex;align-items:center;gap:8px;padding:5px 9px;background:none;border:1px solid transparent;border-radius:0;font-family:var(--mono);font-size:clamp(13px,1.45vw,18px);letter-spacing:.02em;text-align:left;color:var(--accent);cursor:pointer;transition:opacity .2s,border-color .15s,scale 150ms ease-out}
 @media (hover:hover) and (pointer:fine){ .tp-fill:hover{border-color:rgba(255,140,43,.5)} }
-.tp-fill:active{transform:scale(.98)}
 .tp-fn::before{content:'\2014\00a0'}
 .tp-fill.past{opacity:.38}
 .tp-fk{font-weight:700;white-space:nowrap}
@@ -1401,7 +1428,7 @@ kbd{font-family:var(--mono)}
 .tp-time{min-width:40px;text-align:center;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
 #tp-seek{position:relative;flex:1;min-width:0;height:32px;cursor:pointer;touch-action:none}
 #tp-seek::before{content:'';position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:var(--bg4)}
-#tp-seek-fill{position:absolute;left:0;top:50%;width:0;height:4px;margin-top:-2px;background:var(--text)}
+#tp-seek-fill{position:absolute;left:0;top:50%;width:100%;height:4px;margin-top:-2px;background:var(--text);transform:scaleX(0);transform-origin:left}
 .tp-mark{position:absolute;top:50%;width:2px;height:14px;margin:-7px 0 0 -1px;background:var(--sec)}
 
 /* the count-in number, over the middle of the stage */
@@ -2141,7 +2168,7 @@ window.handleAuth = async (mode) => {
     const pass = document.getElementById('auth-pass').value;
     const errEl = document.getElementById('auth-error');
     errEl.textContent = ""; 
-    errEl.classList.remove('shake-err');
+    clearFieldErrors();
 
     try {
         if(mode === 'login') await signInWithEmailAndPassword(auth, email, pass);
@@ -2151,15 +2178,32 @@ window.handleAuth = async (mode) => {
             'auth/invalid-email': "That email doesn't look right.",
             'auth/user-not-found': "We couldn't find an account with that email.",
             'auth/wrong-password': "Wrong password. Give it another shot.",
+            'auth/invalid-credential': "Wrong email or password. Give it another shot.",
+            'auth/too-many-requests': "Too many tries. Wait a minute, then try again.",
             'auth/email-already-in-use': "That email is already taken.",
             'auth/weak-password': "Try a stronger password (at least 6 characters).",
             'auth/missing-password': "Don't forget your password!"
         };
         errEl.textContent = errorMap[e.code] || "Something went wrong. Try again.";
-        void errEl.offsetWidth; // trigger reflow
-        errEl.classList.add('shake-err');
+        const emailCodes = ['auth/invalid-email', 'auth/user-not-found', 'auth/email-already-in-use'];
+        const passCodes = ['auth/wrong-password', 'auth/invalid-credential', 'auth/weak-password', 'auth/missing-password'];
+        if(emailCodes.includes(e.code)) shakeField('auth-email');
+        else if(passCodes.includes(e.code)) shakeField('auth-pass');
     }
 };
+// a wrong field turns red and shakes; typing in it again clears the red
+function shakeField(id){
+    const el = document.getElementById(id); if(!el) return;
+    el.classList.add('field-err');
+    el.classList.remove('shaking');
+    void el.offsetWidth;               // restart the shake on a second wrong try
+    el.classList.add('shaking');
+    el.addEventListener('animationend', () => el.classList.remove('shaking'), { once:true });
+    el.addEventListener('input', () => el.classList.remove('field-err'), { once:true });
+}
+function clearFieldErrors(){
+    document.querySelectorAll('.auth-input.field-err').forEach(el => el.classList.remove('field-err', 'shaking'));
+}
 
 // Google: signing in with a Google account that has never been used here creates the account on the spot
 const googleProvider = new GoogleAuthProvider();
@@ -2167,9 +2211,6 @@ googleProvider.setCustomParameters({ prompt: 'select_account' });
 function showAuthError(msg){
     const errEl = document.getElementById('auth-error');
     errEl.textContent = msg;
-    errEl.classList.remove('shake-err');
-    void errEl.offsetWidth;
-    errEl.classList.add('shake-err');
 }
 function googleErrorMessage(e){
     const map = {
@@ -4044,6 +4085,12 @@ window.stepFills = dir => {
   const song = currentSong(); if(fillsIdx == null || !song) return;
   const j = fillsIdx + dir; if(j < 0 || j >= song.sections.length) return;
   fillsIdx = j; fillZoom = 1; fmZoomKeep = null; setSelectedSection(j); renderFillsModal();
+  // a stepper: the next section slides in from the side you're heading to. Put on the fresh
+  // nodes, so a later redraw of the same section doesn't replay it.
+  document.querySelectorAll('#fills-box :is(.fm-titles,.fm-wrap,.fm-list)').forEach(el => {
+    el.style.setProperty('--step-from', (dir > 0 ? 24 : -24) + 'px');
+    el.classList.add('step-in');
+  });
 };
 window.setFillSnap = v => { fillSnap = v; renderFillsModal(); };
 // Zoom the lane, holding one spot still: pos16 is the 16th under the pointer, offset how far
@@ -4552,7 +4599,7 @@ function updateEdPlayhead(){
     pos16 = Math.max(0, Math.min(total16, (t - cur.s.time) * 1000 / msPer16(song)));
   }
   const PX = +tl.dataset.px;
-  ph.style.left = (pos16 * PX) + 'px';
+  ph.style.transform = `translateX(${pos16 * PX}px)`;
   ph.style.display = 'block';
   const wrap = tl.closest('.fm-wrap');
   // The lane follows the playhead frame by frame, holding it about 45% in, so the music scrolls
@@ -4591,7 +4638,7 @@ function renderSyncPanel(){
       <button class="circ sync-play" onclick="edPlayPause()" title="Play / pause (Space)" aria-label="Play or pause the track">${ico('play')}</button>
       <span class="sync-time" title="← / → move the track 5 seconds (Shift: 1 second)">0:00 / 0:00</span>
       <button class="sync-tap" onclick="editTapCue()"${done || !total ? ' disabled' : ''} title="${done ? 'Every section is cued' : 'Tap on the downbeat of ' + esc(nextName) + ' (T)'}">
-        <span class="tap-fill" style="width:${pct}%"></span>${ico('tap')}<span class="sync-tap-next">${done ? 'All cued' : 'Tap · ' + esc(nextName)}</span>${done ? '' : '<kbd class="tap-key">T</kbd>'}<span class="tap-count">${cued}/${total}</span>
+        <span class="tap-fill" style="transform:scaleX(${pct / 100})"></span>${ico('tap')}<span class="sync-tap-next">${done ? 'All cued' : 'Tap · ' + esc(nextName)}</span>${done ? '' : '<kbd class="tap-key">T</kbd>'}<span class="tap-count">${cued}/${total}</span>
       </button>
       ${volControlHTML()}
       ${more}
@@ -5098,7 +5145,7 @@ function perfFollow(){
       }
       if(p.beatsInBar !== st.beatsInBar){ st.beatsInBar = p.beatsInBar; st.beat = 0; cur.querySelector('.tp-beats').innerHTML = '<i></i>'.repeat(p.beatsInBar); }
       if(p.beat !== st.beat){ st.beat = p.beat; cur.querySelectorAll('.tp-beats i').forEach((d, k) => d.classList.toggle('on', k < p.beat)); }
-      cur.querySelector('.tp-prog i').style.width = (p.prog * 100) + '%';
+      cur.querySelector('.tp-prog i').style.transform = `scaleX(${p.prog})`;
     } else if(rows[0]){
       const w = 'in ' + fmtTime(Math.max(0, tl.secs[0].start - t));
       if(w !== st.whenS){ st.whenS = w; rows[0].querySelector('.tp-when').textContent = w; }
@@ -5153,7 +5200,7 @@ function perfFollow(){
     const nowS = fmtTime(t);
     if(nowS !== st.nowS){ st.nowS = nowS; document.getElementById('tp-now').textContent = nowS; }
     if(dur && Math.round(dur) !== st.dur){ st.dur = Math.round(dur); document.getElementById('tp-dur').textContent = fmtTime(dur); perfDrawMarks(tl, dur); }
-    if(dur && !perfSeeking) document.getElementById('tp-seek-fill').style.width = Math.min(100, t / dur * 100) + '%';
+    if(dur && !perfSeeking) document.getElementById('tp-seek-fill').style.transform = `scaleX(${Math.min(1, t / dur)})`;
     perfRAF = requestAnimationFrame(tick);
   };
   tick();
@@ -5259,7 +5306,7 @@ function perfNudge(dt){
     if(e.button || !getAudioDuration()) return;
     try{ bar.setPointerCapture(e.pointerId); }catch(_){}
     perfSeeking = true;
-    const show = ev => { document.getElementById('tp-seek-fill').style.width = at(ev) * 100 + '%'; };
+    const show = ev => { document.getElementById('tp-seek-fill').style.transform = `scaleX(${at(ev)})`; };
     const done = ev => {
       bar.removeEventListener('pointermove', show); bar.removeEventListener('pointerup', done); bar.removeEventListener('pointercancel', done);
       if(ev.type === 'pointerup'){ perfManualScrollUntil = 0; seekAudioTo(at(ev) * getAudioDuration()); }
@@ -5353,7 +5400,7 @@ window.startPerf = function(){
   perfManualScrollUntil = 0; perfSeeking = false; perfNudgeTarget = null;
   document.getElementById('tp-song').textContent = song.name || 'Untitled';
   document.getElementById('tp-artist').textContent = song.artist || '';
-  document.getElementById('tp-seek-fill').style.width = '0%';
+  document.getElementById('tp-seek-fill').style.transform = 'scaleX(0)';
   document.getElementById('tp-seek-marks').innerHTML = '';
   document.getElementById('tp-now').textContent = '0:00';
   document.getElementById('tp-dur').textContent = '0:00';
@@ -5663,7 +5710,7 @@ function attachFillTimeline(tl, blockEl){
         if(!moved) return;
         target = slotAt(ev.clientX);
         marker.hidden = false;
-        marker.style.left = (slotStart16(layout, target) * PX) + 'px';     // the bar line it will land on
+        marker.style.transform = `translateX(${slotStart16(layout, target) * PX}px)`;     // the bar line it will land on
       };
       const up = () => {
         handle.removeEventListener('pointermove', move);
@@ -5697,7 +5744,7 @@ function attachFillTimeline(tl, blockEl){
       mode = 'create';
       ghost = document.createElement('div'); ghost.className = 'ftl-fill ftl-ghost';
       const a0 = Math.max(0, Math.min(down16, total - unit));
-      ghost.style.left = a0*PX+'px'; ghost.style.width = unit*PX+'px';
+      ghost.style.left = '0px'; ghost.style.transform = `translateX(${a0*PX}px)`; ghost.style.width = unit*PX+'px';
       ghost.dataset.a = a0; ghost.dataset.b = a0 + unit; tl.appendChild(ghost);
     }
     try{ tl.setPointerCapture(e.pointerId); }catch(_){}
@@ -5706,11 +5753,11 @@ function attachFillTimeline(tl, blockEl){
       if(Math.abs(ev.clientX - e.clientX) > slop) moved = true;
       if(mode === 'create'){
         const a = Math.min(down16, cur16, total - unit), b = Math.min(total, Math.max(a + unit, down16, cur16));
-        ghost.style.left = a*PX+'px'; ghost.style.width = (b-a)*PX+'px';
+        ghost.style.transform = `translateX(${a*PX}px)`; ghost.style.width = (b-a)*PX+'px';
         ghost.dataset.a = a; ghost.dataset.b = b;
       } else if(mode === 'move'){
         const ns = Math.max(0, Math.min(total - origLen, origStart + (cur16 - down16)));
-        ghost.style.left = ns*PX+'px'; ghost.dataset.ns = ns;
+        ghost.style.transform = `translateX(${(ns - origStart)*PX}px)`; ghost.dataset.ns = ns;   // moved by transform; the redraw on release sets its real spot
       } else {
         const nl = Math.max(Math.min(unit, total - origStart), Math.min(total - origStart, cur16 - origStart));
         ghost.style.width = nl*PX+'px'; ghost.dataset.nl = nl;
@@ -5875,7 +5922,11 @@ function setSelectedSection(i){
   document.querySelectorAll('.section-block').forEach(b => b.classList.toggle('selected', +b.dataset.idx === i));
 }
 const ctxEl = document.getElementById('ctx-menu');
-function hideCtx(){ ctxEl.style.display='none'; ctxEl.innerHTML=''; }
+let ctxSpringStop = null;          // a sheet springing back or away after a drag
+function hideCtx(){
+  if(ctxSpringStop){ ctxSpringStop(); ctxSpringStop = null; }
+  ctxEl.style.display='none'; ctxEl.innerHTML=''; ctxEl.style.transform='';
+}
 function showCtx(x, y, items, opts = {}){
   const flat = new Map();
   const renderList = list => list.map(it => {
@@ -6099,6 +6150,141 @@ document.addEventListener('contextmenu', e => {
   hideCtx();
 });
 document.addEventListener('click', e => { if(!e.target.closest('#ctx-menu')) hideCtx(); });
+
+// ─── motion helpers ───
+// A spring with no bounce that starts at the given velocity (px/s), so a released drag keeps
+// its speed instead of restarting on a fixed-duration curve. Same feel as
+// animate(y, to, { type:'spring', duration:0.5, bounce:0, velocity }).
+function springValue(from, to, velocity, onUpdate, onDone, duration = 0.5){
+  const w = 2 * Math.PI / duration;                   // critically damped: x(t) = to + (A + Bt)e^(-wt)
+  const A = from - to, B = velocity + w * A;
+  const t0 = performance.now();
+  let raf = 0;
+  const tick = now => {
+    const t = (now - t0) / 1000, e = Math.exp(-w * t);
+    const x = to + (A + B * t) * e, v = (B - w * (A + B * t)) * e;
+    if(Math.abs(x - to) < 0.5 && Math.abs(v) < 20){ onUpdate(to); if(onDone) onDone(); return; }
+    onUpdate(x);
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(raf);
+}
+// past an edge, each extra pixel of pull moves it less and less (never more than `max`)
+function rubberBand(over, max = 140){ return (1 - 1 / (over * 0.55 / max + 1)) * max; }
+
+// ── the phone menu sheet: drag it down to put it away ──
+// It follows the finger; pulled up past where it rests it resists more the further you pull.
+// On release a spring takes over at the finger's speed — off the bottom if it was flicked
+// or dragged far enough, otherwise back into place.
+{
+  let startY = 0, dragging = false, y = 0, samples = [], blockClick = false;
+  const place = v => { y = v; ctxEl.style.transform = v ? `translateY(${v}px)` : ''; };
+  ctxEl.addEventListener('touchstart', e => {
+    if(!ctxEl.classList.contains('sheet') || e.touches.length > 1) return;
+    if(ctxSpringStop){ ctxSpringStop(); ctxSpringStop = null; }
+    startY = e.touches[0].clientY - y; dragging = false; samples = [];
+  }, { passive:true });
+  ctxEl.addEventListener('touchmove', e => {
+    if(!ctxEl.classList.contains('sheet') || e.touches.length > 1) return;
+    const cy = e.touches[0].clientY, dy = cy - startY;
+    if(!dragging){
+      const canScrollUp = ctxEl.scrollTop > 0;
+      const canScrollDown = ctxEl.scrollTop + ctxEl.clientHeight < ctxEl.scrollHeight - 1;
+      if(Math.abs(dy) < 6) return;
+      if(dy > 0 ? canScrollUp : canScrollDown) return;   // the list scrolls first
+      dragging = true; startY = cy - (dy > 0 ? 1 : -1) * 6;
+    }
+    e.preventDefault();
+    const d = cy - startY;
+    place(d >= 0 ? d : -rubberBand(-d));
+    samples.push({ t:performance.now(), y:cy }); while(samples.length > 1 && samples[0].t < samples[samples.length - 1].t - 100) samples.shift();
+  }, { passive:false });
+  const release = () => {
+    if(!dragging) return;
+    dragging = false; blockClick = true; setTimeout(() => { blockClick = false; }, 350);
+    const a = samples[0], b = samples[samples.length - 1];
+    const v = a && b && b.t > a.t ? (b.y - a.y) / ((b.t - a.t) / 1000) : 0;
+    const h = ctxEl.offsetHeight;
+    if(y > 0 && (v > 500 || y + v * 0.15 > h * 0.4)){
+      ctxSpringStop = springValue(y, h + 40, Math.max(v, 0), place, () => { ctxSpringStop = null; hideCtx(); });
+    } else {
+      ctxSpringStop = springValue(y, 0, v, place, () => { ctxSpringStop = null; });
+    }
+  };
+  ctxEl.addEventListener('touchend', release);
+  ctxEl.addEventListener('touchcancel', release);
+  ctxEl.addEventListener('click', e => { if(blockClick){ e.stopPropagation(); e.preventDefault(); } }, true);   // a drag isn't a tap on an item
+}
+
+// ─── tooltips ───
+// Our own instead of the browser's, so they follow one rule: only the first one waits.
+// While one is open — or just after — moving to the next shows it at once, with no entrance.
+// Mouse only; touch never had hover tooltips. title attributes move to data-tip on first hover.
+{
+  const tip = document.createElement('div');
+  tip.id = 'tip'; tip.setAttribute('role', 'tooltip');
+  document.body.appendChild(tip);
+  const DELAY = 550, WARM = 450;
+  let target = null, timer = 0, isOpen = false, closedAt = -Infinity, quiet = false;
+  const textOf = el => {
+    const t = el.getAttribute('title');
+    if(t !== null){
+      el.removeAttribute('title');                      // or the browser shows its own as well
+      el.dataset.tip = t;
+      if(t && !el.hasAttribute('aria-label') && !el.textContent.trim()) el.setAttribute('aria-label', t);
+    }
+    return el.dataset.tip || '';
+  };
+  const show = () => {
+    timer = 0;
+    if(!target || !target.isConnected || quiet) return;
+    const text = textOf(target); if(!text) return;
+    const warm = isOpen || performance.now() - closedAt < WARM;
+    tip.classList.add('instant');                       // jump to the new spot, never slide there
+    tip.classList.remove('show');
+    tip.textContent = text;
+    tip.classList.add('measure');
+    const r = target.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.classList.remove('measure');
+    let y = r.top - th - 8, below = false;
+    if(y < 6){ y = r.bottom + 8; below = true; }
+    const x = Math.max(6, Math.min(innerWidth - tw - 6, r.left + r.width / 2 - tw / 2));
+    tip.style.setProperty('--x', Math.round(x) + 'px');
+    tip.style.setProperty('--y', Math.round(y) + 'px');
+    tip.style.transformOrigin = below ? 'center top' : 'center bottom';
+    void tip.offsetWidth;
+    if(!warm) tip.classList.remove('instant');          // only the first one gets an entrance
+    tip.classList.add('show');
+    target.setAttribute('aria-describedby', 'tip');
+    isOpen = true;
+  };
+  const hide = () => {
+    clearTimeout(timer); timer = 0;
+    if(target && target.getAttribute('aria-describedby') === 'tip') target.removeAttribute('aria-describedby');
+    if(isOpen){ isOpen = false; closedAt = performance.now(); }
+    tip.classList.remove('instant');                    // fade out
+    tip.classList.remove('show');
+  };
+  document.addEventListener('pointerover', e => {
+    if(e.pointerType !== 'mouse') return;
+    const el = e.target.closest && e.target.closest('[title]:not(iframe),[data-tip]');
+    if(el === target) return;
+    const warm = isOpen || performance.now() - closedAt < WARM;
+    hide(); target = el; quiet = false;
+    if(!el) return;
+    if(warm) show(); else timer = setTimeout(show, DELAY);
+  }, true);
+  document.addEventListener('pointerleave', hide);
+  // pressing, typing or scrolling puts it away, and it stays away until the pointer moves on
+  const dismiss = () => { hide(); closedAt = -Infinity; quiet = true; };
+  document.addEventListener('pointerdown', dismiss, true);
+  document.addEventListener('keydown', dismiss, true);
+  document.addEventListener('scroll', dismiss, true);
+  document.addEventListener('wheel', dismiss, { capture:true, passive:true });
+}
+// iOS only applies :active (the pressed-button scale) when the page listens for touches
+document.addEventListener('touchstart', () => {}, { passive:true });
 document.addEventListener('scroll', e => { if(e.target instanceof Element && (e.target.closest('#ctx-menu') || e.target.classList.contains('fm-wrap'))) return; hideCtx(); }, true);
 window.addEventListener('blur', hideCtx);
 window.addEventListener('resize', hideCtx);
