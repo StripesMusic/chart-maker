@@ -1,10 +1,11 @@
 # Design
 
-A printed drum chart. The writing screens are ink on white. Performance mode is the same chart in white on black.
+A drum chart on dark paper.
 
-- Type: Atkinson Hyperlegible Next, one family, self-hosted in `fonts/`.
-- Bars are ruled lines. Repeats use repeat signs. Fills are hatched.
-- Color marks sections only: filled section labels in the editor, a thick underline in the song list, and the count and current bar on stage.
-- Corners are square or 3px. No gradients or decorative shadows.
-- Performance is designed for phones first. The editor is designed for desktop first.
-- Theme values live in the `PRINTED CHART` block at the end of the styles in `index.html`. The older rules above it are overridden there.
+- Paper: charcoal with a fine grain. Songs and editor sections are lighter sheets on it. Text is cream (#F4F0DF).
+- Orange #FA8334: main buttons, choruses. Yellow #F5E466: fills, the current bar, selected options. Pink #EC6784: bridges. Blue #6B7FD7: verses. #50514F: charcoal.
+- Other section types use tints and mixes of those colors, plus cream and gray.
+- Bars are ruled lines with repeat signs. Corners are square or 3px.
+- Type: Atkinson Hyperlegible Next for now. Font choice is open.
+- Performance is designed for phones first; the editor for desktop first.
+- Theme values live in the `DARK PAPER` block at the end of the styles in `index.html`.

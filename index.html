@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#353634">
 <!-- Add to Home Screen on a phone opens the chart full screen, with no browser chrome -->
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2220,6 +2220,64 @@ body .tp-boxes.rep i.at::before,body .tp-boxes.rep i.at::after{display:none}
   #perf-overlay:not(.list) .tp-row.now .tp-body{gap:4px}
   #perf-overlay:not(.list) .tp-row.now:has(.tp-fill:is(.hit,.soon)) .tp-notes{display:none}
 }
+
+/* ══════════ DARK PAPER ══════════
+   Charcoal stock, cream ink. Orange acts, yellow highlights (fills, the bar being played), pink and blue mark sections. */
+:root{color-scheme:dark;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .5' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .88 0 0 0 .4 -.12'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23f)' opacity='.42'/%3E%3C/svg%3E");
+  --bg:#353634;--bg2:#3e3f3d;--bg3:#454644;--bg4:#50514f;--bg5:#5f605d;--text:#f4f0df;--muted:#d3cfbf;--muted2:#b9b6a8;
+  --border:#50514f;--border2:#85867f;--accent:#f5e466;--accent-dim:#d8c750;--on-accent:#22231f;
+  --green:#a9d8a0;--red:#ff8d8d;--blue:#a9b6f2;--main:#fa8334;--ink-on:#22231f;--hl:#f5e466}
+body:has(#perf-overlay.active){--bg:#242523;--bg2:#2d2e2c;--bg3:#383937;--bg4:#50514f;--bg5:#5f605d;--text:#f4f0df;--muted:#d3cfbf;--muted2:#b9b6a8;
+  --border:#50514f;--border2:#85867f;--accent:#f5e466;--accent-dim:#d8c750;--on-accent:#22231f}
+body,#view-auth,#view-library,#view-shared,#lib-header,#lib-body,#view-editor,#view-editor #ed-header,#view-editor #chart-area,#view-editor #sidebar,#view-editor #audio-bar,#view-editor #audio-bar.empty,#perf-overlay,#tp-head,#tp-foot,#settings-box,#fills-box{background-image:var(--grain) !important}
+#lib-header,#lib-body,#view-editor #ed-header,#view-editor #chart-area{background-color:transparent;background-image:none !important}
+#view-library,#view-editor,#view-auth,#view-shared{background-color:var(--bg)}
+#tp-head,#tp-foot{background-color:var(--bg) !important}
+#tp-count{background:var(--bg)}
+::selection{background:var(--hl);color:var(--ink-on)}
+:focus-visible{outline-color:var(--hl)}
+/* main colour: the thing to press */
+.rect.solid,.rect.go,#lib-actions .btn.new-song,.btn.accent,#tp-play,.rect.solid:hover,.rect.go:hover,#lib-actions .btn.new-song:hover,.btn.accent:hover,#tp-play:hover{background:var(--main);border-color:var(--main);color:var(--ink-on)}
+@media (hover:hover){ .rect.solid:hover,.rect.go:hover,#lib-actions .btn.new-song:hover,.btn.accent:hover,#tp-play:hover{background:#ff9a56;border-color:#ff9a56} }
+#perform-btn.blocked{background:var(--bg4);border-color:var(--bg4);color:var(--text)}
+.rect.sr-go:not(:disabled){border-color:var(--main)}
+/* highlight colour: fills and where you are */
+:is(.lg-boxes,.tp-boxes) u{background:var(--hl);border:0}
+#perf-overlay .tp-boxes i.at{background:var(--hl)}
+#perf-overlay .tp-boxes i.at b{color:var(--ink-on)}
+#perf-overlay .tp-boxes i.at u{border-color:var(--ink-on);background:repeating-linear-gradient(-60deg,var(--ink-on) 0 3px,transparent 3px 7px)}
+.tp-fill.hit{background:var(--hl);border-color:var(--hl)}
+.tp-fill.hit :is(.tp-fk,.tp-flong,.tp-at,.tp-fn,.tp-cnt){color:var(--ink-on) !important}
+.chip.on{background:var(--hl);border-color:var(--hl);color:var(--ink-on)}
+#tp-count-dots i.on{background:var(--hl)}
+/* sheets: each section and song is a piece of stock lying on the page */
+#view-editor #chart-list{border-top:0}
+#view-editor .section-block,#view-editor .section-block:hover{background:var(--grain),var(--bg3);border:0;border-top:5px solid var(--sec);margin:0 0 10px;padding:14px 18px;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+#view-editor .section-block.selected,#chart-list .section-block.selected{background:var(--grain),var(--bg4);margin:0 0 10px !important;padding:14px 18px;outline:1.5px solid var(--border2);border-top-color:var(--sec)}
+#view-editor .section-block.playing{outline:2px solid var(--hl)}
+.section-block.playing .lg-name{outline:0}
+.lg-name{border:0}
+.lg-block .lg-bars,.lg-tools .chip,.chip:not(.on){background:var(--bg)}
+.lg-boxes i{background-color:transparent}
+body :is(.lg-boxes).rep i:last-child::after{background-color:var(--bg3)}
+#view-editor .palette-item,#view-editor .palette-item:hover{background:var(--bg3)}
+#view-editor .palette-item .dot,.lg-color{border:0}
+#view-editor #sidebar{border-top-color:var(--border2)}
+#view-editor #audio-bar,#view-editor #audio-bar.empty{background-color:#2a2b29}
+#song-list{border-top:0}
+.tile.song-row{background:var(--grain),var(--bg3);margin-bottom:10px;padding:14px 18px;border:0;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.sr-form{border-color:var(--muted2)}.sr-form i{border-right-color:var(--muted2)}
+.sr-form span:not(.form-empty){color:var(--text)}
+#view-editor .sync-tap,#lib-search,.auth-input{background:var(--bg)}
+.google-btn{color:#1f1f1f}
+#settings-box,#fills-box,#ctx-menu{background-color:var(--bg2);border-color:var(--border2)}
+.auth-box h2{border-bottom-color:var(--main)}
+#save-toast{background:var(--text)}
+@media (max-width:820px){
+  .tile.song-row{padding:14px}
+  #view-editor .section-block,#view-editor .section-block:hover,#view-editor .section-block.selected,#chart-list .section-block.selected{padding:12px 14px}
+  #view-editor .lg-rail{right:8px}
+}
 </style>
 </head>
 <body>
@@ -2543,23 +2601,23 @@ let edLoadedKey = '';        // identity of the track currently loaded in the ed
 let edCueIdx = 0;            // next section to stamp while tapping cues
 
 const TYPES = [
-  {id:'intro',     label:'Intro',      color:'#5bc0de', key:'i'},
-  {id:'verse',     label:'Verse',      color:'#4caf6e', key:'v'},
-  {id:'chorus',    label:'Chorus',     color:'#e8c547', key:'c'},
-  {id:'bridge',    label:'Bridge',     color:'#e87d47', key:'b'},
-  {id:'solo',      label:'Solo',       color:'#c85a5a', key:'s'},
-  {id:'breakdown', label:'Breakdown',  color:'#c85a8a', key:'k'},
-  {id:'interlude', label:'Interlude',  color:'#48b3a0', key:'l'},
-  {id:'outro',     label:'Outro',      color:'#888',    key:'o'},
-  {id:'misc',      label:'Misc',       color:'#aaa',    key:'m'},
+  {id:'intro',     label:'Intro',      color:'#e9e4d2', key:'i'},
+  {id:'verse',     label:'Verse',      color:'#6b7fd7', key:'v'},
+  {id:'chorus',    label:'Chorus',     color:'#fa8334', key:'c'},
+  {id:'bridge',    label:'Bridge',     color:'#ec6784', key:'b'},
+  {id:'solo',      label:'Solo',       color:'#b4bff0', key:'s'},
+  {id:'breakdown', label:'Breakdown',  color:'#f4b0be', key:'k'},
+  {id:'interlude', label:'Interlude',  color:'#a878b8', key:'l'},
+  {id:'outro',     label:'Outro',      color:'#a9aaa4',    key:'o'},
+  {id:'misc',      label:'Misc',       color:'#85867f',    key:'m'},
 ];
 const TM = {};
 TYPES.forEach(t => TM[t.id] = t);
 // legacy fallback so old "pre-chorus" data still renders before migration runs
-TM['pre'] = {id:'pre', label:'Chorus', color:'#9b59b6', key:'p'};
+TM['pre'] = {id:'pre', label:'Chorus', color:'#ffc08f', key:'p'};
 
 // colors applied automatically when a section is flagged pre / post (unless it has a custom color)
-const MOD_COLORS = { pre:'#9b59b6', post:'#4a90d9' };
+const MOD_COLORS = { pre:'#ffc08f', post:'#c9601f' };
 
 // effective display color: explicit custom color > pre/post modifier color > section-type color
 function effColor(sec){
