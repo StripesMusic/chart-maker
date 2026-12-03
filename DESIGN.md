@@ -1,11 +1,11 @@
 # Design
 
-A drum chart on dark paper.
+A set list taped to a stage floor: ripped, crumpled charcoal sheets, tape, and highlighter.
 
-- Paper: charcoal with a fine grain. Songs and editor sections are lighter sheets on it. Text is cream (#F4F0DF).
-- Orange #FA8334: main buttons, choruses. Yellow #F5E466: fills, the current bar, selected options. Pink #EC6784: bridges. Blue #6B7FD7: verses. #50514F: charcoal.
-- Other section types use tints and mixes of those colors, plus cream and gray.
-- Bars are ruled lines with repeat signs. Corners are square or 3px.
+- Interface colors: #50514F sheets, #FA8334 main buttons, #F5E466 highlights, #EC6784 and #6B7FD7 accents, cream text.
+- Section colors are the original ones and belong only to sections. Do not recolor them from the interface palette.
+- Tape carries section names and main buttons. Highlighter marks fills and the current bar.
+- Motion steps at a low frame rate like stop motion, never delays an action, and is off for reduced motion.
 - Type: Atkinson Hyperlegible Next for now. Font choice is open.
 - Performance is designed for phones first; the editor for desktop first.
-- Theme values live in the `DARK PAPER` block at the end of the styles in `index.html`.
+- Theme: the `TAPED SET LIST` block at the end of the styles. Textures are in `paper/`.

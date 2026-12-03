@@ -2278,6 +2278,148 @@ body :is(.lg-boxes).rep i:last-child::after{background-color:var(--bg3)}
   #view-editor .section-block,#view-editor .section-block:hover,#view-editor .section-block.selected,#chart-list .section-block.selected{padding:12px 14px}
   #view-editor .lg-rail{right:8px}
 }
+
+/* ══════════ TAPED SET LIST ══════════
+   Ripped, crumpled sheets lying on a stage floor. Tape carries section names; a highlighter marks fills and the bar being played.
+   Interface colours only: charcoal sheets, orange to press, yellow to highlight, pink to warn or select, blue for focus and cues.
+   Section colours belong to the sections and are never reused for the interface. */
+:root{--crumple:url(paper/crumple.webp);--pink:#ec6784;--blue2:#6b7fd7;--red:#ff8fa6;--blue:#aab7f5;--sheet:#50514f;--floor:#232422}
+:root,body:has(#perf-overlay.active){--grain:none;--bg:#232422;--bg2:#2f302e;--bg3:#3a3b39;--bg4:#50514f;--bg5:#666763;--border:#50514f;--border2:#8d8e87;--muted:#dcd8c8;--muted2:#c3bfb0}
+body,#view-auth,#view-library,#view-editor,#view-shared,#perf-overlay{background:var(--crumple) 0 0/1100px,var(--floor) !important}
+#lib-header,#lib-body,#view-editor #ed-header,#view-editor #chart-area,#tp-head{background:none !important}
+#tp-head{background-color:transparent !important}
+:focus-visible{outline-color:var(--blue)}
+/* a ripped sheet */
+.tile.song-row,#chart-list,.auth-box{position:relative;isolation:isolate}
+.tile.song-row::before,#view-editor #chart-list:not(:empty)::before,.auth-box::before{content:'' !important;display:block !important;position:absolute;inset:-12px 0;z-index:-1;opacity:1;border:0;transform:none;border-radius:0;pointer-events:none;
+  background:url(paper/lip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/lip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,var(--crumple) var(--px,0) var(--py,0)/768px,var(--sheet);-webkit-mask:url(paper/rip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/rip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 54px) no-repeat;mask:url(paper/rip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/rip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 54px) no-repeat}
+.tile.song-row::after,#view-editor #chart-list:not(:empty)::after,.auth-box::after{content:'' !important;display:block !important;position:absolute;inset:-9px -3px -17px 3px;z-index:-2;opacity:.55;border:0;transform:none;pointer-events:none;background:#0c0c0b;-webkit-mask:url(paper/rip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/rip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 54px) no-repeat;mask:url(paper/rip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/rip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 54px) no-repeat}
+/* song list */
+#lib-header{padding-bottom:26px}
+#lib-title{font-size:34px}
+#lib-body #song-list,#lib-body #shared-list{gap:0;padding:16px 8px 30px;overflow:visible}
+.tile.song-row{background:none !important;box-shadow:none;border:0;margin:0 0 30px;padding:14px 26px 14px 30px;animation:none}
+.song-row:nth-child(4n+1){rotate:-.35deg;--px:-120px;--py:-40px;--tape:var(--main)}
+.song-row:nth-child(4n+2){rotate:.25deg;--px:-460px;--py:-300px;--tape:var(--pink)}
+.song-row:nth-child(4n+3){rotate:-.15deg;--px:-300px;--py:-560px;--tape:var(--hl)}
+.song-row:nth-child(4n+4){rotate:.4deg;--px:-620px;--py:-170px;--tape:var(--blue2)}
+.song-row .tile-art{display:block !important;position:absolute !important;inset:auto;left:-26px;top:50%;width:54px !important;height:24px !important;margin-top:-12px;rotate:-48deg;border-radius:0;background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 12% 46%,rgba(255,255,255,.1) 52%,transparent 60% 90%,rgba(0,0,0,.1)),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),var(--tape) !important;-webkit-mask:url(paper/tape-l.png) 0 0/10px 100% no-repeat,url(paper/tape-r.png) 100% 0/10px 100% no-repeat,linear-gradient(#000,#000) 10px 0/calc(100% - 20px) 100% no-repeat;mask:url(paper/tape-l.png) 0 0/10px 100% no-repeat,url(paper/tape-r.png) 100% 0/10px 100% no-repeat,linear-gradient(#000,#000) 10px 0/calc(100% - 20px) 100% no-repeat;opacity:.96 !important}
+.song-row .tile-art > *{display:none}
+.sr-form{height:36px}
+/* editor: one long sheet */
+#view-editor #ed-header{border:0}
+#view-editor #chart-list{margin-top:22px !important;margin-bottom:24px !important;padding:8px 0;overflow:visible}
+#view-editor .section-block,#view-editor .section-block:hover{position:relative;background:none;box-shadow:none;border:0;margin:0;padding:18px 24px 16px 0}
+#view-editor .section-block + .section-block::before{content:'';display:block;position:absolute;left:24px;right:24px;top:0;height:1px;background:rgba(244,240,223,.22)}
+#view-editor .section-block.selected,#chart-list .section-block.selected{background:rgba(20,20,18,.32);outline:0;margin:0 !important;padding:18px 24px 16px 0}
+#view-editor .section-block.playing{outline:0;background:rgba(245,228,102,.1)}
+.lg-side{flex-basis:176px}
+.lg-name{position:relative;margin-left:-14px;padding:6px 18px 7px 22px;rotate:-1.6deg;font-size:18px !important;font-weight:800;background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 12% 46%,rgba(255,255,255,.1) 52%,transparent 60% 90%,rgba(0,0,0,.1)),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),var(--sec);-webkit-mask:url(paper/tape-l.png) 0 0/10px 100% no-repeat,url(paper/tape-r.png) 100% 0/10px 100% no-repeat,linear-gradient(#000,#000) 10px 0/calc(100% - 20px) 100% no-repeat;mask:url(paper/tape-l.png) 0 0/10px 100% no-repeat,url(paper/tape-r.png) 100% 0/10px 100% no-repeat,linear-gradient(#000,#000) 10px 0/calc(100% - 20px) 100% no-repeat}
+.section-block:nth-child(3n+2) .lg-name{rotate:1.1deg}.section-block:nth-child(3n) .lg-name{rotate:-.5deg}
+.lg-block{padding-left:24px}
+.lg-block .lg-bars,.lg-tools .chip,.chip:not(.on){background:rgba(20,20,18,.42)}
+:is(.lg-boxes,.tp-boxes) i,.tp-boxes i.gone{border-left-color:rgba(244,240,223,.85)}
+/* highlighter */
+:is(.lg-boxes,.tp-boxes) u,:is(.lg-boxes,.tp-boxes).rep i:last-child u{top:calc(65% - 12px);height:24px;border:0;background:var(--hl);-webkit-mask:url(paper/swipe.png) 0 0/100% 100% no-repeat;mask:url(paper/swipe.png) 0 0/100% 100% no-repeat}
+body :is(.lg-boxes,.tp-boxes).rep i:last-child::after{background-color:transparent}
+#perf-overlay .tp-boxes i.at{background:none;overflow:visible}
+#perf-overlay .tp-boxes i.at::after{content:'' !important;display:block !important;position:absolute;inset:-6px -5px;z-index:-1;width:auto;height:auto;top:-6px;background:var(--hl) !important;-webkit-mask:url(paper/swipe.png) 0 0/100% 100% no-repeat;mask:url(paper/swipe.png) 0 0/100% 100% no-repeat}
+#perf-overlay .tp-boxes i{isolation:isolate}
+#perf-overlay .tp-boxes i.at u{top:calc(65% - 8px);height:16px;background:repeating-linear-gradient(-60deg,var(--ink-on) 0 3px,transparent 3px 7px);-webkit-mask:none;mask:none;border:0}
+.tp-fill.hit,#perf-overlay .tp-fill.hit{background:var(--hl);-webkit-mask:url(paper/swipe.png) 0 0/100% 100% no-repeat;mask:url(paper/swipe.png) 0 0/100% 100% no-repeat;padding:12px 26px !important;border:0 !important}
+#perf-overlay .tp-fills{overflow:visible}
+/* tape for the things you press */
+.rect.solid,.rect.go,#lib-actions .btn.new-song,.btn.accent{background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 12% 46%,rgba(255,255,255,.1) 52%,transparent 60% 90%,rgba(0,0,0,.1)),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),var(--main) !important;border:0 !important;border-radius:0 !important;-webkit-mask:url(paper/tape-l.png) 0 0/10px 100% no-repeat,url(paper/tape-r.png) 100% 0/10px 100% no-repeat,linear-gradient(#000,#000) 10px 0/calc(100% - 20px) 100% no-repeat;mask:url(paper/tape-l.png) 0 0/10px 100% no-repeat,url(paper/tape-r.png) 100% 0/10px 100% no-repeat,linear-gradient(#000,#000) 10px 0/calc(100% - 20px) 100% no-repeat;padding-left:22px;padding-right:22px}
+#perform-btn.blocked{background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 12% 46%,rgba(255,255,255,.1) 52%,transparent 60% 90%,rgba(0,0,0,.1)),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),var(--bg5) !important;color:var(--text)}
+.rect.solid:focus-visible,.rect.go:focus-visible,#lib-actions .btn.new-song:focus-visible,.btn.accent:focus-visible{-webkit-mask:none;mask:none}
+.rect.sr-go:not(:disabled){border:0;color:var(--ink-on) !important;background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 12% 46%,rgba(255,255,255,.1) 52%,transparent 60% 90%,rgba(0,0,0,.1)),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),var(--main) !important;-webkit-mask:url(paper/tape-l.png) 0 0/10px 100% no-repeat,url(paper/tape-r.png) 100% 0/10px 100% no-repeat,linear-gradient(#000,#000) 10px 0/calc(100% - 20px) 100% no-repeat;mask:url(paper/tape-l.png) 0 0/10px 100% no-repeat,url(paper/tape-r.png) 100% 0/10px 100% no-repeat,linear-gradient(#000,#000) 10px 0/calc(100% - 20px) 100% no-repeat;border-radius:0 !important;padding:0 20px}
+.rect.sr-go:focus-visible{-webkit-mask:none;mask:none}
+.rect.sr-go:disabled{background:none;border:0;color:var(--muted2)}
+#share-btn{border-color:var(--blue2)}
+.lg-cue{border-color:var(--blue2) !important}
+.chip.on{background:var(--hl)}
+#view-editor #sidebar,#view-editor #sidebar:not(x){background:#2a2b29;border:0;padding:12px 16px;bottom:-32px}
+#view-editor .palette-item,#view-editor .palette-item:hover{background:var(--bg3);border:0 !important}
+#view-editor .palette-item:hover{background:var(--bg4)}
+#view-editor #audio-bar,#view-editor #audio-bar.empty{background:#1a1b19 !important;border:0}
+#settings-box,#fills-box,#ctx-menu{background:var(--crumple) 0 0/768px,#3a3b39 !important;border:0;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+#save-toast{background:var(--text)}
+.auth-box{padding:30px 34px;rotate:-.5deg}.auth-box h2{border:0}
+/* stage */
+#tp-foot{background:#151614 !important;border:0}
+@media (min-width:821px) and (min-height:561px){
+  #tp-rows{padding-top:14px}
+  .tp-row.now .tp-blk,.tp-list:not(:has(.now)) .tp-row.ahead .tp-blk{position:relative;isolation:isolate;display:flex !important;padding:34px 34px 40px !important;color:var(--on-sec) !important}
+  .tp-row.now .tp-blk::before,.tp-list:not(:has(.now)) .tp-row.ahead .tp-blk::before{content:'';position:absolute;inset:0;z-index:-1;background:url(paper/lip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/lip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,var(--crumple) -90px -60px/768px,var(--sec);-webkit-mask:url(paper/rip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/rip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 54px) no-repeat;mask:url(paper/rip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/rip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 54px) no-repeat}
+  .tp-row.now .tp-unit,.tp-list:not(:has(.now)) .tp-row.ahead .tp-unit{color:var(--on-sec) !important}
+  .tp-row.now .tp-num,.tp-list:not(:has(.now)) .tp-row.ahead .tp-num{font-size:clamp(110px,22vh,220px) !important}
+  .tp-row.now .tp-beats i{border-color:var(--on-sec) !important}.tp-row.now .tp-beats i.on{background:var(--on-sec) !important}
+  #perf-overlay .tp-row:not(.now):not(.ahead) .tp-blk,#perf-overlay .tp-list:has(.now) .tp-row.ahead .tp-blk{background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 12% 46%,rgba(255,255,255,.1) 52%,transparent 60% 90%,rgba(0,0,0,.1)),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),var(--sec);-webkit-mask:url(paper/tape-l.png) 0 0/10px 100% no-repeat,url(paper/tape-r.png) 100% 0/10px 100% no-repeat,linear-gradient(#000,#000) 10px 0/calc(100% - 20px) 100% no-repeat;mask:url(paper/tape-l.png) 0 0/10px 100% no-repeat,url(paper/tape-r.png) 100% 0/10px 100% no-repeat,linear-gradient(#000,#000) 10px 0/calc(100% - 20px) 100% no-repeat;rotate:-2deg;min-width:56px;min-height:40px}
+}
+@media (max-width:820px) and (orientation:portrait){
+  #perf-overlay:not(.list) .tp-row.now::before{opacity:0}
+  #perf-overlay:not(.list) .tp-row.now .tp-blk{position:relative;isolation:isolate;align-self:stretch;margin:0 -10px;padding:min(34px,3.6vh) 10px min(38px,4vh);color:var(--on-sec)}
+  #perf-overlay:not(.list) .tp-row.now .tp-blk::before{content:'';position:absolute;inset:0;z-index:-1;background:url(paper/lip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/lip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,var(--crumple) -90px -60px/768px,var(--sec);-webkit-mask:url(paper/rip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/rip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 54px) no-repeat;mask:url(paper/rip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/rip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 54px) no-repeat;rotate:-.6deg}
+  #perf-overlay:not(.list) .tp-row.now :is(.tp-num,.tp-unit){color:var(--on-sec)}
+  #perf-overlay:not(.list) .tp-row.now .tp-num{font-size:min(40vw,19vh) !important}
+  #perf-overlay:not(.list) .tp-row.now .tp-beats i{border-color:var(--on-sec)}
+  #perf-overlay:not(.list) .tp-row.now .tp-beats i.on{background:var(--on-sec)}
+  #perf-overlay:not(.list) .tp-row.now .tp-next{flex-direction:row;align-items:baseline;justify-content:center;gap:10px}
+  #perf-overlay:not(.list) .tp-row.now .tp-nd{display:none}
+  #perf-overlay:not(.list) .tp-row.now .tp-next .tp-nn{border:0;padding:4px 20px 5px;background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 12% 46%,rgba(255,255,255,.1) 52%,transparent 60% 90%,rgba(0,0,0,.1)),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),var(--nx);color:#14150f !important;-webkit-mask:url(paper/tape-l.png) 0 0/10px 100% no-repeat,url(paper/tape-r.png) 100% 0/10px 100% no-repeat,linear-gradient(#000,#000) 10px 0/calc(100% - 20px) 100% no-repeat;mask:url(paper/tape-l.png) 0 0/10px 100% no-repeat,url(paper/tape-r.png) 100% 0/10px 100% no-repeat,linear-gradient(#000,#000) 10px 0/calc(100% - 20px) 100% no-repeat;rotate:-1.2deg}
+  #perf-overlay:not(.list) .tp-row.now .tp-next.cue{background:none}
+  #perf-overlay:not(.list) .tp-row.now .tp-next.cue .tp-nk{color:var(--text) !important;font-weight:800}
+  #perf-overlay:not(.list) .tp-row.now .tp-fills{padding-top:min(14px,1.4vh)}
+}
+@media (max-width:1024px) and (max-height:560px) and (orientation:landscape){
+  #perf-overlay:not(.list) .tp-row.now::before{opacity:0}
+  #perf-overlay:not(.list) .tp-row.now .tp-blk{position:relative;isolation:isolate;padding:22px 24px 24px !important;color:var(--on-sec);width:auto;justify-self:start}
+  #perf-overlay:not(.list) .tp-row.now .tp-blk::before{content:'';position:absolute;inset:0;z-index:-1;background:url(paper/lip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/lip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,var(--crumple) -90px -60px/768px,var(--sec);-webkit-mask:url(paper/rip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/rip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 54px) no-repeat;mask:url(paper/rip-t.png) var(--r1,0) 0/1200px 28px repeat-x,url(paper/rip-b.png) var(--r2,340px) 100%/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 54px) no-repeat}
+  #perf-overlay:not(.list) .tp-row.now :is(.tp-num,.tp-unit){color:var(--on-sec)}
+  #perf-overlay:not(.list) .tp-row.now .tp-num{font-size:clamp(80px,26vh,120px) !important}
+  #perf-overlay:not(.list) .tp-row.now .tp-beats i{border-color:var(--on-sec)}#perf-overlay:not(.list) .tp-row.now .tp-beats i.on{background:var(--on-sec)}
+}
+@media (max-width:820px){
+  #lib-body #song-list,#lib-body #shared-list{padding:14px 0 24px}
+  .tile.song-row{padding:12px 16px 12px 22px;margin-bottom:28px}
+  .song-row .tile-art{left:-20px}
+  .sr-form{height:18px}
+  #view-editor .section-block,#view-editor .section-block:hover,#view-editor .section-block.selected,#chart-list .section-block.selected{padding:16px 14px 14px}
+  .lg-name{margin-left:-20px}.lg-block{padding-left:0}
+  #view-editor .lg-rail{right:6px;top:12px}
+}
+.song-row:nth-child(4n+2){--r1:-410px;--r2:-90px}.song-row:nth-child(4n+3){--r1:-730px;--r2:210px}.song-row:nth-child(4n+4){--r1:-180px;--r2:-560px}
+#view-editor #sidebar,#view-editor #sidebar:not(x){box-shadow:-24px 0 0 #2a2b29,10px 0 0 #2a2b29}
+.song-row .tile-art{top:-4px;margin-top:0}
+.tp-boxes.rep i.gone::before{opacity:.6}
+@media (max-width:820px){
+  .tile.song-row{padding:16px 16px 20px}
+  .song-row .tile-art{left:-12px;top:-10px;width:44px !important;height:20px !important}
+  #view-editor #sidebar,#view-editor #sidebar:not(x){box-shadow:none}
+}
+@media (max-width:820px) and (orientation:portrait){
+  #perf-overlay:not(.list) .tp-row.now .tp-beats{margin-top:6px}
+  #perf-overlay:not(.list) .tp-row.now .tp-blk{padding-bottom:40px}
+}
+
+/* paper motion */
+.fx-layer{position:fixed;inset:0;z-index:1400;overflow:hidden;pointer-events:none}
+.fx-half,.fx-core,.fx-face{position:absolute;inset:0}
+.fx-core{background:#d9d4c3}
+.fx-sheet{background:var(--crumple) 0 0/900px,#50514f}
+.fx-page{background:var(--crumple) -90px -60px/768px}
+@keyframes tapeOn{0%{clip-path:inset(-20% 100% -20% -5%);translate:0 -3px}70%{clip-path:inset(-20% 0 -20% -5%);translate:0 -3px;scale:1.05}100%{clip-path:inset(-20% -5% -20% -5%);translate:0 0;scale:1}}
+@keyframes swipeOn{from{clip-path:inset(-10% 100% -10% -5%)}to{clip-path:inset(-10% -5% -10% -5%)}}
+@keyframes sheetDown{from{translate:0 -10px;rotate:-1.4deg}to{translate:0 0;rotate:0deg}}
+#view-editor .section-block.anim-in .lg-name{animation:tapeOn .34s steps(6,end) .06s backwards}
+#perf-overlay .tp-boxes i.at::after,#perf-overlay .tp-fill.hit{animation:swipeOn .16s steps(5,end)}
+#perf-overlay .tp-row.now .tp-blk{animation:sheetDown .2s steps(3,end)}
+.tile.song-row{transition:translate .16s steps(3,end)}
+.song-row .tile-art{transition:rotate .16s steps(3,end),translate .16s steps(3,end) !important}
+@media (hover:hover){ .song-row:hover{translate:0 -3px}.song-row:hover .tile-art{rotate:-58deg;translate:-2px -4px} }
+@media (prefers-reduced-motion:reduce){ #view-editor .section-block.anim-in .lg-name,#perf-overlay .tp-boxes i.at::after,#perf-overlay .tp-fill.hit,#perf-overlay .tp-row.now .tp-blk{animation:none}.tile.song-row,.song-row .tile-art{transition:none !important;translate:none !important} }
+@media (max-width:820px) and (max-height:740px) and (orientation:portrait){ #perf-overlay:not(.list) .tp-row.now .tp-num{font-size:min(34vw,15.5vh) !important}#perf-overlay:not(.list) .tp-row.now .tp-fill{padding-top:7px !important;padding-bottom:7px !important} }
+@media (min-width:821px) and (min-height:561px){ .tp-list:not(:has(.now)) .tp-row.ahead .tp-blk{justify-content:flex-start} }
 </style>
 </head>
 <body>
@@ -2601,23 +2743,23 @@ let edLoadedKey = '';        // identity of the track currently loaded in the ed
 let edCueIdx = 0;            // next section to stamp while tapping cues
 
 const TYPES = [
-  {id:'intro',     label:'Intro',      color:'#e9e4d2', key:'i'},
-  {id:'verse',     label:'Verse',      color:'#6b7fd7', key:'v'},
-  {id:'chorus',    label:'Chorus',     color:'#fa8334', key:'c'},
-  {id:'bridge',    label:'Bridge',     color:'#ec6784', key:'b'},
-  {id:'solo',      label:'Solo',       color:'#b4bff0', key:'s'},
-  {id:'breakdown', label:'Breakdown',  color:'#f4b0be', key:'k'},
-  {id:'interlude', label:'Interlude',  color:'#a878b8', key:'l'},
-  {id:'outro',     label:'Outro',      color:'#a9aaa4',    key:'o'},
-  {id:'misc',      label:'Misc',       color:'#85867f',    key:'m'},
+  {id:'intro',     label:'Intro',      color:'#5bc0de', key:'i'},
+  {id:'verse',     label:'Verse',      color:'#4caf6e', key:'v'},
+  {id:'chorus',    label:'Chorus',     color:'#e8c547', key:'c'},
+  {id:'bridge',    label:'Bridge',     color:'#e87d47', key:'b'},
+  {id:'solo',      label:'Solo',       color:'#c85a5a', key:'s'},
+  {id:'breakdown', label:'Breakdown',  color:'#c85a8a', key:'k'},
+  {id:'interlude', label:'Interlude',  color:'#48b3a0', key:'l'},
+  {id:'outro',     label:'Outro',      color:'#888',    key:'o'},
+  {id:'misc',      label:'Misc',       color:'#aaa',    key:'m'},
 ];
 const TM = {};
 TYPES.forEach(t => TM[t.id] = t);
 // legacy fallback so old "pre-chorus" data still renders before migration runs
-TM['pre'] = {id:'pre', label:'Chorus', color:'#ffc08f', key:'p'};
+TM['pre'] = {id:'pre', label:'Chorus', color:'#9b59b6', key:'p'};
 
 // colors applied automatically when a section is flagged pre / post (unless it has a custom color)
-const MOD_COLORS = { pre:'#ffc08f', post:'#c9601f' };
+const MOD_COLORS = { pre:'#9b59b6', post:'#4a90d9' };
 
 // effective display color: explicit custom color > pre/post modifier color > section-type color
 function effColor(sec){
@@ -5633,6 +5775,7 @@ function perfRestRow(row, sec){
   delete row.dataset.live;
 }
 function perfSetCurrent(rows, ci){
+  paperPageOff(rows, ci);
   const secs = currentSong().sections;
   rows.forEach((r, i) => {
     r.classList.toggle('done', ci >= 0 && i < ci);
@@ -7077,6 +7220,109 @@ window.closeShortcuts = function(){
 
 // All functions are now defined — if the page was opened via a share link, render the read-only viewer
 checkSharedLink();
+
+// ─── PAPER MOTION ───
+// Paper is moved by hand, so it steps at about 14 frames a second instead of gliding. Nothing here delays an action:
+// each piece is a throwaway copy on top of a screen that has already changed.
+const paperStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function raggedLine(n, wobble){ return Array.from({ length:n + 1 }, (_, i) => (Math.sin(i * 1.7) * .5 + Math.random() - .5) * wobble); }
+// two halves of a sheet along one ripped line: [left, right], each a wrapper holding the pale torn core and the face
+function tornHalves(w, h, face, lip){
+  const n = Math.max(14, Math.round(h / 14)), r = raggedLine(n, 14), mid = i => w * (.47 + .06 * i / n) + r[i];
+  return [-1, 1].map(side => {
+    const line = k => Array.from({ length:n + 1 }, (_, i) => [mid(i) + k(i), h * i / n]);
+    const poly = pts => 'polygon(' + (side < 0 ? [[0, 0], ...pts, [0, h]] : [[w, 0], ...pts, [w, h]]).map(q => q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px').join(',') + ')';
+    const el = document.createElement('div'); el.className = 'fx-half';
+    const core = document.createElement('i'), top = face.cloneNode(true);
+    core.className = 'fx-core'; core.style.clipPath = poly(line(i => side < 0 ? 5 + Math.abs(r[(i + 5) % n]) * .6 : 0));
+    top.classList.add('fx-face'); top.style.clipPath = poly(line(i => side < 0 ? 0 : 5 + Math.abs(r[(i + 3) % n]) * .6));
+    if(lip) core.style.background = lip;
+    el.append(core, top); return el;
+  });
+}
+function fxLayer(){ const d = document.createElement('div'); d.className = 'fx-layer'; d.setAttribute('aria-hidden', 'true'); document.body.appendChild(d); return d; }
+// Perform: the chart page is ripped down the middle and the stage is behind it
+function paperRipOpen(){
+  if(paperStill()) return;
+  const L = fxLayer(), w = innerWidth, h = innerHeight;
+  const face = document.createElement('div'); face.className = 'fx-sheet';
+  const [a, b] = tornHalves(w, h, face);
+  L.append(b, a);
+  const o = { duration:520, easing:'steps(8, end)', fill:'forwards' };
+  a.style.transformOrigin = '20% 100%'; b.style.transformOrigin = '80% 100%';
+  a.animate([{ transform:'none' }, { transform:'translateX(-3%) rotate(-3deg)', offset:.3 }, { transform:'translateX(-85%) rotate(-19deg)' }], o);
+  b.animate([{ transform:'none' }, { transform:'translateX(2%) rotate(2deg)', offset:.3 }, { transform:'translateX(85%) rotate(16deg)' }], o).onfinish = () => L.remove();
+  setTimeout(() => L.remove(), 900);
+}
+// on stage: the finished section's count is ripped off and the next one is already under it
+function paperPageOff(rows, ci){
+  const i = rows.findIndex ? rows.findIndex(r => r.classList.contains('now')) : [...rows].findIndex(r => r.classList.contains('now'));
+  if(i < 0 || i === ci || paperStill()) return;
+  const blk = rows[i].querySelector('.tp-blk'), q = blk.getBoundingClientRect();
+  if(!q.width || q.bottom < 0 || q.top > innerHeight) return;
+  const face = document.createElement('div'); face.className = 'fx-page'; face.style.backgroundColor = rows[i].style.getPropertyValue('--sec');
+  const L = fxLayer(), box = document.createElement('div');
+  box.style.cssText = `position:absolute;left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px`;
+  const [a, b] = tornHalves(q.width, q.height, face); box.append(a, b); L.append(box);
+  const o = { duration:300, easing:'steps(5, end)', fill:'forwards' };
+  a.animate([{ transform:'translate(-18%,8%) rotate(-5deg)' }, { transform:'translate(-125%,60%) rotate(-28deg)' }], o);
+  b.animate([{ transform:'translate(18%,4%) rotate(4deg)' }, { transform:'translate(125%,40%) rotate(22deg)' }], o);
+  setTimeout(() => L.remove(), 340);
+}
+// deleting a section: that strip of the chart is screwed up into a ball and dropped
+function paperCrumple(rect, tape){
+  if(paperStill()) return;
+  const L = fxLayer(), c = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1);
+  c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'; c.width = innerWidth * dpr; c.height = innerHeight * dpr; L.append(c);
+  const g = c.getContext('2d'); g.scale(dpr, dpr);
+  const nx = 16, ny = 6, R = Math.min(52, rect.height * .5), cx = rect.left + rect.width * .42, cy = rect.top + rect.height / 2, P = [];
+  for(let y = 0; y <= ny; y++) for(let x = 0; x <= nx; x++){
+    const ang = Math.random() * 6.283, rad = R * Math.sqrt(Math.random());
+    const edge = x === 0 || x === nx || y === 0 || y === ny;
+    P.push({ x:rect.left + rect.width * x / nx, y:rect.top + rect.height * y / ny, bx:Math.cos(ang) * (edge ? R : rad), by:Math.sin(ang) * (edge ? R : rad) * .9, s:Math.random(), j:Math.random() * 6 });
+  }
+  const T = [];
+  for(let y = 0; y < ny; y++) for(let x = 0; x < nx; x++){
+    const k = y * (nx + 1) + x, t = x < 3 && y > 0 && y < 3;
+    T.push([k, k + 1, k + nx + 1, t, Math.random()], [k + 1, k + nx + 2, k + nx + 1, t, Math.random()]);
+  }
+  const hex = /^#[0-9a-f]{6}$/i.test(tape) ? tape : '#50514f', rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  let f = 0; const N = 13;
+  const draw = () => {
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    if(f > N){ L.remove(); return; }
+    const t = Math.min(1, f / 7), e = 1 - Math.pow(1 - t, 2.2), drop = f > 7 ? Math.pow((f - 7) / 6, 2) : 0;
+    const ox = drop * 60, oy = drop * (innerHeight - cy + 90), spin = drop * 1.6, cs = Math.cos(spin), sn = Math.sin(spin);
+    const pts = P.map(q => {
+      const bx = q.bx * cs - q.by * sn, by = q.bx * sn + q.by * cs;
+      const k = Math.min(1, e * (.8 + q.s * .35)), w = Math.sin(q.j + f * 1.9) * 7 * (t < 1 ? t : .15);
+      return [q.x + (cx + bx - q.x) * k + ox * k + w, q.y + (cy + by - q.y) * k + oy * k + w * .6];
+    });
+    T.forEach(([a, b, d, tp, sh]) => {
+      const A = pts[a], B = pts[b], D = pts[d];
+      const turn = Math.atan2(B[1] - A[1], B[0] - A[0]) + Math.atan2(D[1] - A[1], D[0] - A[0]);
+      const l = 1 + (Math.sin(turn + sh * 2.4) * .34 - .06) * Math.min(1, t * 2), base = tp ? rgb : [80, 81, 79];
+      g.fillStyle = g.strokeStyle = 'rgb(' + base.map(v => Math.max(0, Math.min(255, v * l)) | 0) + ')';
+      g.beginPath(); g.moveTo(...A); g.lineTo(...B); g.lineTo(...D); g.closePath(); g.fill(); g.lineWidth = .7; g.stroke();
+    });
+    f++; setTimeout(() => requestAnimationFrame(draw), 52);
+  };
+  draw();
+}
+{
+  const start = window.startPerf, drop = window.removeSection;
+  window.startPerf = function(...args){
+    const ov = document.getElementById('perf-overlay'), was = ov.classList.contains('active'), out = start.apply(this, args);
+    if(!was && ov.classList.contains('active')) paperRipOpen();
+    return out;
+  };
+  window.removeSection = function(i){
+    const el = document.querySelector(`#chart-list .section-block[data-idx="${i}"]`), q = el && el.getBoundingClientRect();
+    const seen = q && q.bottom > 0 && q.top < innerHeight, tape = el && el.style.getPropertyValue('--sec').trim();
+    drop(i);
+    if(seen) paperCrumple(q, tape);
+  };
+}
 </script>
 </body>
 </html>
