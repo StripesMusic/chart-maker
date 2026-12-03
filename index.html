@@ -1880,6 +1880,172 @@ body{font-variant-numeric:tabular-nums}
 .tile-scrim{opacity:.55 !important}
 .tile-art{filter:none !important}
 @media (max-width: 560px){ #lib-header{padding:16px 14px;gap:12px} #lib-actions{gap:6px} #lib-actions .btn{padding:10px 12px} .lib-seg{gap:6px} }
+
+/* ══════════ ONE CHART, THREE VIEWS ══════════
+   A song is its sections in order; a section is its bars. Both are drawn the same way
+   everywhere: library strip, editor boxes, performance boxes, song bar. */
+:root{--bg:#17181a;--bg2:#1f2123;--bg3:#27292c;--bg4:#303337;--bg5:#3c4045;--border:#2c2f32}
+.rect.solid,.rect.go,#lib-actions .btn.new-song,.btn.accent{background:var(--text);border-color:var(--text);color:#17181a}
+.rect.solid:hover,.rect.go:hover,#lib-actions .btn.new-song:hover,.btn.accent:hover{background:#fff;border-color:#fff;color:#17181a}
+#perform-btn.blocked{background:var(--bg4);color:var(--text);border-color:transparent}
+/* login */
+#view-auth{align-items:stretch;text-align:left;padding:24px}
+.auth-box{width:100%;max-width:360px;margin:0 auto;padding:0;background:none;border:0;box-shadow:none}
+.auth-box h2{font-size:32px;letter-spacing:-.02em}
+.auth-sub{margin:6px 0 24px;color:var(--muted)}
+.auth-input,.auth-box .btn{min-height:48px;border-radius:8px;font-size:16px}
+/* library */
+#lib-header{border:0;max-width:1180px;width:100%;margin:0 auto;padding:28px 24px 14px}
+#lib-actions{flex-wrap:nowrap}
+#lib-search{width:220px;height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--bg3);color:var(--text);font-size:16px;outline-offset:2px}
+#song-list,#shared-list{display:flex;flex-direction:column;gap:0;max-width:1180px;margin:0 auto;padding:0 24px 24px}
+.lib-sub{max-width:1180px;margin:0 auto;padding:18px 24px 8px;font-size:16px;color:var(--text)}
+.lib-none{padding:30px 0;color:var(--muted)}
+.tile.song-row{container-type:normal;aspect-ratio:auto;height:auto;display:grid;grid-template-columns:52px minmax(130px,230px) minmax(0,1fr) 78px auto;align-items:center;gap:18px;padding:12px 0;border-radius:0;background:none;border:0;border-top:1px solid var(--border);overflow:visible;animation:none;box-shadow:none}
+.song-row .tile-art{position:static;inset:auto;width:52px;height:52px;border-radius:8px;background-size:cover;background-position:center;filter:none !important;transform:none !important}
+.sr-id{min-width:0}.sr-id h3{font-size:18px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-id p{margin-top:2px;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-form{display:flex;gap:2px;height:36px;border-radius:6px;overflow:hidden}
+.sr-form i{min-width:3px;display:flex;align-items:center;background:var(--sec);font-style:normal;container-type:inline-size;overflow:hidden}
+.sr-form span:not(.form-empty){padding:0 7px;font-size:13px;font-weight:600;color:var(--on-sec);white-space:nowrap}
+@container (max-width:60px){ .sr-form i span{display:none} }
+.form-empty{align-self:center;color:var(--muted2);font-size:14px}
+.sr-nums{font-size:13px;line-height:1.45;color:var(--muted);text-align:right}
+@media (hover:hover){ .song-row:hover .sr-id h3{text-decoration:underline;text-underline-offset:3px} }
+/* editor */
+#view-editor #ed-header{border:0;padding:14px 24px 8px}
+#view-editor #chart-area{padding:6px 24px 32px}
+#chart-area > *{max-width:1180px;margin-left:auto !important;margin-right:auto !important}
+#ed-top{display:flex;align-items:center;gap:20px;margin-bottom:10px}
+#view-editor #global-notes{flex:1;height:38px;padding:8px 0;resize:none;border:0;border-radius:0;background:none;font-size:15px;color:var(--text)}
+#view-editor #chart-stats{font-size:14px;color:var(--muted);white-space:nowrap}
+#view-editor #chart-list{gap:0}
+#view-editor .section-block,#view-editor .section-block:hover{min-height:0;background:none;border-top:1px solid var(--border);border-radius:0;overflow:visible;padding:14px 0;gap:22px}
+#view-editor .section-block.selected{background:var(--bg2);outline:0;box-shadow:0 0 0 12px var(--bg2);border-top-color:transparent;border-radius:2px}
+#view-editor .section-block.playing{box-shadow:-12px 0 0 -8px var(--sec)}
+#view-editor .section-block.drag-over-top{box-shadow:0 -3px 0 var(--text)}
+#view-editor .section-block.drag-over-bot{box-shadow:0 3px 0 var(--text)}
+.lg-side{flex:0 0 150px;min-width:0}
+.lg-head{flex-wrap:wrap;gap:2px 7px;min-height:0}
+.lg-name{padding:3px 9px 4px;border-radius:6px;background:var(--sec);color:var(--on-sec) !important;font-size:17px !important;font-weight:650;white-space:normal}
+.lg-num,.lg-rep{display:inline !important;font-size:15px;font-weight:600;color:var(--text)}
+.lg-block{width:auto;flex-direction:row;justify-content:flex-start;gap:5px;padding:8px 0 0;background:none;color:var(--muted)}
+.lg-block .lg-bars{width:34px;height:26px !important;line-height:26px !important;font-size:15px !important;font-weight:500;background:var(--bg3);border-radius:6px;color:var(--text)}
+.lg-unit{height:auto;margin:0;padding:0;font-size:14px;font-weight:400;line-height:1.3;opacity:1;white-space:normal}
+.lg-ts{height:26px;margin:0 0 0 6px}.lg-ts :is(input,select),.lg-slash{font-size:14px}
+#view-editor .lg-body{padding:0;gap:6px;justify-content:flex-start}
+.lg-boxes,.tp-boxes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.lg-boxes:active{scale:1 !important}
+:is(.lg-boxes,.tp-boxes) i{position:relative;height:38px;border-radius:4px;background:var(--bg3);overflow:hidden;font-style:normal}
+:is(.lg-boxes,.tp-boxes) b{position:absolute;left:7px;top:5px;font-size:12px;font-weight:500;color:var(--muted)}
+:is(.lg-boxes,.tp-boxes) em{position:absolute;right:6px;top:5px;font-size:12px;font-style:normal;color:var(--text)}
+:is(.lg-boxes,.tp-boxes) i.odd{box-shadow:inset 0 0 0 2px var(--border2)}
+:is(.lg-boxes,.tp-boxes) u{position:absolute;bottom:0;height:13px;background:var(--accent)}
+@media (hover:hover){ .lg-boxes:hover i{background:var(--bg4)} }
+#view-editor .lg-notes{height:28px;font-size:16px;color:var(--text);border-radius:0}
+#view-editor .lg-notes::placeholder{color:var(--muted2)}
+.lg-tools{display:none;align-items:center;flex-wrap:wrap;gap:8px 12px;padding-top:4px}
+.section-block.selected .lg-tools,.section-block:focus-within .lg-tools{display:flex}
+#view-editor .lg-chips{margin:0;flex:0 1 auto;justify-content:flex-start;gap:6px}
+#view-editor .lg-chips > *{opacity:1}
+.lg-tools .chip,.lg-cue{height:32px;padding:0 10px;font-size:13px;border-radius:6px}
+.lg-cue{padding:0 4px;border-color:var(--border2);color:var(--text)}
+.chip.on{background:var(--text);border-color:var(--text);color:#17181a}
+.lg-fills{height:32px;font-size:14px;color:var(--text)}.lg-fills.has,.lg-fills:hover{color:var(--text)}.lg-dots{display:none}
+#view-editor .lg-rail{width:auto;border:0;flex-direction:row;align-items:flex-start;padding:0}
+.lg-dup,.lg-del{display:none !important}
+#view-editor .lg-rail .circ{width:34px;height:34px;background:none}
+#view-editor #sidebar{width:100%;display:flex;flex-direction:row;align-items:center;gap:14px;margin-top:16px;padding:0;border:0;border-top:1px solid var(--border);background:none;overflow:visible;padding-top:16px}
+.add-lbl{font-size:15px;color:var(--muted)}
+#view-editor #section-palette{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;padding:0}
+#view-editor .palette-item{width:auto;height:36px;padding:0 12px;gap:8px;border:0 !important;border-radius:6px;background:var(--bg3)}
+#view-editor .palette-item:hover{background:var(--bg4)}
+#view-editor .pal-name{font-size:15px;font-weight:500}
+#view-editor .palette-item .dot{display:block;border-radius:3px}
+#view-editor .palette-item .key-hint{border:0;width:auto;flex:none;color:var(--muted2);font-size:13px}
+#view-editor #audio-bar,#view-editor #audio-bar.empty{border:0;background:var(--bg2);padding:10px 24px calc(10px + env(safe-area-inset-bottom))}
+#view-editor #audio-bar-player,#view-editor #audio-bar-player iframe{width:142px;height:80px;border-radius:6px}
+#view-editor .sync-tap{border:0;background:var(--bg4);color:var(--text);border-radius:8px;font-size:15px}
+#view-editor .sync-time{font-size:14px}
+.set-acts{display:flex;justify-content:space-between;padding:10px 0}
+/* performing */
+.tp-fk{color:var(--accent)}
+.tp-boxes{display:none}
+.tp-row.now .tp-boxes{display:grid;cursor:default;margin-top:4px}
+.tp-row.now .tp-boxes i{height:clamp(34px,5.4vh,58px);transition:background .08s}
+.tp-boxes i.gone{opacity:.4}
+.tp-boxes i.at{background:var(--sec);opacity:1}.tp-boxes i.at b{color:var(--on-sec);font-weight:700}.tp-boxes i.at u{box-shadow:0 -2px 0 var(--bg3)}
+#tp-head{border:0}#tp-foot{border:0;background:var(--bg2)}
+@media (min-width:821px) and (min-height:561px){
+  #tp-rows{padding:6px 24px 16px}
+  .tp-list{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,25vw,340px);grid-auto-rows:min-content;gap:0 34px;max-width:1500px;min-height:100%}
+  .tp-row{grid-column:2}
+  .tp-row.done{display:none}
+  .tp-row.now,.tp-list:not(:has(.now)) .tp-row.ahead{grid-column:1;grid-row:1 / span 60;display:block;background:none;border-radius:0;overflow:visible}
+  .tp-row.now .tp-blk{display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:16px;min-width:0;padding:4px 0 0;background:none;color:var(--sec)}
+  .tp-row.now .tp-num{font-size:clamp(120px,25vh,250px);line-height:.9}
+  .tp-row.now .tp-unit{font-size:clamp(36px,6.5vh,64px);margin:0;opacity:1;color:var(--text)}
+  .tp-row.now .tp-beats{margin:0 0 0 12px;gap:10px}.tp-row.now .tp-beats i{width:20px;height:20px}
+  .tp-row.now .tp-body{padding:12px 0 0}
+  .tp-row.now .tp-name{font-size:clamp(38px,6.6vh,68px)}
+  .tp-row.now .tp-notes{max-width:none}
+  .tp-row.now .tp-prog{display:none}
+  .tp-row:not(.now){min-height:0;background:none;border-radius:0;border-top:1px solid var(--border);padding:10px 0;align-items:flex-start;overflow:visible}
+  .tp-row:not(.now) .tp-blk{--blk:44px;min-height:44px;padding:4px;border-radius:8px}
+  .tp-row:not(.now) .tp-num{font-size:21px}.tp-row:not(.now) .tp-unit{display:none}
+  .tp-row:not(.now) .tp-body{padding:0 0 0 14px;gap:2px}
+  .tp-row:not(.now) .tp-name{font-size:20px;white-space:normal}
+  .tp-row:not(.now) .tp-meta{white-space:normal;line-height:1.35}
+  .tp-row.ahead .tp-name{font-size:26px}
+  .tp-row.incoming{outline:0;background:none}.tp-row.incoming .tp-blk{--blk:64px;min-height:64px}.tp-row.incoming .tp-num{font-size:40px}
+}
+/* phones */
+@media (max-width:820px){
+  #lib-header{padding:18px 14px 10px;flex-wrap:wrap}
+  #lib-actions{flex:1 1 100%}#lib-search{flex:1;width:auto;min-width:0}
+  #song-list,#shared-list{padding:0 14px 20px}
+  .tile.song-row{grid-template-columns:46px minmax(0,1fr) auto;gap:8px 12px}
+  .song-row .tile-art{width:46px;height:46px}
+  .sr-form{grid-column:1 / -1;grid-row:2;height:20px}.sr-form i span{display:none}.sr-nums{display:none}
+  .sr-go{height:44px}
+  #view-editor #ed-header{padding:10px 14px}
+  #view-editor #chart-area{padding:4px 14px 20px}
+  #ed-top{flex-direction:column;align-items:stretch;gap:0}
+  #view-editor .section-block,#view-editor .section-block:hover{flex-wrap:wrap;gap:8px 12px;position:relative}
+  #view-editor .section-block.selected{box-shadow:0 0 0 10px var(--bg2)}
+  .lg-side{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-right:46px}
+  .lg-block{padding:0}
+  #view-editor .lg-body{flex:1 1 100%}
+  #view-editor .lg-rail{position:absolute;right:0;top:10px}#view-editor .lg-rail .circ{width:40px;height:40px}
+  .lg-boxes i{height:34px}
+  #view-editor #sidebar{flex-direction:column;align-items:flex-start;gap:8px}
+  #view-editor .palette-item{height:44px;background:var(--bg3)}
+  #view-editor #audio-bar:not(.empty){position:sticky;bottom:0;z-index:15;padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+  #view-editor #audio-bar:not(.empty) #audio-panel{flex-direction:row;align-items:center;gap:8px}
+  #view-editor #audio-bar-player,#view-editor #audio-bar-player iframe{width:76px;height:44px;aspect-ratio:auto}
+  #view-editor #audio-side{flex:1}#view-editor .sync-row{gap:6px}
+  #view-editor .sync-time,#view-editor #audio-bar .vol{display:none}
+  .chip,.lg-tools .chip,.lg-cue{height:38px}
+  #perf-overlay:not(.list) .tp-row.now .tp-boxes{margin-top:14px}
+}
+@media (max-width:1024px) and (max-height:560px) and (orientation:landscape){ .tp-row.now .tp-boxes{display:none !important} }
+.tp-boxes i{background:var(--bg5)}
+.tp-boxes i.gone{background:var(--bg4);opacity:.65}
+.tp-boxes b{color:var(--text)}
+#save-toast{top:calc(14px + env(safe-area-inset-top));bottom:auto !important;left:50%;right:auto;translate:-50% 0}
+#view-editor #sidebar{position:sticky;bottom:-32px;z-index:4;background:var(--bg);padding-bottom:12px}
+.lg-name{line-height:1.25 !important}
+@media (max-width:820px){
+  #view-editor #sidebar{position:static}
+  #view-editor #section-palette{flex-wrap:wrap;overflow:visible}
+}
+@media (max-width:560px){
+  #view-editor #song-id-wrap{flex:1 1 calc(100% - 110px)}
+  #view-editor .ed-header-right > .circ{order:1}
+  #view-editor .ed-header-right > .ed-field{order:3}
+  #view-editor .ed-lbl{display:none}
+  #view-editor .ed-header-right > .ed-field:first-child::after{content:'BPM';font-size:14px;color:var(--muted)}
+}
 </style>
 </head>
 <body>
@@ -1937,7 +2103,8 @@ body{font-variant-numeric:tabular-nums}
 
 <div id="view-auth" class="view">
   <div class="auth-box">
-    <h2 style="color:var(--accent); letter-spacing: 5px; margin-bottom: 20px;">DRUM CHARTS</h2>
+    <h2>Drum Charts</h2>
+    <p class="auth-sub">Log in to open your charts.</p>
     <button type="button" id="auth-google" class="btn google-btn" onclick="handleGoogleAuth()">
       <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72a5.4 5.4 0 0 1 0-3.44V4.95H.96a9 9 0 0 0 0 8.1l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>
       <span>Continue with Google</span>
@@ -1946,8 +2113,8 @@ body{font-variant-numeric:tabular-nums}
     <input type="email" id="auth-email" class="auth-input" placeholder="Email">
     <input type="password" id="auth-pass" class="auth-input" placeholder="Password">
     <div style="margin-top: 20px; display: flex; gap: 10px;">
-      <button class="btn accent" style="flex:1" onclick="handleAuth('login')">Login</button>
-      <button class="btn" style="flex:1" onclick="handleAuth('signup')">Sign Up</button>
+      <button class="btn accent" style="flex:1" onclick="handleAuth('login')">Log in</button>
+      <button class="btn" style="flex:1" onclick="handleAuth('signup')">Sign up</button>
     </div>
     <p id="auth-error" style="color:var(--red); font-size: 13px; margin-top: 15px; letter-spacing: 1px;"></p>
   </div>
@@ -1960,12 +2127,9 @@ body{font-variant-numeric:tabular-nums}
       <div id="lib-subtitle">Your song library</div>
     </div>
     <div id="lib-actions">
-      <button class="btn new-song" onclick="newSong()">+ New song</button>
-      <div class="lib-seg">
-        <button class="btn" onclick="exportLibrary()">Export</button>
-        <button class="btn" onclick="document.getElementById('import-input').click()">Import</button>
-      </div>
-      <button class="btn lib-quiet" onclick="handleLogout()">Log out</button>
+      <input id="lib-search" type="search" placeholder="Find a song" aria-label="Find a song" autocomplete="off" oninput="renderLibrary()">
+      <button class="btn new-song" onclick="newSong()">New song</button>
+      <button class="circ" onclick="openLibMenu(event)" title="More" aria-label="More"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></button>
     </div>
   </div>
   <div id="lib-body">
@@ -2008,6 +2172,17 @@ body{font-variant-numeric:tabular-nums}
     </div>
   </div>
 
+  <div id="ed-main">
+    <div id="chart-area">
+      <div id="ed-top">
+        <textarea id="global-notes" rows="1" placeholder="Song notes: key, feel, gear" aria-label="Song notes" oninput="saveSongMeta()"></textarea>
+        <div id="chart-stats"></div>
+      </div>
+      <div id="drop-hint"><b>Start the chart</b><i>Pick the first section below</i></div>
+      <div id="chart-list"></div>
+      <div id="sidebar"><span class="add-lbl">Add</span><div id="section-palette"></div></div>
+    </div>
+  </div>
   <div id="audio-bar" class="empty">
     <div id="audio-setup">
       <span class="audio-label"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg>Track</span>
@@ -2020,29 +2195,6 @@ body{font-variant-numeric:tabular-nums}
       <div id="audio-side">
         <div id="sync-panel"></div>
       </div>
-    </div>
-  </div>
-
-  <div id="ed-main">
-    <div id="sidebar">
-      <div class="sidebar-section-label">Add section</div>
-      <div id="section-palette"></div>
-      <div id="sidebar-footer">
-        <label for="global-notes">Song notes</label>
-        <textarea id="global-notes" placeholder="Key, feel, gear notes…" oninput="saveSongMeta()"></textarea>
-      </div>
-    </div>
-    <div id="chart-area">
-      <div id="drop-hint"><b>No sections yet</b><i>Pick a section type to start the chart</i></div>
-      <div id="chart-list"></div>
-    </div>
-  </div>
-
-  <div id="ed-footer">
-    <div id="chart-stats"></div>
-    <div class="ed-foot-acts">
-      <button class="rect quiet" onclick="clearChart()">Clear chart</button>
-      <button class="rect quiet danger" id="delete-song-btn" onclick="deleteSong()">Delete song</button>
     </div>
   </div>
 </div>
@@ -2111,7 +2263,7 @@ body{font-variant-numeric:tabular-nums}
     <div class="set-note" id="set-playhead-note"></div>
 
     <label class="set-row">
-      <span class="set-name">Count-in</span>
+      <span class="set-name">On-screen count</span>
       <select class="set-select" id="set-countin" onchange="setCountInMode(this.value)">
         <option value="all">Sections + fills</option>
         <option value="sections">Sections only</option>
@@ -2120,7 +2272,7 @@ body{font-variant-numeric:tabular-nums}
     </label>
 
     <label class="set-row">
-      <span class="set-name">Click the band in</span>
+      <span class="set-name">Clicks before start</span>
       <select class="set-select" id="set-leadin" onchange="setLeadIn(this.value)">
         <option value="0">Off</option>
         <option value="1">1 bar</option>
@@ -2136,6 +2288,10 @@ body{font-variant-numeric:tabular-nums}
         <option value="off">Manual</option>
       </select>
     </label>
+    <div class="set-acts">
+      <button class="rect quiet" onclick="closeSettings();clearChart()">Clear chart</button>
+      <button class="rect quiet danger" id="delete-song-btn" onclick="closeSettings();deleteSong()">Delete song</button>
+    </div>
   </div>
 </div>
 <div id="share-overlay" onmousedown="if(event.target===this)closeShare()">
@@ -2152,7 +2308,7 @@ body{font-variant-numeric:tabular-nums}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential, getRedirectResult, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, addDoc, getDocs, collection, query, where, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -2320,6 +2476,9 @@ function googleErrorMessage(e){
 window.handleGoogleAuth = async () => {
     const btn = document.getElementById('auth-google');
     document.getElementById('auth-error').textContent = "";
+    // in the iPhone app, Google opens in the phone's own sign-in sheet
+    const native = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.googleSignIn;
+    if(native){ native.postMessage('start'); return; }
     btn.disabled = true;
     try {
         await signInWithPopup(auth, googleProvider);
@@ -2338,6 +2497,10 @@ window.handleGoogleAuth = async () => {
 // coming back from a redirect sign-in: success fires onAuthStateChanged; only errors need handling here
 getRedirectResult(auth).catch(e => { console.warn('Google redirect sign-in failed', e); showAuthError(googleErrorMessage(e)); });
 
+window.appGoogleSignIn = async idToken => {
+    try { await signInWithCredential(auth, GoogleAuthProvider.credential(idToken)); }
+    catch(e) { console.warn('Google sign-in failed', e); showAuthError(googleErrorMessage(e)); }
+};
 window.handleLogout = () => signOut(auth);
 
 onAuthStateChanged(auth, async (user) => {
@@ -3616,38 +3779,49 @@ window.renderLibrary = function(){
   renderSharedLib();
   if(!library.length){ empty.style.display='block'; return; }
   empty.style.display = 'none';
-  [...library].reverse().forEach((song, i) => {
-    const secs = song.sections || [];
-    const totalBars = secs.reduce((a,s)=>a+(secBarsShown(s)*s.repeats),0);
-    const name = song.name || 'Untitled';
-    const card = document.createElement('article');
-    card.className = 'tile' + (peopleCount(song.shareCode) ? ' has-badge' : '');
-    card.tabIndex = 0;
+  const q = document.getElementById('lib-search').value.trim().toLowerCase();
+  const found = [...library].reverse().filter(s => !q || ((s.name || 'Untitled') + ' ' + (s.artist || '')).toLowerCase().includes(q));
+  if(!found.length) list.innerHTML = '<p class="lib-none">No song matches that.</p>';
+  found.forEach(song => {
+    const name = song.name || 'Untitled', people = peopleCount(song.shareCode);
+    const card = songRow(song, people ? 'Shared with ' + people : '', () => window.openSong(song.id), () => { window.openSong(song.id); window.startPerf(); });
     card.dataset.id = song.id;
-    card.style.animationDelay = Math.min(i*0.03, 0.36) + 's';
-    card.innerHTML = `
-      <div class="tile-art"></div>
-      <div class="tile-scrim"></div>
-      ${peopleCount(song.shareCode) ? `<div class="tile-badge">${ico('users')}Shared · ${peopleCount(song.shareCode)}</div>` : ''}
-      <div class="tile-acts">
-        <button class="tile-act danger" title="Delete" aria-label="Delete ${esc(name)}" onclick="event.stopPropagation();deleteSongById(${song.id})">${ico('x')}</button>
-      </div>
-      <div class="tile-top">
-        <h3 class="tile-title"><span class="tt-stroke" aria-hidden="true">${esc(name)}</span><span class="tt-fill">${esc(name)}</span></h3>
-        ${song.artist ? `<div class="tile-artist">${esc(song.artist)}</div>` : ''}
-      </div>
-      <div class="tile-bot">
-        <div class="tile-meta">${song.bpm} BPM · ${Math.round(totalBars)} bars<br>${libDate(song.created)}</div>
-        <div class="tile-dots">${coverDots(secs)}</div>
-      </div>`;
-    applyCover(card.querySelector('.tile-art'), song);
-    card.onclick = () => window.openSong(song.id);
-    card.onkeydown = e => {
-      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); window.openSong(song.id); }
-    };
     list.appendChild(card);
   });
 }
+// a song as a row: what it is, its shape, and a way straight into performing it
+function songForm(song){
+  const secs = song.sections || [];
+  if(!secs.length) return '<span class="form-empty">No sections yet</span>';
+  return secs.map((x, i) => { const c = effColor(x); return `<i style="flex:${Math.max(1, secBarsShown(x) * x.repeats)} 1 0;--sec:${c};--on-sec:${onColor(c)}"><span>${esc(sectionDisplay(song, i))}</span></i>`; }).join('');
+}
+function songRow(song, note, open, perform){
+  const name = song.name || 'Untitled';
+  const bars = Math.round((song.sections || []).reduce((a, x) => a + secBarsShown(x) * x.repeats, 0));
+  const ready = song.audio && song.audio.type === 'youtube' && songCueCount(song) > 0;
+  const row = document.createElement('article');
+  row.className = 'tile song-row'; row.tabIndex = 0;
+  row.innerHTML = `<div class="tile-art"></div>
+    <div class="sr-id"><h3>${esc(name)}</h3><p>${[song.artist, note].filter(Boolean).map(esc).join(' \u00b7 ')}</p></div>
+    <div class="sr-form" aria-hidden="true">${songForm(song)}</div>
+    <div class="sr-nums">${song.bpm} BPM<br>${bars} bars</div>
+    <button type="button" class="rect sr-go"${ready ? '' : ' disabled title="Add a track and tap a cue first"'} aria-label="Perform ${esc(name)}">${ico('play')}<span>Perform</span></button>`;
+  applyCover(row.querySelector('.tile-art'), song);
+  row.onclick = open;
+  row.onkeydown = e => { if(e.target === row && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); open(); } };
+  row.querySelector('.sr-go').onclick = e => { e.stopPropagation(); perform(); };
+  return row;
+}
+window.openLibMenu = function(ev){
+  ev.stopPropagation();
+  const r = ev.currentTarget.getBoundingClientRect();
+  showCtx(r.right, r.bottom + 6, [
+    {id:'ex', icon:'upload', label:'Export all charts', run:()=>window.exportLibrary()},
+    {id:'im', icon:'paste', label:'Import charts', run:()=>document.getElementById('import-input').click()},
+    '---',
+    {id:'out', icon:'exit', label:'Log out', run:()=>window.handleLogout()},
+  ], { alignRight:true });
+};
 
 window.copyCloudChart = function(code){
   const data = cloudMeta[code]; if(!data) return;
@@ -3663,28 +3837,10 @@ function renderSharedLib(){
   document.getElementById('shared-lib-count').textContent = items.length || '';
   list.innerHTML = '';
   items.forEach(([song, data], i) => {
-    const code = songCode(song), name = song.name || 'Untitled', role = myRoleFor(data);
-    const secs = song.sections || [];
-    const totalBars = secs.reduce((a,s)=>a+(secBarsShown(s)*s.repeats),0);
-    const card = document.createElement('article');
-    card.className = 'tile has-badge'; card.tabIndex = 0; card.dataset.code = code;
-    card.style.animationDelay = Math.min(i*0.03, 0.36) + 's';
-    card.innerHTML = `
-      <div class="tile-art"></div>
-      <div class="tile-scrim"></div>
-      <div class="tile-badge">${ico(role === 'editor' ? 'edit' : role === 'commenter' ? 'comment' : 'focus')}${esc(ROLE_NAMES[role] || '')}</div>
-      <div class="tile-top">
-        <h3 class="tile-title"><span class="tt-stroke" aria-hidden="true">${esc(name)}</span><span class="tt-fill">${esc(name)}</span></h3>
-        ${song.artist ? `<div class="tile-artist">${esc(song.artist)}</div>` : ''}
-        <div class="tile-owner">From ${esc(data.ownerName || data.ownerEmail || 'someone')}</div>
-      </div>
-      <div class="tile-bot">
-        <div class="tile-meta">${song.bpm} BPM · ${Math.round(totalBars)} bars<br>${data.updated ? 'Edited ' + libDate(data.updated) : ''}</div>
-        <div class="tile-dots">${coverDots(secs)}</div>
-      </div>`;
-    applyCover(card.querySelector('.tile-art'), song);
-    card.onclick = () => window.openCloudChart(code);
-    card.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); window.openCloudChart(code); } };
+    const code = songCode(song), role = myRoleFor(data);
+    const card = songRow(song, 'From ' + (data.ownerName || data.ownerEmail || 'someone') + (ROLE_NAMES[role] ? ' \u00b7 ' + ROLE_NAMES[role] : ''),
+      () => window.openCloudChart(code), async () => { await window.openCloudChart(code); window.startPerf(); });
+    card.dataset.code = code;
     list.appendChild(card);
   });
 }
@@ -3938,6 +4094,18 @@ window.duplicateSongById = function(id){
 }
 window.clearChart = function(){ if(confirm('Clear?')){ currentSong().sections = []; window.save(); window.renderChart(); } }
 
+// ─── BAR BOXES ───
+// A section drawn the way a paper chart is: one box per bar, fills marked where they fall.
+function barBoxes(song, sec){
+  return secLayout(song, sec).map(b => {
+    const marks = (sec.fills || []).map(f => {
+      const from = Math.max(f.start16, b.start16), to = Math.min(f.start16 + f.len16, b.start16 + b.len16);
+      return to > from ? `<u style="left:${(from - b.start16) / b.len16 * 100}%;width:${(to - from) / b.len16 * 100}%"></u>` : '';
+    }).join('');
+    return `<i${b.isOdd ? ' class="odd"' : ''}><b>${b.num == null ? 'PU' : b.num}</b>${b.isOdd ? `<em>${perfBarTS(b)}</em>` : ''}${marks}</i>`;
+  }).join('');
+}
+
 // ─── EDITOR ──────────────────────────────────────────
 window.addSection = function(typeId){ window.addSectionAt(typeId, null); }
 // insert a new section at a given index (null = append) and let just that one animate in
@@ -4076,17 +4244,16 @@ window.renderChart = function(){
     el.style.setProperty('--sec', ec);
     el.style.setProperty('--on-sec', onColor(ec));
     el.innerHTML = `
-      <div class="lg-block">
-        <input class="lg-bars" type="number" inputmode="decimal" step="1" min="0" value="${sec.bars}" aria-label="Bars" title="Whole bars in this section — add short bars from the fills editor or the ⋯ menu" onchange="updateBars(${i},this.value)">
-        <span class="lg-unit">${sec.bars == 1 ? 'Bar' : 'Bars'}${secExtras(sec).length ? `<em class="lg-extra" title="${esc(barsLabel(song, sec))}">+${secExtras(sec).length === 1 ? shortBarTS(ets, secExtras(sec)[0]) : secExtras(sec).length + ' short'}</em>` : ''}</span>
-        <span class="lg-ts${custom ? ' custom' : ''}" title="${custom ? 'This section has its own time signature' : 'Follows the song'}"><input type="number" inputmode="numeric" min="1" max="15" value="${ets.n}" style="width:${String(ets.n).length}ch" aria-label="Beats per bar" onchange="updateSecTS(${i},'n',this.value)"><span class="lg-slash">/</span><select aria-label="Note value" onchange="updateSecTS(${i},'d',this.value)"><option value="4"${ets.d==4?' selected':''}>4</option><option value="8"${ets.d==8?' selected':''}>8</option></select></span>
+      <div class="lg-side">
+        <div class="lg-head"><span class="lg-name"${hasAudio ? ` data-seek="1" onclick="seekEditorToSection(${i})" title="Jump the track to this section"` : ''}>${mod ? `<span class="lg-mod">${mod}</span>` : ''}${t.label}</span>
+          ${num}
+          ${sec.repeats > 1 ? `<span class="lg-rep">×${sec.repeats}</span>` : ''}</div>
+        <div class="lg-block"><input class="lg-bars" type="number" inputmode="decimal" step="1" min="0" value="${sec.bars}" aria-label="Bars" title="Whole bars in this section — add short bars from the fills editor or the ⋯ menu" onchange="updateBars(${i},this.value)"><span class="lg-unit">${sec.bars == 1 ? 'bar' : 'bars'}${secExtras(sec).length ? `<em class="lg-extra" title="${esc(barsLabel(song, sec))}">+${secExtras(sec).length === 1 ? shortBarTS(ets, secExtras(sec)[0]) : secExtras(sec).length + ' short'}</em>` : ''}</span><span class="lg-ts${custom ? ' custom' : ''}" title="${custom ? 'This section has its own time signature' : 'Follows the song'}"><input type="number" inputmode="numeric" min="1" max="15" value="${ets.n}" style="width:${String(ets.n).length}ch" aria-label="Beats per bar" onchange="updateSecTS(${i},'n',this.value)"><span class="lg-slash">/</span><select aria-label="Note value" onchange="updateSecTS(${i},'d',this.value)"><option value="4"${ets.d==4?' selected':''}>4</option><option value="8"${ets.d==8?' selected':''}>8</option></select></span></div>
       </div>
       <div class="lg-body">
-        <div class="lg-head">
-          <span class="lg-name"${hasAudio ? ` data-seek="1" onclick="seekEditorToSection(${i})" title="Jump the track to this section"` : ''}>${mod ? `<span class="lg-mod">${mod}</span>` : ''}${t.label}</span>
-          ${num}
-          ${sec.repeats > 1 ? `<span class="lg-rep">×${sec.repeats}</span>` : ''}
-          <div class="lg-chips">
+        <button type="button" class="lg-boxes" onclick="openFills(${i})" title="Open the fills editor" aria-label="Edit bars and fills">${barBoxes(song, sec)}</button>
+        <input class="lg-notes" type="text" value="${esc(sec.notes)}" placeholder="Notes…" aria-label="Section notes" onchange="updateNotes(${i},this.value)">
+        <div class="lg-tools"><div class="lg-chips">
             <button type="button" class="chip${sec.mod==='pre' ? ' on' : ''}" onclick="setMod(${i},'pre')" aria-pressed="${sec.mod==='pre'}">Pre</button>
             <button type="button" class="chip${sec.mod==='post' ? ' on' : ''}" onclick="setMod(${i},'post')" aria-pressed="${sec.mod==='post'}">Post</button>
             <button type="button" class="chip${sec.repeats > 1 ? ' on' : ''}" onmousedown="if(event.shiftKey)event.preventDefault()" onclick="cycleRepeats(${i}, event.shiftKey ? -1 : 1)" title="How many times this section plays — Shift-click to count down">×${sec.repeats}</button>
@@ -4095,14 +4262,13 @@ window.renderChart = function(){
             <label class="lg-color" title="Section colour"><input type="color" value="${ec}" aria-label="Section colour" onchange="setSecColor(${i},this.value)"></label>
             ${sec.color ? `<button type="button" class="circ sm" onclick="resetSecColor(${i})" title="Back to the default colour" aria-label="Reset colour">${ico('restart')}</button>` : ''}
           </div>
+          <button type="button" class="lg-fills${nf ? ' has' : ''}" onclick="openFills(${i})">${ico('fills')}<span>${nf ? nf + ' fill' + (nf > 1 ? 's' : '') : 'Add fills'}</span>${nf ? `<span class="lg-dots">${'<i></i>'.repeat(Math.min(nf, 8))}</span>` : ''}</button>
         </div>
-        <input class="lg-notes" type="text" value="${esc(sec.notes)}" placeholder="Notes…" aria-label="Section notes" onchange="updateNotes(${i},this.value)">
-        <button type="button" class="lg-fills${nf ? ' has' : ''}" onclick="openFills(${i})">${ico('fills')}<span>${nf ? nf + ' fill' + (nf > 1 ? 's' : '') : 'Add fills'}</span>${nf ? `<span class="lg-dots">${'<i></i>'.repeat(Math.min(nf, 8))}</span>` : ''}</button>
       </div>
       <div class="lg-rail">
         <button type="button" class="circ lg-dup" onclick="duplicateSection(${i})" title="Duplicate" aria-label="Duplicate section">${ico('dup')}</button>
         <button type="button" class="circ" onclick="openSectionMenu(event,${i})" title="More" aria-label="More actions">${ico('more')}</button>
-        <button type="button" class="circ danger" onclick="removeSection(${i})" title="Delete" aria-label="Delete section">${ico('x')}</button>
+        <button type="button" class="circ danger lg-del" onclick="removeSection(${i})" title="Delete" aria-label="Delete section">${ico('x')}</button>
       </div>`;
     // typing in a field must never start a section drag
     el.querySelectorAll('input, select').forEach(inp => {
@@ -5210,12 +5376,13 @@ function renderPerfRows(song){
     const next = nx ? `<span class="tp-nk">Next</span><span class="tp-nn">${esc(sectionDisplay(song, i + 1))}</span><span class="tp-nd">${esc(nx.notes || '')}</span>` : '';
     return `<div class="tp-row" data-i="${i}" role="button" title="Jump here" aria-label="Jump to ${name}" style="--sec:${ec};--on-sec:${onColor(ec)}" onclick="perfRowTap(${i},event)">
       <div class="tp-next"${nx ? ` style="--nx:${effColor(nx)}"` : ''}>${next}</div>
-      <div class="tp-blk"><b class="tp-num">${secBarsShown(sec)}</b><span class="tp-unit">${secBarsShown(sec) == 1 ? 'Bar' : 'Bars'}</span><span class="tp-beats"></span><span class="tp-sbar"></span></div>
+      <div class="tp-blk"><b class="tp-num">${secBarsShown(sec)}</b><span class="tp-unit">${secBarsShown(sec) == 1 ? 'bar' : 'bars'}</span><span class="tp-beats"></span><span class="tp-sbar"></span></div>
       <div class="tp-body">
         <div class="tp-name">${name}${sec.repeats > 1 ? `<span class="tp-rep">×${sec.repeats}</span>` : ''}</div>
         <div class="tp-meta"><span class="tp-when"></span><span class="tp-mn">${esc(sec.notes || '')}</span></div>
         <div class="tp-sb">${esc(perfShortBarsNote(lay, sec.repeats))}</div>
         <div class="tp-notes">${esc(sec.notes || '')}</div>
+        <div class="tp-boxes" aria-hidden="true">${barBoxes(song, sec)}</div>
         <div class="tp-fills">${fills.map(o => `<button type="button" class="tp-fill" data-fi="${o.fi}" title="Jump to this fill · ${barBeatLabel(o.bb)}" onclick="perfSeekFill(${i},${o.fi},event)"><span class="tp-cnt"></span><span class="tp-fk">Fill</span><span class="tp-flong">· ${barBeatLabel(o.bb, true)}</span><span class="tp-at">· ${barBeatShort(o.bb)}</span>${o.f.notes ? `<span class="tp-fn">${esc(o.f.notes)}</span>` : ''}</button>`).join('')}</div>
       </div>
       <div class="tp-prog"><i></i></div>
@@ -5226,7 +5393,7 @@ function renderPerfRows(song){
 function perfRestRow(row, sec){
   if(!row.dataset.live) return;
   row.querySelector('.tp-num').textContent = secBarsShown(sec);
-  row.querySelector('.tp-unit').textContent = secBarsShown(sec) == 1 ? 'Bar' : 'Bars';
+  row.querySelector('.tp-unit').textContent = secBarsShown(sec) == 1 ? 'bar' : 'bars';
   const sb = row.querySelector('.tp-sbar'); sb.textContent = ''; sb.className = 'tp-sbar';
   row.classList.remove('pickup');
   const x = perfTL && perfTL.secs[+row.dataset.i];
@@ -5250,6 +5417,7 @@ function perfScrollTo(rows, ci, instant){
   const box = document.getElementById('tp-rows');
   requestAnimationFrame(() => {
     // phone list: playing row near the top, so the next one and its fills fit underneath
+    if(box.clientWidth > 820 && !matchMedia(PERF_STAGE_Q).matches){ box.scrollTo({ top:0 }); return; }   // wide screens lay the song out instead of scrolling it
     const bias = perfStage() ? 0 : matchMedia(PERF_STAGE_Q).matches ? 0.03 : 0.18;
     const top = ci < 0 ? 0 : rows[ci].getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight * bias;
     box.scrollTo({ top:Math.max(0, top), behavior:instant ? 'auto' : 'smooth' });
@@ -5302,7 +5470,9 @@ function perfFollow(){
       const barKey = p.rep + ':' + p.bar + ':' + (p.pickup ? 'p' : '') + (p.odd ? p.odd.start16 : '');
       if(p.rep !== st.rep){ st.rep = p.rep; perfFillLabels(cur, x, p.rep); }
       if(barKey !== st.barKey){
-        st.barKey = barKey; st.bar = p.bar;
+    st.barKey = barKey; st.bar = p.bar;
+        const at = x.layout.findIndex(b => p.within16 < b.start16 + b.len16 - 1e-9);
+        [...cur.querySelector('.tp-boxes').children].forEach((el, k) => { el.className = (x.layout[k].isOdd ? 'odd ' : '') + (k === at ? 'at' : k < at ? 'gone' : ''); if(x.layout[k].num != null) el.firstElementChild.textContent = x.layout[k].num + p.rep * x.counted; });
         // an uncounted short bar shows "PU" rather than a number: it isn't one of the bars you count
         cur.querySelector('.tp-num').textContent = p.pickup ? 'PU' : p.bar;
         cur.querySelector('.tp-unit').innerHTML = '<i>of </i>' + p.bars;
