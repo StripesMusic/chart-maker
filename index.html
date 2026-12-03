@@ -1628,36 +1628,29 @@ kbd{font-family:var(--mono)}
   #perf-overlay.active,.tp-row.beat .tp-blk{animation:none}
 }
 
-/* ── keyboard shortcuts sheet (/) ── */
-#keys-overlay{position:fixed;inset:0;z-index:1250;display:none;align-items:flex-start;justify-content:center;padding:8vh 16px 16px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:rgba(6,5,4,.76);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-#keys-overlay.open{display:flex;animation:fmFade .16s ease}
-#keys-box{position:relative;width:min(840px,100%);background:var(--bg2);border:1px solid var(--border2);box-shadow:0 30px 80px rgba(0,0,0,.6);outline:none;animation:fmRise .22s cubic-bezier(.2,.7,.2,1)}
-.k-head{display:flex;align-items:center;gap:12px;padding:18px 18px 14px;border-bottom:1px solid var(--border)}
-.k-titles{flex:1;min-width:0}
-.k-title{font-family:var(--display);font-weight:900;font-stretch:72%;font-size:26px;line-height:1;text-transform:uppercase}
-.k-sub{margin-top:7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2)}
-.k-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:6px 36px;padding:14px 18px 22px}
-.k-group{padding:8px 0 6px}
-.k-group h3{margin:0 0 6px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.k-row{display:flex;align-items:center;gap:14px;min-height:34px;border-bottom:1px solid var(--border)}
-.k-row:last-child{border-bottom:0}
-.k-desc{flex:1;min-width:0;font-family:var(--font);font-size:13.5px;color:var(--text)}
-.k-keys{display:flex;align-items:center;gap:4px;flex-shrink:0}
-#keys-box kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;background:var(--bg3);border:1px solid var(--border2);border-bottom-width:2px;font-family:var(--mono);font-size:11.5px;font-weight:500;line-height:1;color:var(--text)}
-.k-sub kbd{min-width:18px!important;height:18px!important;padding:0 4px!important;margin:0 2px;font-size:10px!important;vertical-align:1px}
-.k-plus,.k-click{font-family:var(--mono);font-size:11px;color:var(--muted2)}
-.k-click{margin-left:4px;letter-spacing:.04em}
-.k-pal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding-top:4px}
-.k-pal span{display:flex;align-items:center;gap:8px;min-width:0;font-family:var(--display);font-weight:650;font-stretch:80%;font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--text);white-space:nowrap}
-.k-pal i{width:8px;height:8px;flex-shrink:0;border-radius:50%;background:var(--sec)}
-@media (max-width: 560px){
-  #keys-overlay{padding:0;align-items:stretch}
-  #keys-box{width:100%;min-height:100%;border:0;box-shadow:none}
-  .k-head{position:sticky;top:0;z-index:2;background:var(--bg2);padding-top:calc(14px + env(safe-area-inset-top))}
-  .k-grid{grid-template-columns:1fr;padding:8px 14px 28px}
-  .k-pal{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ── keyboard shortcuts sheet (/) — the settings sheet's look, two columns wide ── */
+#keys-overlay{position:fixed;inset:0;z-index:1250;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,3,2,.7)}
+#keys-overlay.open{display:flex}
+#keys-box{
+  width:100%;max-width:760px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;
+  padding:0 16px 6px;background:var(--bg2);border:1px solid var(--border2);border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.6);
+  outline:none;animation:popIn .13s ease;scrollbar-width:thin;scrollbar-color:var(--border2) transparent;
 }
-@media (prefers-reduced-motion: reduce){ #keys-overlay.open,#keys-box{animation:none} }
+#keys-box .set-head{position:sticky;top:0;z-index:1;align-items:center;margin-bottom:0;background:var(--bg2)}
+.k-grid{columns:2 300px;column-gap:32px}
+.k-group{break-inside:avoid;padding-top:10px}
+.k-group h3{margin:0;padding:6px 0 2px;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--muted2)}
+.k-row{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--border)}
+.k-group .k-row:last-child{border-bottom:none}
+.k-row .set-name{min-width:0}
+.k-keys{display:flex;align-items:center;gap:4px;flex-shrink:0}
+#keys-box kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;background:var(--bg4);border:1px solid var(--border2);border-radius:4px;font-family:var(--mono);font-size:12px;line-height:1;color:var(--text)}
+.k-plus,.k-click{font-family:var(--mono);font-size:11px;color:var(--muted2)}
+.k-click{padding:0 2px;letter-spacing:.04em}
+.k-pal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;padding:10px 0 12px}
+.k-pal span{display:flex;align-items:center;gap:8px;min-width:0;font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.k-pal i{width:8px;height:8px;flex-shrink:0;border-radius:50%;background:var(--sec)}
+@media (prefers-reduced-motion: reduce){ #keys-box{animation:none} }
 /* ═══════════════════════════════
    SHARING — the Share dialog, comments, "shared with you"
 ═══════════════════════════════ */
@@ -6353,49 +6346,52 @@ let shortcutsReturnFocus = null;
 function renderShortcuts(){
   const K = (...keys) => keys.map(x => x === '+' ? '<span class="k-plus">+</span>' : `<kbd>${esc(x)}</kbd>`).join('');
   const M = IS_MAC ? '⌘' : 'Ctrl';
-  const row = (desc, keys) => `<div class="k-row"><span class="k-desc">${desc}</span><span class="k-keys">${keys}</span></div>`;
+  const row = (name, keys) => `<div class="k-row"><span class="set-name">${name}</span><span class="k-keys">${keys}</span></div>`;
   const group = (title, body) => `<section class="k-group"><h3>${title}</h3>${body}</section>`;
+  const gesture = t => `<span class="k-click">${t}</span>`;
   const perform = group('Performing',
-    row('Play or pause', K('Space')) +
-    row('Back or forward 5 seconds', K('←', '→')) +
-    row('Back or forward 1 second', K('⇧', '+', '←', '→')) +
-    row('Previous or next section', K('↑', '↓')) +
-    row('Turn the track down or up', K('[', ']')) +
-    row('Mute or unmute it', K('⇧', '+', 'M')) +
+    row('Play / pause', K('Space')) +
+    row('Back / forward 5 s', K('←', '→')) +
+    row('Back / forward 1 s', K('⇧', '+', '←', '→')) +
+    row('Previous / next section', K('↑', '↓')) +
+    row('Volume down / up', K('[', ']')) +
+    row('Mute / unmute track', K('⇧', '+', 'M')) +
     row('Full screen', K('F')) +
-    row('Play — counts the band in first', K('Space')) +
-    row('Jump to a section or a fill', '<span class="k-click">click a row or a fill</span>') +
-    row('Leave performance', K('Esc')));
+    row('Play with count-in', K('Space')) +
+    row('Jump to section or fill', gesture('click row or fill')) +
+    row('Exit', K('Esc')));
   const track = group('Track and cues',
-    row('Play or pause the track', K('Space')) +
-    row('Turn it down or up', K('[', ']')) +
-    row('Mute or unmute it', K('⇧', '+', 'M')) +
-    row('Tap the next cue', K('T')) +
-    row('Nudge the selected cue 10 ms', K(',', '.')) +
-    row('Nudge it 100 ms', K('⇧', '+', ',', '.')) +
-    row('Move the track 5 seconds', K('←', '→')) +
-    row('Move it 1 second', K('⇧', '+', '←', '→')));
+    row('Play / pause', K('Space')) +
+    row('Volume down / up', K('[', ']')) +
+    row('Mute / unmute track', K('⇧', '+', 'M')) +
+    row('Tap next cue', K('T')) +
+    row('Nudge cue 10 ms', K(',', '.')) +
+    row('Nudge cue 100 ms', K('⇧', '+', ',', '.')) +
+    row('Move track 5 s', K('←', '→')) +
+    row('Move track 1 s', K('⇧', '+', '←', '→')));
   const editing = group('Editing',
     row('Undo', K(M, 'Z')) +
     row('Redo', IS_MAC ? K('⇧', '⌘', 'Z') : K('Ctrl', 'Y')) +
-    row('Duplicate the selected section', K(M, 'D')) +
-    row('Duplicate it to the bottom', K('⇧', M, 'D')) +
-    row('Copy it', K(M, 'C')) +
-    row('Cut it', K(M, 'X')) +
-    row('Paste below it', K(M, 'V')) +
-    row('Delete it', IS_MAC ? K('⌘', '⌫') : K('Del')) +
-    row('Count repeats down', K('⇧', '+') + '<span class="k-click">click ×N</span>') +
-    row('Add a fill in the fills lane', '<span class="k-click">double-click</span>') +
-    row('Move the playhead in the fills lane', '<span class="k-click">click</span>') +
-    row('Zoom the fills lane', '<span class="k-click">scroll</span><kbd>+</kbd><kbd>&minus;</kbd>') +
-    row('Fit the whole section in the lane', K('0')) +
-    row('Close the fills editor or a menu', K('Esc')));
+    row('Duplicate section', K(M, 'D')) +
+    row('Duplicate to bottom', K('⇧', M, 'D')) +
+    row('Copy section', K(M, 'C')) +
+    row('Cut section', K(M, 'X')) +
+    row('Paste below', K(M, 'V')) +
+    row('Delete section', IS_MAC ? K('⌘', '⌫') : K('Del')) +
+    row('Repeats down', K('⇧', '+') + gesture('click ×N')) +
+    row('Add fill in lane', gesture('double-click')) +
+    row('Move playhead in lane', gesture('click')) +
+    row('Zoom fills lane', gesture('scroll') + '<kbd>+</kbd><kbd>&minus;</kbd>') +
+    row('Fit section in lane', K('0')) +
+    row('Close editor or menu', K('Esc')));
   const add = group('Add a section', '<div class="k-pal">' +
     TYPES.map(t => `<span style="--sec:${t.color}"><kbd>${t.key.toUpperCase()}</kbd><i></i>${t.label}</span>`).join('') + '</div>');
   const performing = document.getElementById('perf-overlay').classList.contains('active');
-  return `<div class="k-head">
-      <div class="k-titles"><div class="k-title" id="keys-title">Keyboard shortcuts</div><div class="k-sub">Press <kbd>/</kbd> to open or close</div></div>
-      <button type="button" class="circ" onclick="closeShortcuts()" title="Close (Esc)" aria-label="Close shortcuts">${ico('x')}</button>
+  // the settings sheet's own header and row classes, so the two stay one design
+  return `<div class="set-head">
+      <span class="set-title" id="keys-title">Shortcuts</span>
+      <span class="set-song">Press / to open or close</span>
+      <button type="button" class="circ sm" onclick="closeShortcuts()" title="Close (Esc)" aria-label="Close shortcuts">${ico('x')}</button>
     </div>
     <div class="k-grid">${performing ? perform + track + editing + add : track + editing + add + perform}</div>`;
 }
