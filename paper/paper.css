@@ -2594,3 +2594,18 @@ body::after{content:'';position:fixed;inset:0;z-index:10000;pointer-events:none;
 /* ink on the coloured sheets: a touch thin, so the paper's creases show through it */
 #perf-overlay .tp-row.now .tp-blk > *,#perf-overlay .tp-list:not(:has(.now)) > .tp-row.ahead .tp-blk > *,#perf-overlay .tp-row .tp-blk .tp-num{mix-blend-mode:multiply}
 #perf-overlay .tp-row.now .tp-blk > *,#perf-overlay .tp-list:not(:has(.now)) > .tp-row.ahead .tp-blk > *{opacity:.9}
+
+/* ══════════ PRINTED INK ══════════
+   Type and lines are inked into the paper, not floating over it: tiny worn specks, ink that is a
+   little thinner in places, and edges that bleed a touch. Two strengths: --ink for reading text,
+   --ink-heavy for the big stamped numbers and names. */
+:root{
+  --ink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3' stitchTiles='stitch' result='a'/%3E%3CfeColorMatrix in='a' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 0 0 0 -4.4' result='s'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='2' seed='8' stitchTiles='stitch' result='b'/%3E%3CfeColorMatrix in='b' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0 0 0 .62' result='t'/%3E%3CfeComposite in='s' in2='t' operator='arithmetic' k1='1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0/220px;
+  --ink-heavy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='5' stitchTiles='stitch' result='a'/%3E%3CfeColorMatrix in='a' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12 0 0 0 -3.1' result='s'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='3' seed='11' stitchTiles='stitch' result='b'/%3E%3CfeColorMatrix in='b' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0 0 0 .64' result='t'/%3E%3CfeComposite in='s' in2='t' operator='arithmetic' k1='1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0/300px;
+}
+/* reading text: light wear, a soft edge */
+#lib-title,.sr-id h3,.sr-id p,#view-editor #song-name-input,#view-editor .lg-notes,#view-editor .lg-num,
+#tp-song,.tp-name,.tp-notes,.tp-when,.tp-meta,.tp-nn,.tp-sbar,.tp-beats,.tp-fills,:is(.lg-boxes,.tp-boxes) b{-webkit-mask:var(--ink);mask:var(--ink);text-shadow:0 0 .6px currentColor}
+/* the big stamped figures: heavier wear */
+:is(.tp-row.now,.tp-list:not(:has(.now)) > .tp-row.ahead) .tp-blk :is(.tp-num,.tp-unit){-webkit-mask:var(--ink-heavy);mask:var(--ink-heavy)}
+@media (prefers-contrast:more){ #lib-title,.sr-id h3,.sr-id p,#view-editor #song-name-input,#view-editor .lg-notes,#view-editor .lg-num,#tp-song,.tp-name,.tp-notes,.tp-when,.tp-meta,.tp-nn,.tp-sbar,.tp-beats,.tp-fills,:is(.lg-boxes,.tp-boxes) b,.tp-row .tp-blk .tp-num,.tp-row .tp-blk .tp-unit{-webkit-mask:none;mask:none;text-shadow:none} }
