@@ -1805,6 +1805,118 @@ kbd{font-family:var(--mono)}
   #perf-overlay:not(.list) .tp-row.now .tp-notes{font-size:min(6vw,3.2vh)}
   #perf-overlay:not(.list) .tp-row.now .tp-fills{padding-top:2vh}
 }
+
+/* ─── SET LISTS, THE CLICK, TEMPO CHANGES ─── */
+:root{--sl1:#ff8c2b;--sl2:#ec6784;--sl3:#f5e466;--sl4:#6b7fd7}
+#lib-tabs{display:flex;gap:22px;padding:14px 30px 0;border-bottom:1px solid var(--border)}
+#lib-tabs [role=tab]{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0;color:var(--muted2);font:600 14px var(--font);cursor:pointer}
+#lib-tabs [role=tab]:hover{color:var(--text)}
+#lib-tabs [aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}
+#lib-body.on-sets :is(#song-list,#shared-lib,#lib-empty){display:none !important}
+#set-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px;padding:0 0 2px}
+#set-list .lib-none{padding:30px}
+.sl-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:90px 30px;text-align:center;color:var(--muted2)}
+.sl-empty b{color:var(--text);font-size:17px}
+.sl-empty i{font-style:normal;margin-bottom:10px}
+.set-tile{aspect-ratio:auto;min-height:230px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:24px 16px 16px}
+.set-tile .tile-top,.set-tile .sl-tile-songs,.set-tile .sl-tile-go{position:relative;inset:auto;opacity:1;transform:none;z-index:2}
+.set-tile .tile-top{width:100%}
+.set-tile .sl-tile-go{margin-top:auto}
+.set-tile .tile-scrim{opacity:1}
+.set-tile .tile-art{filter:saturate(.7) brightness(.5)}
+.sl-tile-songs{width:100%;margin:0;padding-left:20px;list-style:decimal;font-size:13px;line-height:1.55;color:var(--muted);pointer-events:none}
+.sl-tile-songs li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-tile-songs .sl-more{list-style:none;margin-left:-20px;color:var(--muted2)}
+.sl-tile-go{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border:0;border-radius:6px;background:var(--green);color:#06170d;font:600 13px var(--font);cursor:pointer}
+.sl-tile-go .i{width:11px;height:11px}
+.sl-tile-go:disabled{opacity:.35;cursor:default}
+
+/* the set editor */
+#sl-overlay{position:fixed;inset:0;z-index:1200;display:none;background:rgba(4,3,2,.7);align-items:center;justify-content:center;padding:20px}
+#sl-overlay.open{display:flex}
+#sl-box{width:100%;max-width:620px;max-height:min(88vh,860px);display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:popIn .13s ease;outline:none;overflow:hidden}
+.sl-head{display:flex;align-items:center;gap:10px;padding:16px 18px 6px}
+.sl-name{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--border2);color:var(--text);font:700 22px var(--font);padding:4px 0}
+.sl-name:focus{outline:none;border-bottom-color:var(--accent)}
+.sl-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px 12px;border-bottom:1px solid var(--border)}
+.sl-meta{color:var(--muted);font-size:14px}
+.sl-order{list-style:none;margin:0;padding:6px 10px;overflow-y:auto;flex:0 1 auto;min-height:60px}
+.sl-song{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:var(--bg2);transition:transform .12s ease}
+.sl-song.dragging{z-index:2;position:relative;background:var(--bg4);box-shadow:0 8px 24px rgba(0,0,0,.45);transition:none}
+.sl-song:hover{background:var(--bg3)}
+.sl-n{width:22px;text-align:right;color:var(--muted2);font-variant-numeric:tabular-nums;font-size:14px}
+.sl-grip{display:grid;place-items:center;width:28px;height:32px;padding:0;border:0;background:none;color:var(--muted2);cursor:grab;touch-action:none;border-radius:6px}
+.sl-grip:hover{color:var(--text)}
+.sl-grip .i{width:14px;height:14px}
+.sl-what{flex:1;min-width:0;display:flex;flex-direction:column}
+.sl-what b{font-weight:600;font-size:15px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-what i{font-style:normal;font-size:12.5px;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-none{list-style:none;padding:14px 10px;color:var(--muted2);font-size:14px}
+.sl-add{display:flex;flex-direction:column;min-height:0;flex:1 1 auto;border-top:1px solid var(--border)}
+.sl-add-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px 6px;color:var(--muted);font-size:13px;font-weight:600}
+.sl-add-head input{width:min(240px,55%);height:34px;padding:0 12px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);color:var(--text);font:15px var(--font)}
+.sl-pool{list-style:none;margin:0;padding:4px 10px 8px;overflow-y:auto;min-height:80px}
+.sl-pick{display:flex;align-items:center;gap:12px;width:100%;padding:7px 10px;border:0;border-radius:8px;background:none;color:var(--muted);text-align:left;cursor:pointer;font:inherit}
+.sl-pick:hover,.sl-pick:focus-visible{background:var(--bg3);color:var(--accent)}
+.sl-pick > .i{width:13px;height:13px;flex-shrink:0}
+.sl-foot{display:flex;justify-content:flex-end;padding:8px 14px;border-top:1px solid var(--border)}
+@media (max-width:560px){
+  #sl-overlay{padding:0;align-items:stretch}
+  #sl-box{max-width:none;max-height:none;border-radius:0;border:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  #lib-tabs{padding:10px 18px 0}
+  .sl-song .circ.sm{width:34px;height:34px}
+}
+
+/* playing: track or click, and the next song in a set */
+#tp-src{display:inline-flex;border:1px solid var(--border2);border-radius:999px;padding:2px;flex-shrink:0}
+#tp-src[hidden]{display:none}
+#tp-src button{height:26px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--muted2);font:600 12px var(--font);cursor:pointer}
+#tp-src button.on{background:var(--text);color:var(--bg)}
+#tp-src button:disabled{opacity:.4;cursor:default}
+@media (max-width:820px){ #tp-src{display:none} }
+#tp-up{position:absolute;z-index:7;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));translate:-50% 0;width:min(420px,calc(100% - 28px));display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.6);animation:popIn .18s ease}
+#tp-up[hidden]{display:none}
+.tp-up-k{font-size:12px;font-weight:600;color:var(--muted2)}
+.tp-up-name{font-size:24px;font-weight:800;line-height:1.15;color:var(--text);overflow-wrap:anywhere}
+.tp-up-meta{font-size:14px;color:var(--muted)}
+#tp-up .rect{margin-top:10px;height:44px;padding:0 18px}
+
+/* the tempo lane */
+#tempo-btn.on{border-color:var(--accent);color:var(--accent)}
+#tempo-lane{padding:10px 30px 14px;border-bottom:1px solid var(--border);background:var(--bg)}
+#tempo-lane[hidden]{display:none}
+.tl-head{display:flex;align-items:center;gap:14px;min-height:36px;margin-bottom:8px}
+.tl-title{font-weight:700;font-size:14px;color:var(--text)}
+.tl-info{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.tl-hint,.tl-where{font-size:13px;color:var(--muted2)}
+.tl-where{color:var(--text);font-weight:600}
+.tl-bpm{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted2)}
+.tl-bpm input{width:70px;height:32px;padding:0 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg2);color:var(--text);font:600 15px var(--font);font-variant-numeric:tabular-nums}
+.tl-seg{display:inline-flex;border:1px solid var(--border2);border-radius:999px;padding:2px}
+.tl-seg button{height:26px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--muted2);font:600 12px var(--font);cursor:pointer}
+.tl-seg button.on{background:var(--accent);color:#160f06}
+.tl-del{height:30px}
+@media (max-width:820px){ .tl-head{flex-wrap:wrap} .tl-info{order:3;flex-basis:100%} .tl-close{margin-left:auto} }
+.tl-lane{position:relative;height:120px;border-radius:8px;background:var(--bg2);cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tl-secs i{position:absolute;top:0;bottom:0;border-left:1px solid var(--border2);background:linear-gradient(color-mix(in srgb,var(--sec) 16%,transparent),transparent 60%);overflow:hidden}
+.tl-secs i:first-child{border-left:0;border-radius:8px 0 0 8px}
+.tl-secs span{display:block;padding:5px 7px;font-size:11.5px;font-weight:600;color:var(--sec);white-space:nowrap}
+.tl-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tl-line{fill:none;stroke:var(--accent);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.tl-area{fill:var(--accent);opacity:.1}
+.tl-bars{stroke:var(--muted2);stroke-width:1;opacity:.5;vector-effect:non-scaling-stroke}
+.tl-scale{position:absolute;right:6px;font-size:10.5px;color:var(--muted2);pointer-events:none}
+.tl-hi{top:3px}.tl-lo{bottom:3px}
+.tl-pt{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;padding:0;border:2px solid var(--bg);border-radius:50%;background:var(--accent);cursor:grab;touch-action:none;z-index:1}
+.tl-pt::before{content:'';position:absolute;inset:-12px}
+.tl-pt.tl-start{margin-left:0;border-radius:3px}
+.tl-pt > span{position:absolute;left:50%;bottom:13px;translate:-50% 0;padding:1px 5px;border-radius:4px;background:var(--bg);color:var(--text);font:600 11.5px var(--font);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+.tl-pt.low > span{bottom:auto;top:13px}
+.tl-pt.tl-start > span{left:0;translate:0 0}
+.tl-pt.sel{background:var(--text);box-shadow:0 0 0 3px var(--accent)}
+.tl-pt:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.tl-pt:active{cursor:grabbing}
+@media (max-width:820px){ #tempo-lane{padding:10px 14px 12px} .tl-lane{height:110px} .tl-pt{width:18px;height:18px;margin:-9px 0 0 -9px} .tl-pt.tl-start{margin-left:0} }
 </style>
 <script>if(document.documentElement.dataset.design === 'paper') document.getElementById('css-original').remove();</script>
 </head>
@@ -1896,6 +2008,11 @@ kbd{font-family:var(--mono)}
     </div>
   </div>
   <div id="lib-body">
+    <div id="lib-tabs" role="tablist" aria-label="Library">
+      <button type="button" role="tab" id="tab-songs" aria-selected="true" aria-controls="song-list" onclick="libTab('songs')">Songs</button>
+      <button type="button" role="tab" id="tab-sets" aria-selected="false" aria-controls="set-list" onclick="libTab('sets')">Set lists</button>
+    </div>
+    <div id="set-list" role="tabpanel" aria-labelledby="tab-sets" hidden></div>
     <div id="lib-empty" style="display:none">
       <span><svg class="i" aria-hidden="true"><use href="#i-fills"/></svg></span>
       <b>No charts yet</b>
@@ -1923,6 +2040,7 @@ kbd{font-family:var(--mono)}
       <label class="ed-field"><span class="ed-lbl">BPM</span>
         <input type="number" id="bpm-input" value="120" min="40" max="300" inputmode="numeric" oninput="saveSongMeta()">
       </label>
+      <button class="circ" id="tempo-btn" onclick="toggleTempoLane()" title="Tempo changes" aria-label="Tempo changes" aria-pressed="false" aria-controls="tempo-lane"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></button>
       <div class="ed-field"><span class="ed-lbl">Time</span>
         <span class="ed-ts">
           <input type="number" id="ts-num" min="1" max="15" value="4" inputmode="numeric" title="Beats per bar" aria-label="Beats per bar" oninput="saveSongMeta()"><span class="ts-slash">/</span><select id="ts-den" title="Note value" aria-label="Note value" onchange="saveSongMeta()"><option value="4">4</option><option value="8">8</option></select>
@@ -1949,6 +2067,8 @@ kbd{font-family:var(--mono)}
       </div>
     </div>
   </div>
+
+  <section id="tempo-lane" aria-label="Tempo changes" hidden></section>
 
   <div id="ed-main">
     <div id="sidebar">
@@ -1995,12 +2115,14 @@ kbd{font-family:var(--mono)}
   <div id="tp-head">
     <button class="circ" onclick="stopPerf()" title="Exit (Esc)" aria-label="Exit performance"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
     <div id="tp-id"><div id="tp-song"></div><div id="tp-artist"></div></div>
+    <div id="tp-src" role="group" aria-label="Play with" hidden><button type="button" data-v="track" onclick="setPlayWith('track')">Track</button><button type="button" data-v="click" onclick="setPlayWith('click')">Click</button></div>
     <button class="chip" id="tp-lead" onclick="cycleLeadIn()" title="Clicks a bar in before the track starts, to count a band in">Click in · 1 bar</button>
     <button class="circ" id="tp-mode" onclick="togglePerfView()" title="List view" aria-label="Switch to list view"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></button>
     <button class="chip on" id="tp-countin" onclick="cycleCountIn()" title="The on-screen count into a section or a fill — the row lights up and counts down the bar before it">Count-in · all</button>
     <button class="circ" onclick="openPerfMenu(event)" title="Controls" aria-label="Controls"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></button>
   </div>
   <div id="tp-rows"></div>
+  <div id="tp-up" hidden></div>
   <div id="tp-count" aria-hidden="true"><span id="tp-count-n">1</span><span id="tp-count-lbl">Counting in</span></div>
   <div id="tp-foot">
     <div id="tp-video"></div>
@@ -2019,6 +2141,9 @@ kbd{font-family:var(--mono)}
   </div>
 </div>
 
+<div id="sl-overlay" onmousedown="if(event.target===this)closeSetEditor()">
+  <div id="sl-box" role="dialog" aria-modal="true" aria-label="Set list"></div>
+</div>
 <div id="save-toast"></div>
 <div id="settings-overlay" onclick="if(event.target===this)closeSettings()">
   <div id="settings-box" role="dialog" aria-label="Project settings">
@@ -2121,6 +2246,7 @@ if(document.documentElement.dataset.design === 'paper') (function(){
   $('.ed-header-right .ed-lbl').classList.add('abbr');
   $('#ed-main').remove(); $('#ed-footer').remove();
   $('#audio-bar').before(copy('#paper-ed'));
+  $('#ed-top').after($('#tempo-lane'));
   $('#tp-count-n').insertAdjacentHTML('afterend', '<span id="tp-count-dots"></span>'); $('#tp-count-lbl').textContent = '';
   $('#tp-seek').append($('#tp-seek-fill'));
   $('#set-countin').closest('.set-row').querySelector('.set-name').textContent = 'On-screen count';
@@ -2153,6 +2279,7 @@ const db = getFirestore(app);
 
 // ─── STATE ───────────────────────────────────────────
 let library = [];
+let setlists = [];        // the gig orders: [{ id, name, songs:[song id], created }]
 let currentUser = null;
 let currentSongId = null;
 let idCounter = Date.now();
@@ -2336,11 +2463,12 @@ onAuthStateChanged(auth, async (user) => {
         currentUser = user;
         try {
             const docSnap = await getDoc(doc(db, "users", user.uid));
-            if (docSnap.exists()) library = docSnap.data().library || [];
+            if (docSnap.exists()){ library = docSnap.data().library || []; setlists = docSnap.data().setlists || []; }
         } catch(err) {
             // cloud read denied (e.g. Firestore rules / expired test mode) — fall back to the local copy
             console.warn('Cloud load failed — using local charts. Update your Firestore rules.', err);
             try { const local = JSON.parse(localStorage.getItem('drumcharts_lib') || '[]'); if(Array.isArray(local)) library = local; } catch(_){}
+            try { const sets = JSON.parse(localStorage.getItem('drumcharts_sets') || '[]'); if(Array.isArray(sets)) setlists = sets; } catch(_){}
             showToast('Offline — using local charts', 'error', 3500);
         }
         library.forEach(migrateSong);
@@ -2412,13 +2540,24 @@ window.save = async function(){
   // someone else's chart I can edit: it lives only in its shared copy
   if(isGuestSong(currentSong())){ scheduleCloudSync(); return; }
   try {
-    localStorage.setItem('drumcharts_lib', JSON.stringify(library));
-    if(currentUser) {
-        await (lastSave = setDoc(doc(db, "users", currentUser.uid), { library }));
-    }
+    await writeUserDoc();
     showToast('Synced');
   } catch(e) { showToast('Save failed', 'error'); }
   if(currentUser && Object.keys(cloudKind).length) scheduleCloudSync();   // my charts shared with people
+}
+
+// the songs and the set lists live together in the user's document
+async function writeUserDoc(){
+  localStorage.setItem('drumcharts_lib', JSON.stringify(library));
+  localStorage.setItem('drumcharts_sets', JSON.stringify(setlists));
+  if(currentUser) await (lastSave = setDoc(doc(db, "users", currentUser.uid), { library, setlists }));
+}
+// set lists aren't part of undo: saving one only writes
+let setsSaveTimer = null;
+function saveSets(now){
+  clearTimeout(setsSaveTimer);
+  const go = () => writeUserDoc().then(() => showToast('Synced'), () => showToast('Save failed', 'error'));
+  if(now) go(); else setsSaveTimer = setTimeout(go, 600);
 }
 
 // ─── undo / redo (whole-library snapshots) + per-section fills-collapse state ───
@@ -2498,7 +2637,7 @@ window.moveSectionTo = function(from, to){
 
 window.exportLibrary = function(){
   window.saveSongMeta();
-  const data = { version: 1, exported: new Date().toISOString(), library: library };
+  const data = { version: 1, exported: new Date().toISOString(), library: library, setlists: setlists };
   const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
@@ -2517,6 +2656,8 @@ window.importLibrary = function(e){
       const incoming = data.library || data;
       if(!Array.isArray(incoming)) return;
       library = [...library, ...incoming];
+      const have = new Set(setlists.map(x => x.id));
+      if(Array.isArray(data.setlists)) data.setlists.forEach(x => { if(x && !have.has(x.id) && Array.isArray(x.songs)) setlists.push(x); });
       window.save();
       renderLibrary();
       showToast('Imported');
@@ -3604,6 +3745,8 @@ window.renderLibrary = function(){
   const empty = document.getElementById('lib-empty');
   list.innerHTML = '';
   renderVerifyBanner();
+  applyLibTab();
+  if(libTabNow === 'sets'){ empty.style.display = 'none'; renderSets(); return; }
   renderSharedLib();
   if(!library.length){ empty.style.display='block'; return; }
   empty.style.display = 'none';
@@ -3660,20 +3803,299 @@ function songForm(song){
 function songRow(song, note, open, perform){
   const name = song.name || 'Untitled';
   const bars = Math.round((song.sections || []).reduce((a, x) => a + secBarsShown(x) * x.repeats, 0));
-  const ready = song.audio && song.audio.type === 'youtube' && songCueCount(song) > 0;
+  const ready = (song.sections || []).length > 0;
   const row = document.createElement('article');
   row.className = 'tile song-row'; row.tabIndex = 0;
   row.innerHTML = `<div class="tile-art"></div>
     <div class="sr-id"><h3>${esc(name)}</h3><p>${[song.artist, note].filter(Boolean).map(esc).join(' \u00b7 ')}</p></div>
     <div class="sr-form" aria-hidden="true">${songForm(song)}</div>
     <div class="sr-nums">${song.bpm} <span class="abbr">BPM</span><br>${bars} bars</div>
-    <button type="button" class="rect sr-go"${ready ? '' : ' disabled title="Add a track and tap a cue first"'} aria-label="Perform ${esc(name)}">${ico('play')}<span>Perform</span></button>`;
+    <button type="button" class="rect sr-go"${ready ? '' : ' disabled title="Add a section first"'} aria-label="Perform ${esc(name)}">${ico('play')}<span>Perform</span></button>`;
   applyCover(row.querySelector('.tile-art'), song);
   row.onclick = open;
   row.onkeydown = e => { if(e.target === row && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); open(); } };
   row.querySelector('.sr-go').onclick = e => { e.stopPropagation(); perform(); };
   return row;
 }
+// ─── SET LISTS ───
+// A set list is the songs for a gig, in order. Playing one goes from song to song without
+// leaving the playing screen.
+let libTabNow = 'songs';
+try{ if(localStorage.getItem('drumcharts_libtab') === 'sets') libTabNow = 'sets'; }catch(_){}
+const SET_TAPES = ['var(--sl1)', 'var(--sl2)', 'var(--sl3)', 'var(--sl4)'];
+function songById(id){ return library.find(s => s.id === id) || sharedLib.find(s => s.id === id) || null; }
+function setById(id){ return setlists.find(x => x.id === id) || null; }
+function setSongs(set){ return ((set && set.songs) || []).map(songById).filter(Boolean); }
+// roughly how long a song runs: from its first cue to its end when it has them, else at tempo
+function songSeconds(song){
+  if(!song || !(song.sections || []).length) return 0;
+  const cues = song.sections.map(x => x.time).filter(t => t != null);
+  if(cues.length && song.endTime != null) return Math.max(0, song.endTime - Math.min(...cues));
+  return tempoMap(song).total;
+}
+function fmtLength(sec){ return sec < 45 ? 'under a minute' : 'about ' + Math.max(1, Math.round(sec / 60)) + ' min'; }
+function setMeta(set){
+  const songs = setSongs(set), n = songs.length;
+  return n ? plural(n, 'song') + ' · ' + fmtLength(songs.reduce((a, x) => a + songSeconds(x), 0)) : 'No songs yet';
+}
+window.libTab = function(v){
+  libTabNow = v === 'sets' ? 'sets' : 'songs';
+  try{ localStorage.setItem('drumcharts_libtab', libTabNow); }catch(_){}
+  window.renderLibrary();
+};
+function applyLibTab(){
+  const sets = libTabNow === 'sets';
+  document.getElementById('tab-songs').setAttribute('aria-selected', String(!sets));
+  document.getElementById('tab-sets').setAttribute('aria-selected', String(sets));
+  document.getElementById('lib-body').classList.toggle('on-sets', sets);
+  document.getElementById('set-list').hidden = !sets;
+  const nb = document.querySelector('#lib-actions .new-song');
+  if(nb){ nb.textContent = (PAPER ? '' : '+ ') + (sets ? 'New set list' : 'New song'); nb.onclick = sets ? () => window.newSet() : () => window.newSong(); }
+  const q = document.getElementById('lib-search');
+  if(q) q.placeholder = sets ? 'Find a set list' : 'Find a song';
+}
+function renderSets(){
+  const box = document.getElementById('set-list');
+  box.innerHTML = '';
+  const q = ((document.getElementById('lib-search') || {}).value || '').trim().toLowerCase();
+  const found = [...setlists].reverse().filter(x => !q || (x.name || '').toLowerCase().includes(q) || setSongs(x).some(song => (song.name || '').toLowerCase().includes(q)));
+  if(!setlists.length){
+    box.innerHTML = `<div class="sl-empty"><b>No set lists yet</b><i>Put songs in gig order, then play straight through them.</i><button type="button" class="rect go" onclick="newSet()">${ico('plus')}New set list</button></div>`;
+    return;
+  }
+  if(!found.length){ box.innerHTML = '<p class="lib-none">No set list matches that.</p>'; return; }
+  found.forEach((set, i) => box.appendChild(PAPER ? setRow(set) : setTile(set, i)));
+}
+// paper: a strip like a song's, its "shape" the songs in order
+function setRow(set){
+  const songs = setSongs(set), name = set.name || 'Untitled set';
+  const row = document.createElement('article');
+  row.className = 'tile song-row set-row'; row.tabIndex = 0; row.dataset.set = set.id;
+  const total = songs.reduce((a, x) => a + Math.max(30, songSeconds(x)), 0) || 1;
+  const form = songs.length ? songs.map((x, k) => `<i style="flex:${Math.max(30, songSeconds(x)) / total * 100} 1 0;--sec:${SET_TAPES[k % 4]};--on-sec:#20201e"><span>${k + 1} ${esc(x.name || 'Untitled')}</span></i>`).join('') : '<span class="form-empty">No songs yet</span>';
+  const mins = Math.round(songs.reduce((a, x) => a + songSeconds(x), 0) / 60);
+  row.innerHTML = `<div class="tile-art"></div>
+    <div class="sr-id"><h3>${esc(name)}</h3><p>${esc(setMeta(set))}</p></div>
+    <div class="sr-form" aria-hidden="true">${form}</div>
+    <div class="sr-nums">${songs.length} <span class="abbr">songs</span><br>${mins} min</div>
+    <button type="button" class="rect sr-go"${songs.length ? '' : ' disabled'} aria-label="Play ${esc(name)}">${ico('play')}<span>Play set</span></button>`;
+  row.onclick = () => window.openSetEditor(set.id);
+  row.onkeydown = e => { if(e.target === row && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); window.openSetEditor(set.id); } };
+  row.querySelector('.sr-go').onclick = e => { e.stopPropagation(); window.playSet(set.id, 0); };
+  return row;
+}
+// original: a tile like a song's, with the songs listed in order
+function setTile(set, i){
+  const songs = setSongs(set), name = set.name || 'Untitled set';
+  const card = document.createElement('article');
+  card.className = 'tile set-tile'; card.tabIndex = 0; card.dataset.set = set.id;
+  card.style.animationDelay = Math.min(i * 0.03, 0.36) + 's';
+  const shown = songs.slice(0, 6).map(x => `<li>${esc(x.name || 'Untitled')}</li>`).join('') + (songs.length > 6 ? `<li class="sl-more">and ${songs.length - 6} more</li>` : '');
+  card.innerHTML = `
+    <div class="tile-art"></div>
+    <div class="tile-scrim"></div>
+    <div class="tile-top">
+      <h3 class="tile-title"><span class="tt-stroke" aria-hidden="true">${esc(name)}</span><span class="tt-fill">${esc(name)}</span></h3>
+      <div class="tile-artist">${esc(setMeta(set))}</div>
+    </div>
+    <ol class="sl-tile-songs">${shown}</ol>
+    <button type="button" class="sl-tile-go"${songs.length ? '' : ' disabled'} aria-label="Play ${esc(name)}">${ico('play')}Play set</button>`;
+  if(songs[0]) applyCover(card.querySelector('.tile-art'), songs[0]);
+  card.onclick = () => window.openSetEditor(set.id);
+  card.onkeydown = e => { if(e.target === card && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); window.openSetEditor(set.id); } };
+  card.querySelector('.sl-tile-go').onclick = e => { e.stopPropagation(); window.playSet(set.id, 0); };
+  return card;
+}
+window.newSet = function(){
+  const set = { id:'s' + Date.now().toString(36), name:'', songs:[], created:Date.now() };
+  setlists.push(set);
+  saveSets(true);
+  libTabNow = 'sets'; try{ localStorage.setItem('drumcharts_libtab', 'sets'); }catch(_){}
+  window.renderLibrary();
+  window.openSetEditor(set.id, true);
+};
+
+// ── the set editor ──
+let slOpen = null, slQuery = '', slReturnFocus = null;
+window.openSetEditor = function(id, fresh){
+  const set = setById(id); if(!set) return;
+  slOpen = id; slQuery = '';
+  slReturnFocus = document.activeElement;
+  renderSetEditor();
+  const ov = document.getElementById('sl-overlay');
+  ov.classList.add('open');
+  const name = document.getElementById('sl-name');
+  if(fresh || !set.name) name.focus(); else document.getElementById('sl-box').focus();
+};
+window.closeSetEditor = function(){
+  const ov = document.getElementById('sl-overlay');
+  if(!ov.classList.contains('open')) return;
+  ov.classList.remove('open');
+  if(slOpen){ clearTimeout(setsSaveTimer); saveSets(true); }
+  slOpen = null;
+  if(document.getElementById('view-library').classList.contains('active')) window.renderLibrary();
+  if(slReturnFocus && slReturnFocus.isConnected) slReturnFocus.focus();
+};
+function slSongLine(song){ return [song.artist, fmtBpm(song.bpm || 120) + ' BPM', fmtLength(songSeconds(song)).replace('about ', '')].filter(Boolean).map(esc).join(' · '); }
+function renderSetEditor(){
+  const set = setById(slOpen); if(!set) return;
+  set.songs = (set.songs || []).filter(id => songById(id));          // songs deleted since drop out
+  const songs = setSongs(set);
+  const box = document.getElementById('sl-box');
+  box.tabIndex = -1;
+  box.innerHTML = `
+    <div class="sl-head">
+      <input id="sl-name" class="sl-name" value="${esc(set.name || '')}" placeholder="Name this set" maxlength="60" autocomplete="off" aria-label="Set list name" oninput="setSetName(this.value)">
+      <button class="circ sm" onclick="closeSetEditor()" title="Close" aria-label="Close set list">${ico('x')}</button>
+    </div>
+    <div class="sl-bar">
+      <span class="sl-meta" id="sl-meta">${esc(setMeta(set))}</span>
+      <button type="button" class="rect go" onclick="playSet('${set.id}',0)"${songs.length ? '' : ' disabled'}>${ico('play')}Play set</button>
+    </div>
+    <ol class="sl-order" id="sl-order" aria-label="Songs in this set">${songs.length ? songs.map((x, k) => `
+      <li class="sl-song" data-k="${k}">
+        <span class="sl-n">${k + 1}</span>
+        <button type="button" class="sl-grip" title="Drag to move · or use the arrow keys" aria-label="Move ${esc(x.name || 'Untitled')}, number ${k + 1} of ${songs.length}">${ico('grip')}</button>
+        <span class="sl-what"><b>${esc(x.name || 'Untitled')}</b><i>${slSongLine(x)}</i></span>
+        <button type="button" class="circ sm sl-play" onclick="playSet('${set.id}',${k})" title="Play the set from here" aria-label="Play the set from ${esc(x.name || 'Untitled')}">${ico('play')}</button>
+        <button type="button" class="circ sm sl-out" onclick="removeFromSet(${k})" title="Take out of the set" aria-label="Take ${esc(x.name || 'Untitled')} out of the set">${ico('x')}</button>
+      </li>`).join('') : '<li class="sl-none">Add songs from the list below.</li>'}</ol>
+    <div class="sl-add">
+      <div class="sl-add-head"><span>Add songs</span><input id="sl-find" type="search" placeholder="Find a song" aria-label="Find a song to add" autocomplete="off" value="${esc(slQuery)}" oninput="slFind(this.value)"></div>
+      <ul class="sl-pool" id="sl-pool"></ul>
+    </div>
+    <div class="sl-foot"><button type="button" class="rect quiet danger" onclick="deleteSet()">Delete set list</button></div>`;
+  renderSetPool();
+  box.querySelectorAll('.sl-grip').forEach(g => slDragSetup(g));
+}
+function renderSetPool(){
+  const set = setById(slOpen); if(!set) return;
+  const inSet = new Set(set.songs), q = slQuery.trim().toLowerCase();
+  const pool = [...library].reverse().concat(sharedLib).filter(x => !inSet.has(x.id) && (!q || ((x.name || 'Untitled') + ' ' + (x.artist || '')).toLowerCase().includes(q)));
+  document.getElementById('sl-pool').innerHTML = pool.length ? pool.map(x => `
+    <li><button type="button" class="sl-pick" onclick="addToSet(${typeof x.id === 'string' ? `'${esc(x.id)}'` : x.id})">${ico('plus')}<span class="sl-what"><b>${esc(x.name || 'Untitled')}</b><i>${slSongLine(x)}</i></span></button></li>`).join('')
+    : `<li class="sl-none">${q ? 'No song matches that.' : 'Every song is in this set.'}</li>`;
+}
+window.slFind = function(v){ slQuery = v; renderSetPool(); };
+window.setSetName = function(v){
+  const set = setById(slOpen); if(!set) return;
+  set.name = v; saveSets();
+};
+window.addToSet = function(id){
+  const set = setById(slOpen); if(!set || !songById(id)) return;
+  set.songs.push(id); saveSets();
+  const find = document.getElementById('sl-find'), had = document.activeElement === find;
+  renderSetEditor();
+  const order = document.getElementById('sl-order'); order.lastElementChild && order.lastElementChild.scrollIntoView({ block:'nearest' });
+  if(had) document.getElementById('sl-find').focus();
+};
+window.removeFromSet = function(k){
+  const set = setById(slOpen); if(!set) return;
+  set.songs.splice(k, 1); saveSets();
+  renderSetEditor();
+};
+function moveInSet(from, to){
+  const set = setById(slOpen); if(!set) return;
+  to = Math.max(0, Math.min(set.songs.length - 1, to));
+  if(to === from) return;
+  const [id] = set.songs.splice(from, 1); set.songs.splice(to, 0, id);
+  saveSets();
+  renderSetEditor();
+  const g = document.querySelectorAll('#sl-order .sl-grip')[to]; if(g) g.focus();
+}
+// drag a song by its handle; the arrow keys move it too
+function slDragSetup(grip){
+  const li = grip.closest('.sl-song'), k = +li.dataset.k;
+  grip.addEventListener('keydown', e => {
+    if(e.key === 'ArrowUp' || e.key === 'ArrowDown'){ e.preventDefault(); moveInSet(k, k + (e.key === 'ArrowUp' ? -1 : 1)); }
+  });
+  grip.addEventListener('pointerdown', e => {
+    if(e.button) return;
+    e.preventDefault();
+    try{ grip.setPointerCapture(e.pointerId); }catch(_){}
+    const rows = [...document.querySelectorAll('#sl-order .sl-song')];
+    const tops = rows.map(r => { const b = r.getBoundingClientRect(); return b.top + b.height / 2; });
+    const y0 = e.clientY, h = li.getBoundingClientRect().height;
+    let to = k;
+    li.classList.add('dragging');
+    const move = ev => {
+      const dy = ev.clientY - y0;
+      li.style.transform = `translateY(${dy}px)`;
+      const mid = tops[k] + dy;
+      to = k; while(to < rows.length - 1 && mid > tops[to + 1]) to++; while(to > 0 && mid < tops[to - 1]) to--;
+      rows.forEach((r, j) => { if(j !== k) r.style.transform = j > k && j <= to ? `translateY(${-h}px)` : j < k && j >= to ? `translateY(${h}px)` : ''; });
+    };
+    const up = () => {
+      grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', up); grip.removeEventListener('pointercancel', up);
+      rows.forEach(r => { r.style.transform = ''; }); li.classList.remove('dragging');
+      moveInSet(k, to);
+    };
+    grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up);
+  });
+}
+window.deleteSet = function(){
+  const set = setById(slOpen); if(!set) return;
+  if(!confirm(`Delete the set list “${set.name || 'Untitled set'}”? The songs stay in your library.`)) return;
+  setlists = setlists.filter(x => x !== set);
+  slOpen = null;
+  saveSets(true);
+  window.closeSetEditor();
+  document.getElementById('sl-overlay').classList.remove('open');
+  window.renderLibrary();
+};
+document.getElementById('sl-overlay').addEventListener('keydown', e => {
+  e.stopPropagation();                         // typing here mustn't reach the editor's keys
+  if(e.key === 'Escape'){ e.preventDefault(); window.closeSetEditor(); }
+});
+
+// ── playing a set ──
+let perfSet = null;                            // { id, i }: the set being played, and which song
+function perfSetLine(song){
+  const set = setById(perfSet && perfSet.id), n = setSongs(set).length;
+  return 'Song ' + (perfSet.i + 1) + ' of ' + n + (set && set.name ? ' · ' + set.name : '');
+}
+function perfSetNextSong(){ const set = setById(perfSet && perfSet.id); return set ? setSongs(set)[perfSet.i + 1] || null : null; }
+window.playSet = function(id, i){
+  const set = setById(id), songs = setSongs(set);
+  if(!songs.length){ showToast('Add songs to the set first', 'error'); return; }
+  i = Math.max(0, Math.min(songs.length - 1, i || 0));
+  if(!(songs[i].sections || []).length){ showToast((songs[i].name || 'That song') + ' has no sections yet', 'error'); return; }
+  if(document.getElementById('sl-overlay').classList.contains('open')) window.closeSetEditor();
+  perfSet = { id, i };
+  window.openSong(songs[i].id);
+  window.startPerf();
+};
+// move to another song in the set, staying on the playing screen
+window.perfSetGo = function(i){
+  if(!perfSet) return;
+  const songs = setSongs(setById(perfSet.id));
+  if(i < 0 || i >= songs.length) return;
+  if(!(songs[i].sections || []).length){ showToast((songs[i].name || 'That song') + ' has no sections yet', 'error'); return; }
+  cancelCountIn(true); pauseAudio();
+  perfSet.i = i;
+  window.openSong(songs[i].id);
+  window.startPerf();
+};
+window.perfSetNext = () => perfSet && window.perfSetGo(perfSet.i + 1);
+window.perfSetPrev = () => perfSet && window.perfSetGo(perfSet.i - 1);
+// once the last section is over, the next song in the set is offered
+function perfUpNext(show){
+  const el = document.getElementById('tp-up');
+  if(!perfSet || !show){ if(!el.hidden) el.hidden = true; return; }
+  const key = perfSet.id + ':' + perfSet.i;
+  if(!el.hidden && el.dataset.key === key) return;
+  const nx = perfSetNextSong();
+  el.dataset.key = key;
+  el.innerHTML = nx
+    ? `<span class="tp-up-k">Next song · ${perfSet.i + 2} of ${setSongs(setById(perfSet.id)).length}</span>
+       <b class="tp-up-name">${esc(nx.name || 'Untitled')}</b>
+       <span class="tp-up-meta">${[nx.artist, fmtBpm(nx.bpm || 120) + ' BPM'].filter(Boolean).map(esc).join(' · ')}</span>
+       <button type="button" class="rect go" onclick="perfSetNext()">${ico('next')}Load next song</button>`
+    : `<span class="tp-up-k">End of the set</span><b class="tp-up-name">${esc(setById(perfSet.id).name || 'That’s the last song')}</b>
+       <button type="button" class="rect" onclick="stopPerf()">${ico('check')}Finish</button>`;
+  el.hidden = false;
+}
+
 // ─── DESIGN ───
 // The choice is kept on this device. Edits finish saving first, then the page reloads in the other design.
 window.setDesign = async function(v){
@@ -3821,6 +4243,7 @@ window.openSong = function(id){
   ed.addEventListener('animationend', () => ed.classList.remove('just-opened'), { once:true });
   animateChartOnce = true;
   edCueIdx = 0; edLoadedKey = '';   // fresh editor player + cue cursor for this song
+  laneSel = null; laneRange = null;
   histReset();                      // start a clean undo history for this song
   renderAudioBar();
   window.renderChart();
@@ -3932,6 +4355,90 @@ function barBeatLabel(bb, lower){
   return b + ' \u00b7 beat ' + bb.beat;
 }
 function msPer16(song){ return (60000 / song.bpm) / 4; }       // a 16th note is always a quarter ÷ 4
+
+// ─── TEMPO CHANGES ───
+// A song starts at its BPM. Each change is a point on the tempo lane, like tempo automation in a
+// DAW: { sec: section id, at16: 16ths into that section, bpm, ramp }. With ramp the tempo glides
+// to the point from the one before; without it the tempo jumps there.
+// Positions are counted in 16ths from the top of the song ("g"), repeats included.
+const TEMPO_MIN = 30, TEMPO_MAX = 300;
+function songStarts16(song){
+  const G = [0];
+  song.sections.forEach(s => G.push(G[G.length - 1] + secTotal16(song, s) * (s.repeats || 1)));
+  return G;
+}
+function tempoPoints(song, G){
+  G = G || songStarts16(song);
+  const idx = new Map(song.sections.map((s, i) => [s.id, i]));
+  return (Array.isArray(song.tempo) ? song.tempo : []).filter(p => idx.has(p.sec) && isFinite(p.bpm)).map(p => {
+    const i = idx.get(p.sec);
+    return { p, i, g:G[i] + Math.max(0, Math.min(G[i + 1] - G[i], p.at16 || 0)), bpm:Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, p.bpm)), ramp:!!p.ramp };
+  }).sort((a, b) => a.g - b.g);
+}
+// The song's clock: from a place in the song (in 16ths) to seconds after its first beat, and back.
+// A 16th lasts 15/bpm seconds; across a ramp the tempo changes evenly bar by bar.
+function tempoMap(song){
+  const G = songStarts16(song), pts = tempoPoints(song, G);
+  const pieces = [];
+  let g = 0, b = Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, song.bpm || 120)), t = 0;
+  const span = (g0, g1, b0, b1) => {
+    if(g1 <= g0) return 0;
+    const k = (b1 - b0) / (g1 - g0);
+    return Math.abs(k) < 1e-9 ? (g1 - g0) * 15 / b0 : 15 / k * Math.log(b1 / b0);
+  };
+  pts.forEach(pt => {
+    const b1 = pt.ramp ? pt.bpm : b;
+    if(pt.g > g){ pieces.push({ g0:g, g1:pt.g, b0:b, b1, t0:t }); t += span(g, pt.g, b, b1); }
+    g = pt.g; b = pt.bpm;
+  });
+  pieces.push({ g0:g, g1:Infinity, b0:b, b1:b, t0:t });
+  const at = g => { let k = 0; while(k < pieces.length - 1 && g >= pieces[k].g1) k++; return pieces[k]; };
+  const bpmAt = g => { const q = at(g); return q.g1 === Infinity || q.b0 === q.b1 ? q.b0 : q.b0 + (q.b1 - q.b0) * (g - q.g0) / (q.g1 - q.g0); };
+  const time = g => {
+    const q = at(g);
+    if(g < q.g0) return q.t0 + (g - q.g0) * 15 / q.b0;          // before the top: carry the first tempo back
+    return q.t0 + span(q.g0, g, q.b0, bpmAt(g));
+  };
+  const pos = t => {
+    let k = 0; while(k < pieces.length - 1 && t >= pieces[k + 1].t0) k++;
+    const q = pieces[k], d = t - q.t0;
+    if(q.g1 === Infinity || q.b0 === q.b1 || d < 0) return q.g0 + d * q.b0 / 15;
+    const kk = (q.b1 - q.b0) / (q.g1 - q.g0);
+    return q.g0 + q.b0 * (Math.exp(d * kk / 15) - 1) / kk;
+  };
+  return { G, pts, time, pos, bpm:bpmAt, sec16:g => 15 / bpmAt(g), total16:G[G.length - 1], total:time(G[G.length - 1]) };
+}
+// how long a section lasts at tempo, repeats included
+function secSeconds(song, i, tm){ tm = tm || tempoMap(song); return tm.time(tm.G[i + 1]) - tm.time(tm.G[i]); }
+// the tempo changes in a section, in words: "Tempo 140", "Speeds up to 150 by bar 8"
+function tempoNote(song, i, tm){
+  tm = tm || tempoMap(song);
+  const sec = song.sections[i], lay = secLayout(song, sec), ets = effTS(song, sec);
+  const pass16 = lay.reduce((a, b) => a + b.len16, 0), counted = countedBars(lay);
+  const g0 = tm.G[i], g1 = tm.G[i + 1];
+  const where = g => {
+    const off = g - g0;
+    if(off >= g1 - g0 - 1e-6) return 'the end';
+    const rep = Math.floor(off / pass16 + 1e-9), bb = fillBarBeat(ets, off - rep * pass16, lay);
+    return (bb.bar == null ? 'the pickup' : 'bar ' + (bb.bar + rep * counted)) + (bb.beat > 1 ? ' beat ' + bb.beat : '');
+  };
+  const out = [];
+  tm.pts.forEach((pt, k) => {
+    const to = fmtBpm(pt.bpm);
+    if(!pt.ramp){
+      if(pt.g >= g0 && pt.g < g1) out.push('Tempo ' + to + (pt.g - g0 < 1e-6 ? '' : ' from ' + where(pt.g)));
+      return;
+    }
+    const from = k ? tm.pts[k - 1].g : 0;                 // a ramp runs from the point before it
+    if(!(from < g1 && pt.g > g0)) return;
+    const was = tm.bpm(from), up = pt.bpm >= was;
+    const startsHere = from >= g0, endsHere = pt.g <= g1;
+    if(endsHere) out.push((up ? 'Speeds up to ' : 'Slows down to ') + to + (startsHere && from - g0 > 1e-6 ? ' from ' + where(from) : '') + ' by ' + where(pt.g));
+    else out.push((startsHere ? (up ? 'Starts speeding up to ' : 'Starts slowing down to ') : (up ? 'Speeding up to ' : 'Slowing down to ')) + to + (startsHere && from - g0 > 1e-6 ? ' from ' + where(from) : ''));
+  });
+  return out.join(' · ');
+}
+function fmtBpm(b){ return String(Math.round(b * 10) / 10); }
 // where (bar, beat) a fill's start16 lands, for labels
 function fillBarBeat(ets, start16, layout){
   const spb = sixteenthsPerBar(ets), s16b = sixteenthsPerBeat(ets);
@@ -3973,7 +4480,7 @@ window.saveSongMeta = function(){
   const song = currentSong(); if(!song) return;
   song.name = document.getElementById('song-name-input').value;
   song.artist = document.getElementById('song-artist-input').value;
-  song.bpm  = parseInt(document.getElementById('bpm-input').value)||120;
+  song.bpm  = Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, Math.round((parseFloat(document.getElementById('bpm-input').value) || 120) * 10) / 10));
   song.ts   = parseInt(document.getElementById('ts-num').value)||4;
   song.tsd  = parseInt(document.getElementById('ts-den').value)||4;
   song.notes= document.getElementById('global-notes').value;
@@ -4118,6 +4625,7 @@ window.resetSecColor = (i) => { currentSong().sections[i].color = null; window.s
 
 let animateChartOnce = false; // true only right after opening a song, so the bounce-in plays once
 window.renderChart = function(){
+  renderTempoLane();
   const animate = animateChartOnce; animateChartOnce = false;
   const song = currentSong();
   const list = document.getElementById('chart-list');
@@ -4753,9 +5261,8 @@ function sectionTrackTime(song, i){
   if(song.sections[i].time != null) return song.sections[i].time;
   for(let j=i-1; j>=0; j--){
     if(song.sections[j].time != null){
-      let t = song.sections[j].time;
-      for(let k=j; k<i; k++){ const s=song.sections[k]; t += (secMs(song,s) * s.repeats) / 1000; }
-      return t;
+      const tm = tempoMap(song);
+      return song.sections[j].time + tm.time(tm.G[i]) - tm.time(tm.G[j]);
     }
   }
   return null;
@@ -4801,20 +5308,18 @@ function updateEdPlayhead(){
   if(fillsIdx !== cur.i) return;                       // the lane only exists inside the open fills editor
   const tl = document.querySelector('#fills-box .fill-timeline'), ph = tl && tl.querySelector('.ftl-playhead');
   if(!tl || !ph) return;
-  const ets = effTS(song, cur.s);
   const total16 = secTotal16(song, cur.s);
-  let pos16;
+  const tm = tempoMap(song), a = tm.time(tm.G[cur.i]), dur = tm.time(tm.G[cur.i + 1]) - a;
+  let k = 1;
   if(playheadMode() === 'cue'){
     // Stretch the crossing so it lands exactly on the next cue. Recordings drift off the
     // click, so pacing by BPM would run ahead or lag; the cues are the real anchors.
     const nxt = cued.find(o => o.s.time > cur.s.time);
-    const bpmEnd = cur.s.time + (secMs(song, cur.s) * cur.s.repeats) / 1000;
-    const endT = nxt ? nxt.s.time : (songEndAfter(song, cur.s.time) || bpmEnd);   // no next cue -> the end cue, else tempo
-    const span = Math.max(0.05, endT - cur.s.time);
-    pos16 = Math.max(0, Math.min(total16, ((t - cur.s.time) / span) * total16));
-  } else {
-    pos16 = Math.max(0, Math.min(total16, (t - cur.s.time) * 1000 / msPer16(song)));
+    const endT = nxt ? nxt.s.time : (songEndAfter(song, cur.s.time) || cur.s.time + dur);   // no next cue -> the end cue, else tempo
+    k = Math.max(0.05, endT - cur.s.time) / dur;
   }
+  const raw = Math.max(0, Math.min(total16 * cur.s.repeats - 1e-6, tm.pos(a + (t - cur.s.time) / k) - tm.G[cur.i]));
+  const pos16 = raw % total16;                         // the lane shows one pass; a repeat starts it again
   const PX = +tl.dataset.px;
   ph.style.transform = `translateX(${pos16 * PX}px)`;
   ph.style.display = 'block';
@@ -4918,20 +5423,26 @@ function ensureYouTubeAPI(cb, fail){
 
 // ── unified audio control (works for YT or local file) ──
 function audioAvailable(){
+  if(click.on) return true;
   const song = currentSong();
   return !!(song && song.audio && (song.audio.type==='youtube' || (song.audio.type==='file' && localAudioURL)));
 }
+let ytStartAt = null;                       // where a player that's still loading will start
 function getAudioTime(){
+  if(click.on) return clickNow();
+  if(ytPlayer && !ytReady && ytStartAt != null) return ytStartAt;
   if(ytPlayer && ytReady && ytPlayer.getCurrentTime) return ytPlayer.getCurrentTime();
   if(htmlAudio) return htmlAudio.currentTime;
   return 0;
 }
 function getAudioDuration(){
+  if(click.on) return click.end;
   if(ytPlayer && ytReady && ytPlayer.getDuration) return ytPlayer.getDuration()||0;
   if(htmlAudio) return htmlAudio.duration||0;
   return 0;
 }
 function isAudioPlaying(){
+  if(click.on) return click.playing;
   if(ytPlayer && ytReady && ytPlayer.getPlayerState) return ytPlayer.getPlayerState() === 1;
   if(htmlAudio) return !htmlAudio.paused;
   return false;
@@ -4961,6 +5472,7 @@ function watchStart(){
   }, 2500);
 }
 function playAudio(){
+  if(click.on){ clickPlay(click.pos >= click.end - 0.05 ? 0 : click.pos); return; }
   startTries = 0; startAskedAt = performance.now();
   if(ytPlayer && ytReady){ setStarting(true); ytPlayer.playVideo(); watchStart(); }
   else if(htmlAudio){ const r = htmlAudio.play(); if(r && r.catch) r.catch(e => { if(e.name !== 'AbortError') showToast('Couldn’t start the track. Press play again.', 'error', 4000); }); }
@@ -4968,11 +5480,13 @@ function playAudio(){
 function pauseAudio(){
   ytPlayWhenReady = false;
   setStarting(false);
+  if(click.on){ clickStop(); return; }
   if(ytPlayer && ytReady) ytPlayer.pauseVideo();
   else if(htmlAudio) htmlAudio.pause();
 }
 function seekAudioTo(t){
   if(countIn) cancelCountIn(true);                 // jumping somewhere else ends the count
+  if(click.on){ t = Math.max(0, Math.min(click.end, t)); if(click.playing) clickPlay(t); else click.pos = t; return; }
   if(ytPlayer && ytReady){
     const st = ytPlayer.getPlayerState();
     ytPlayer.seekTo(t, true);
@@ -5018,6 +5532,8 @@ function ytSetVolume(p, v){
   if(v > 0 && p.isMuted && p.isMuted()) p.unMute();   // muted from YouTube's own controls
 }
 function setAudioVolume(v){
+  if(click.gain) click.gain.gain.value = Math.max(0, Math.min(1, v / 100));
+  if(click.on) return;
   if(ytPlayer && ytReady) ytSetVolume(ytPlayer, v);
   else if(htmlAudio) htmlAudio.volume = Math.max(0, Math.min(1, v / 100));
 }
@@ -5086,18 +5602,82 @@ function metroCtxGet(){
   if(metroCtx.state === 'suspended') metroCtx.resume();
   return metroCtx;
 }
-function metroClick(ctx, at, accent){
+function metroClick(ctx, at, accent, out){
   const osc = ctx.createOscillator(), g = ctx.createGain();
   osc.type = 'square';
   osc.frequency.value = accent ? 1560 : 1040;
   g.gain.setValueAtTime(0.0001, at);
   g.gain.linearRampToValueAtTime(accent ? 0.5 : 0.3, at + 0.004);
   g.gain.exponentialRampToValueAtTime(0.0001, at + 0.09);
-  osc.connect(g); g.connect(ctx.destination);
+  osc.connect(g); g.connect(out || ctx.destination);
   osc.start(at); osc.stop(at + 0.1);
   return osc;
 }
 function leadInBars(){ const s = currentSong(); return s && s.leadIn != null ? s.leadIn : 1; }
+
+// ── the click track ──
+// Playing with the click, there is no recording: the chart plays as a metronome, every beat of
+// every bar at the song's tempo (tempo changes included), the first beat of each bar higher.
+// Beats are booked on the sound card's clock a moment ahead, so the click never drifts.
+const click = { on:false, playing:false, pos:0, pos0:0, at0:0, end:0, beats:[], next:0, timer:0, oscs:new Set(), gain:null };
+function clickBeats(tl){
+  const out = [];
+  tl.secs.forEach(x => {
+    for(let r = 0; r < x.sec.repeats; r++) x.layout.forEach(b => {
+      const bb = b.s16b || x.beat16, n = Math.max(1, Math.round(b.len16 / bb));
+      for(let k = 0; k < n; k++) out.push({ t:x.time(r * x.pass16 + b.start16 + k * bb), acc:k === 0 });
+    });
+  });
+  return out;
+}
+function clickOut(ctx){
+  if(!click.gain || click.gain.context !== ctx){ click.gain = ctx.createGain(); click.gain.connect(ctx.destination); }
+  click.gain.gain.value = trackLevel() / 100;
+  return click.gain;
+}
+// where the song is, as heard: the sound card plays what it's given a little later
+function clickNow(){
+  if(!click.playing || !metroCtx) return click.pos;
+  const heard = metroCtx.currentTime - (metroCtx.outputLatency || metroCtx.baseLatency || 0);
+  return Math.max(click.pos0, Math.min(click.end, click.pos0 + heard - click.at0));
+}
+// start from song time `from`, with that moment landing on the sound card's clock at `at`
+function clickPlay(from, at){
+  const ctx = metroCtxGet();
+  clickSilence();
+  click.pos0 = from; click.at0 = at != null ? at : ctx.currentTime + 0.06;
+  click.next = click.beats.findIndex(b => b.t >= from - 1e-4);
+  if(click.next < 0) click.next = click.beats.length;
+  click.playing = true;
+  clickPump();
+}
+function clickPump(){
+  clearTimeout(click.timer);
+  if(!click.playing) return;
+  const ctx = metroCtx, horizon = ctx.currentTime + (document.hidden ? 1.5 : 0.3);
+  const out = clickOut(ctx);
+  while(click.next < click.beats.length){
+    const b = click.beats[click.next], at = click.at0 + b.t - click.pos0;
+    if(at > horizon) break;
+    if(at >= ctx.currentTime - 0.02){
+      const o = metroClick(ctx, Math.max(at, ctx.currentTime), b.acc, out);
+      click.oscs.add(o); o.onended = () => click.oscs.delete(o);
+    }
+    click.next++;
+  }
+  if(click.next >= click.beats.length && ctx.currentTime > click.at0 + click.end - click.pos0 + 0.3){ click.pos = click.end; click.playing = false; return; }
+  click.timer = setTimeout(clickPump, 50);
+}
+function clickSilence(){
+  clearTimeout(click.timer);
+  click.oscs.forEach(o => { try{ o.stop(); }catch(_){} });
+  click.oscs.clear();
+}
+function clickStop(){
+  if(click.playing) click.pos = clickNow();
+  click.playing = false;
+  clickSilence();
+}
 // Where the count lands. Sitting before the first cue — the top of the track, whatever silence or
 // studio count the recording opens with — means "start the song", so the count runs out into that
 // first downbeat and the track begins there. Anywhere else, it counts into where the playhead sits.
@@ -5113,7 +5693,7 @@ function countInBeat(at){
   if(perfTL){
     const p = perfPosition(perfTL, at);
     const x = perfTL.secs[p.ci >= 0 ? p.ci : 0];
-    if(x){ sec = x.sec; per = x.per16 * x.beat16; }
+    if(x){ sec = x.sec; per = x.per16At(Math.max(0, Math.min(x.total16, x.pos(at)))) * x.beat16; }
   }
   const ets = effTS(song, sec || {});
   const fallback = (60 / ((song && song.bpm) || 120)) * (4 / ets.d);
@@ -5131,6 +5711,7 @@ function countInEnd(){
   const el = document.getElementById('tp-count'); if(el) el.classList.remove('on');
 }
 function hush(on){                                   // mute, not volume 0: iPhones ignore volume
+  if(click.on) return;
   if(ytPlayer && ytReady){ if(on) ytPlayer.mute(); else setAudioVolume(trackLevel()); }
   else if(htmlAudio){ htmlAudio.muted = on; if(!on) htmlAudio.volume = trackLevel() / 100; }
 }
@@ -5152,10 +5733,11 @@ async function startCountIn(){
   const { beats, beatSec } = countInBeat(target);
   const n = Math.max(1, bars * beats), yt = !!(ytPlayer && ytReady);
   const pre = Math.min(0.5, target), roll = target - pre;
-  const c = countIn = { oscs:[], raf:0, phase:'prime', up:false, from:getAudioTime(), target, roll };
+  const c = countIn = { oscs:[], raf:0, phase:click.on ? 'wait' : 'prime', up:false, from:getAudioTime(), target, roll };
   const ctx = metroCtxGet();
   hush(true);
-  if(yt){ ytPlayer.seekTo(roll, true); ytPlayer.playVideo(); }
+  if(click.on){}
+  else if(yt){ ytPlayer.seekTo(roll, true); ytPlayer.playVideo(); }
   else if(htmlAudio){
     htmlAudio.currentTime = roll;
     const r = htmlAudio.play();
@@ -5173,7 +5755,12 @@ async function startCountIn(){
   const live = ctx.currentTime !== was;
   const clock = live ? () => ctx.currentTime : () => performance.now() / 1000;
   const t0 = clock() + 0.12, endAt = t0 + n * beatSec;
-  if(live) for(let k = 0; k < n; k++) c.oscs.push(metroClick(ctx, t0 + k * beatSec, k % beats === 0));
+  const out = click.on ? clickOut(ctx) : null;
+  if(live) for(let k = 0; k < n; k++) c.oscs.push(metroClick(ctx, t0 + k * beatSec, k % beats === 0, out));
+  if(click.on){
+    if(!live){ countIn = null; countInEnd(); showToast('Sound is off. Press play again.', 'error', 4000); return; }
+    c.phase = 'go'; clickPlay(target, endAt);         // the song's clicks carry straight on from the count
+  }
   const goAt = endAt - pre - (yt ? ytLatency : 0.02);
   const tick = () => {
     if(countIn !== c) return;
@@ -5192,7 +5779,8 @@ window.toggleAudioPlay = function(){
   if(isAudioPlaying() || audioStarting){ pauseAudio(); return; }
   const song = currentSong();
   const performing = document.getElementById('perf-overlay').classList.contains('active');
-  if(performing && song && song.audio && song.audio.type === 'youtube' && !ytReady){
+  if(click.on && click.pos >= click.end - 0.05) click.pos = 0;   // finished: play from the top
+  if(performing && !click.on && song && song.audio && song.audio.type === 'youtube' && !ytReady){
     ytPlayWhenReady = !ytPlayWhenReady;              // still loading: remember the press
     setStarting(ytPlayWhenReady);
     if(ytPlayWhenReady && !ytSetupBusy) setupPerfAudio(song);
@@ -5236,10 +5824,7 @@ window.cycleCountIn = function(){
 // Performing follows the track, so it needs one — plus a cue on at least one section.
 // Sections without a cue are placed from the nearest cue and their bar lengths.
 function performBlocker(song){
-  if(!song || !song.sections.length) return { long:'Perform', short:'Perform', why:'Add a section first', disabled:true };
-  if(!song.audio) return { long:'Add a track to perform', short:'Add track', why:'Performing follows the track', act:'track' };
-  if(!audioAvailable()) return { long:'Re-load audio to perform', short:'Re-load audio', why:'Audio files need re-loading after a refresh', act:'file' };
-  if(!songCueCount(song)) return { long:'Tap a cue to perform', short:'Tap a cue', why:'Press T on the first downbeat', act:'cue' };
+  if(!song || !song.sections.length) return { why:'Add a section first' };
   return null;
 }
 function updatePerformBtn(){
@@ -5247,48 +5832,71 @@ function updatePerformBtn(){
   const b = performBlocker(currentSong());
   btn.classList.toggle('go', !b);
   btn.classList.toggle('blocked', !!b);
-  btn.disabled = !!(b && b.disabled);
-  btn.title = b ? b.why : 'Perform — follows the track';
-  const icon = !b || b.disabled ? 'play' : b.act === 'cue' ? 'tap' : b.act === 'file' ? 'upload' : 'music';
-  const label = b ? `<span class="lbl-long">${b.long}</span><span class="lbl-short">${b.short}</span>` : 'Perform';
-  const html = ico(icon) + label + (b && b.act === 'cue' ? '<kbd class="tap-key">T</kbd>' : '');
+  btn.disabled = !!b;
+  const song = currentSong();
+  btn.title = b ? b.why : trackReady(song) && song.playWith !== 'click' ? 'Perform along with the track' : 'Perform with the click';
+  const html = ico('play') + 'Perform';
   if(btn.innerHTML !== html) btn.innerHTML = html;
 }
 
 // Where every section starts and how its bars are clocked. In "cue points" mode a section's
-// bars stretch to land exactly on the next section's start; in "tempo" mode they run at BPM.
-function buildPerfTimeline(song){
-  const n = song.sections.length;
-  const dur = song.sections.map(s => secMs(song, s) * s.repeats / 1000);
-  const start = song.sections.map(s => s.time != null ? s.time : null);
-  for(let i = 1; i < n; i++) if(start[i] == null && start[i-1] != null) start[i] = start[i-1] + dur[i-1];
-  for(let i = n - 2; i >= 0; i--) if(start[i] == null && start[i+1] != null) start[i] = Math.max(0, start[i+1] - dur[i]);
-  const bpm = playheadMode() === 'bpm';
+// bars stretch to land exactly on the next section's start; in "tempo" mode they run at tempo.
+// Playing with the click, the sections simply follow one another at tempo from 0:00.
+// Each section gets its own clock: time(16ths in) → seconds, pos(seconds) → 16ths in. Tempo
+// changes keep their shape when a section is stretched to fit its cues.
+function buildPerfTimeline(song, byClick){
+  const n = song.sections.length, tm = tempoMap(song), G = tm.G;
+  const dur = song.sections.map((s, i) => tm.time(G[i + 1]) - tm.time(G[i]));
+  let start;
+  if(byClick) start = G.slice(0, n).map(g => tm.time(g));
+  else {
+    start = song.sections.map(s => s.time != null ? s.time : null);
+    for(let i = 1; i < n; i++) if(start[i] == null && start[i-1] != null) start[i] = start[i-1] + dur[i-1];
+    for(let i = n - 2; i >= 0; i--) if(start[i] == null && start[i+1] != null) start[i] = Math.max(0, start[i+1] - dur[i]);
+  }
+  const strict = byClick || playheadMode() === 'bpm';
   const secs = song.sections.map((sec, i) => {
     const ets = effTS(song, sec);
     const layout = secLayout(song, sec);
     const pass16 = layout.reduce((a, b) => a + b.len16, 0);
     const total16 = pass16 * sec.repeats;
     const end = i < n - 1 ? start[i+1] : (songEndAfter(song, start[i]) || start[i] + dur[i]);
-    const span = bpm ? dur[i] : Math.max(0.05, end - start[i]);
-    return { i, sec, ets, layout, pass16, total16, start:start[i], per16:span / total16,
+    const span = strict ? dur[i] : Math.max(0.05, end - start[i]);
+    const k = span / dur[i], a = tm.time(G[i]), s0 = start[i], g0 = G[i];
+    return { i, sec, ets, layout, pass16, total16, start:s0, g:g0, per16:span / total16, end:s0 + span,
+             time:p => s0 + k * (tm.time(g0 + p) - a), pos:t => tm.pos(a + (t - s0) / k) - g0, per16At:p => k * tm.sec16(g0 + p),
              beat16:sixteenthsPerBeat(ets), counted:countedBars(layout), bars:countedBars(layout) * sec.repeats };
   });
   const events = [];
   secs.forEach(x => {
     if(x.i > 0 || x.start > 0.5) events.push({ t:x.start, type:'section', si:x.i });
     for(let r = 0; r < x.sec.repeats; r++)
-      (x.sec.fills || []).forEach((f, fi) => events.push({ t:x.start + (r * x.pass16 + f.start16) * x.per16, len:f.len16 * x.per16, type:'fill', si:x.i, fi }));
+      (x.sec.fills || []).forEach((f, fi) => {
+        const p16 = r * x.pass16 + f.start16, t = x.time(p16);
+        events.push({ t, p16, len:x.time(p16 + f.len16) - t, type:'fill', si:x.i, fi });
+      });
   });
   events.sort((a, b) => a.t - b.t);
-  return { secs, events };
+  return { secs, events, byClick:!!byClick, end:secs.length ? secs[secs.length - 1].end : 0 };
+}
+// a place in the song as 16ths from its top, and back: keeps the spot when switching track ↔ click
+function perfSongPos(tl, t){
+  const p = perfPosition(tl, t);
+  if(p.ci < 0) return 0;
+  const x = tl.secs[p.ci];
+  return x.g + Math.max(0, Math.min(x.total16, x.pos(t)));
+}
+function perfTimeAt(tl, g){
+  let x = tl.secs[0];
+  for(const y of tl.secs) if(g >= y.g) x = y;
+  return x ? x.time(Math.max(0, g - x.g)) : 0;
 }
 function perfPosition(tl, t){
   let ci = -1;
   for(const x of tl.secs) if(t >= x.start - 0.15) ci = x.i;          // a tapped cue lands a touch late
   if(ci < 0) return { ci:-1 };
   const x = tl.secs[ci];
-  const pos16 = Math.max(0, Math.min(x.total16 - 1e-6, (t - x.start) / x.per16));
+  const pos16 = Math.max(0, Math.min(x.total16 - 1e-6, x.pos(t)));
   const rep = Math.floor(pos16 / x.pass16), within16 = pos16 - rep * x.pass16;
   let k = x.layout.length - 1;
   for(let j = 0; j < x.layout.length; j++) if(within16 < x.layout[j].start16 + x.layout[j].len16 - 1e-9){ k = j; break; }
@@ -5331,19 +5939,21 @@ function perfFillLabels(row, x, rep){
 }
 
 function renderPerfRows(song){
+  const tm = tempoMap(song);
   document.getElementById('tp-rows').innerHTML = '<div class="tp-list">' + song.sections.map((sec, i) => {
     const ec = effColor(sec), ets = effTS(song, sec), lay = secLayout(song, sec);
     const fills = (sec.fills || []).map((f, fi) => ({ f, fi, bb:fillBarBeat(ets, f.start16, lay) })).sort((a, b) => a.f.start16 - b.f.start16);
     const name = esc(sectionDisplay(song, i));
-    const nx = song.sections[i + 1];
-    const next = nx ? `<span class="tp-nk">Next</span><span class="tp-nn">${esc(sectionDisplay(song, i + 1))}</span><span class="tp-nd">${esc(nx.notes || '')}</span>` : '';
+    const nx = song.sections[i + 1], nsong = !nx && perfSet ? perfSetNextSong() : null;
+    const next = nx ? `<span class="tp-nk">Next</span><span class="tp-nn">${esc(sectionDisplay(song, i + 1))}</span><span class="tp-nd">${esc(nx.notes || '')}</span>`
+               : nsong ? `<span class="tp-nk">Next song</span><span class="tp-nn">${esc(nsong.name || 'Untitled')}</span><span class="tp-nd"></span>` : '';
     return `<div class="tp-row" data-i="${i}" role="button" title="Jump here" aria-label="Jump to ${name}" style="--sec:${ec};--on-sec:${onColor(ec)}" onclick="perfRowTap(${i},event)">
-      <div class="tp-next"${nx ? ` style="--nx:${effColor(nx)}"` : ''}>${next}</div>
+      <div class="tp-next"${nx ? ` style="--nx:${effColor(nx)}"` : nsong ? ' style="--nx:#fa8334"' : ''}>${next}</div>
       <div class="tp-blk"><b class="tp-num">${secBarsShown(sec)}</b><span class="tp-unit">${barWord(sec)}</span><span class="tp-beats"></span><span class="tp-sbar"></span></div>
       <div class="tp-body">
         <div class="tp-name">${name}${sec.repeats > 1 ? `<span class="tp-rep">×${sec.repeats}</span>` : ''}</div>
         <div class="tp-meta"><span class="tp-when"></span><span class="tp-mn">${esc(sec.notes || '')}</span></div>
-        <div class="tp-sb">${esc(perfShortBarsNote(lay, sec.repeats))}</div>
+        <div class="tp-sb">${esc([tempoNote(song, i, tm), perfShortBarsNote(lay, sec.repeats)].filter(Boolean).join(' \u00b7 '))}</div>
         <div class="tp-notes">${esc(sec.notes || '')}</div>
         ${PAPER ? `<div class="tp-boxes${sec.repeats > 1 ? ' rep' : ''}" aria-hidden="true">${barBoxes(song, sec)}</div>` : ''}
         <div class="tp-fills">${fills.map(o => `<button type="button" class="tp-fill" data-fi="${o.fi}" title="Jump to this fill · ${barBeatLabel(o.bb)}" onclick="perfSeekFill(${i},${o.fi},event)"><span class="tp-cnt"></span><span class="tp-fk">Fill</span><span class="tp-flong">· ${barBeatLabel(o.bb, true)}</span><span class="tp-at">· ${barBeatShort(o.bb)}</span>${o.f.notes ? `<span class="tp-fn">${esc(o.f.notes)}</span>` : ''}</button>`).join('')}</div>
@@ -5480,8 +6090,10 @@ function perfFollow(){
       const lead = e.type === 'section' && e.si > 0 ? tl.secs[e.si - 1] : own;   // a section's count-in is the bar before it
       const lb = lead === own ? null : lead.layout[lead.layout.length - 1], lb16 = lb ? (lb.s16b || lead.beat16) : lead.beat16;
       const beats = lb ? Math.max(1, Math.round(lb.len16 / lb16)) : own.ets.n;
-      const beatSec = lead.per16 * lb16, left = e.t - t;
-      return left <= beats * beatSec ? Math.max(1, beats - Math.ceil(left / beatSec) + 1) : 0;
+      // beats left, counted in the music itself, so a tempo change on the way in can't throw it
+      const at16 = lead === own ? e.p16 : lead.total16;
+      const left = t >= lead.start ? (at16 - lead.pos(t)) / lb16 : (e.t - t) / (lead.per16At(Math.max(0, at16 - 1e-6)) * lb16);
+      return left <= beats ? Math.max(1, beats - Math.ceil(left) + 1) : 0;
     };
     const nextSec = mode === 'off' ? null : tl.events.find(e => e.type === 'section' && e.si > p.ci && e.t > t + 1e-4);
     const nextFill = mode === 'all' ? tl.events.find(e => e.type === 'fill' && e.t > t + 1e-4) : null;
@@ -5515,6 +6127,7 @@ function perfFollow(){
       document.getElementById('tp-play').innerHTML = ico(playing ? 'pause' : 'play');
       perfShowChrome(playing);                   // playing: fade it out shortly. paused: stay put.
     }
+    perfUpNext(tl.secs.length && t >= tl.end - 0.05);
     const nowS = fmtTime(t);
     if(nowS !== st.nowS){ st.nowS = nowS; document.getElementById('tp-now').textContent = nowS; }
     if(dur && Math.round(dur) !== st.dur){ st.dur = Math.round(dur); document.getElementById('tp-dur').textContent = fmtTime(dur); perfDrawMarks(tl, dur); }
@@ -5672,6 +6285,7 @@ document.addEventListener('visibilitychange', () => {
 let ytPlayWhenReady = false, ytSetupBusy = false, ytSetupId = 0;
 function setupPerfAudio(song, startAt){
   const holder = document.getElementById('tp-video'), id = ++ytSetupId;
+  ytStartAt = startAt || null;
   if(ytPlayer){ try{ ytPlayer.destroy(); }catch(e){} }
   ytPlayer = null; ytReady = false; ytSetupBusy = false;
   if(htmlAudio){ htmlAudio.pause(); htmlAudio = null; }
@@ -5696,6 +6310,7 @@ function setupPerfAudio(song, startAt){
             clearTimeout(timer);
             if(id !== ytSetupId) return;                 // a player that was replaced while it loaded
             ytReady = true; ytSetupBusy = false;
+            if(ytStartAt != null){ ytPlayer.seekTo(ytStartAt, true); if(!ytPlayWhenReady) ytPlayer.pauseVideo(); ytStartAt = null; }
             setAudioVolume(trackLevel());
             if(ytPlayWhenReady){ ytPlayWhenReady = false; setStarting(false); window.toggleAudioPlay(); }
           },
@@ -5715,32 +6330,13 @@ window.startPerf = function(){
   window.closeComments(); window.closeShare();
   const song = currentSong();
   const b = performBlocker(song);
-  if(b){
-    if(sharedSong || b.disabled){ showToast(sharedSong ? (song && song.audio ? 'This chart has no cues to follow' : 'This chart has no track to follow') : b.why, 'error'); return; }
-    if(b.act === 'track'){
-      const u = document.getElementById('audio-url-input');
-      u.scrollIntoView({ block:'nearest' }); u.focus();
-      showToast('Paste a YouTube link or add an audio file', 'error');
-    } else if(b.act === 'file'){
-      document.getElementById('audio-file-input').click();
-      showToast('Re-load the audio file to perform', 'error');
-    } else if(b.act === 'cue'){
-      edSeek(0);
-      showToast('Press T on the first downbeat', 'error');
-    }
-    return;
-  }
+  if(b){ showToast(b.why, 'error'); return; }
   window.saveSongMeta();
   hideCtx();
   stopEditorPlayer();                     // the editor's inline player mustn't play over this one
-  perfTL = buildPerfTimeline(song);
   perfManualScrollUntil = 0; perfSeeking = false; perfNudgeTarget = null;
   document.getElementById('tp-song').textContent = song.name || 'Untitled';
-  document.getElementById('tp-artist').textContent = song.artist || '';
-  document.getElementById('tp-seek-fill').style.transform = seekShift(0);
-  document.getElementById('tp-seek-marks').innerHTML = '';
-  document.getElementById('tp-now').textContent = '0:00';
-  document.getElementById('tp-dur').textContent = '0:00';
+  document.getElementById('tp-artist').textContent = perfSet ? perfSetLine(song) : (song.artist || '');
   document.getElementById('tp-vol').innerHTML = volControlHTML();
   let savedView = null; try{ savedView = localStorage.getItem('drumcharts_perfview'); }catch(_){}
   applyPerfView(savedView === 'list');
@@ -5750,12 +6346,65 @@ window.startPerf = function(){
   updateLeadInToggle();
   perfShowChrome(false);
   try{ metroCtxGet(); }catch(_){}            // wake sound on this tap, so the first click isn't late
-  setupPerfAudio(song);
+  perfLoad(song, 0);
+  if(song.audio && !songCueCount(song) && !sharedSong) showToast('No cues tapped yet, so this plays with the click', 'saved', 3500);
   requestWakeLock();
+};
+// Play along with the track when it's there and cued. Otherwise, or when picked, play with the click.
+function trackReady(song){ return !!(song && song.audio && songCueCount(song) && (song.audio.type === 'youtube' || (song.audio.type === 'file' && localAudioURL))); }
+function wantsClick(song){ return !trackReady(song) || song.playWith === 'click'; }
+// Build the timeline and the sound for this song, starting `g` 16ths in.
+function perfLoad(song, g){
+  clickStop();
+  click.on = wantsClick(song);
+  perfTL = buildPerfTimeline(song, click.on);
+  const t = g ? perfTimeAt(perfTL, g) : 0;
+  const holder = document.getElementById('tp-video');
+  if(click.on){
+    ytSetupId++; ytSetupBusy = false; ytPlayWhenReady = false; setStarting(false);
+    if(ytPlayer){ try{ ytPlayer.destroy(); }catch(e){} }
+    ytPlayer = null; ytReady = false;
+    if(htmlAudio){ htmlAudio.pause(); htmlAudio = null; }
+    holder.innerHTML = ''; holder.classList.add('audio-only');
+    click.beats = clickBeats(perfTL); click.end = perfTL.end; click.pos = t;
+  } else {
+    setupPerfAudio(song, t || undefined);
+    if(htmlAudio && t) htmlAudio.currentTime = t;
+  }
+  document.getElementById('tp-seek-fill').style.transform = seekShift(click.on ? t / Math.max(1, click.end) : 0);
+  document.getElementById('tp-seek-marks').innerHTML = '';
+  document.getElementById('tp-now').textContent = fmtTime(t);
+  document.getElementById('tp-dur').textContent = click.on ? fmtTime(click.end) : '0:00';
+  updatePlayWith();
   perfFollow();
+}
+function updatePlayWith(){
+  const song = currentSong(), box = document.getElementById('tp-src');
+  if(!box || !song) return;
+  box.hidden = !song.audio;                        // no track at all: the click is the only way
+  box.querySelectorAll('button').forEach(b => {
+    const on = (b.dataset.v === 'click') === click.on;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+  });
+  const tb = box.querySelector('[data-v="track"]');
+  tb.disabled = !trackReady(song);
+  tb.title = tb.disabled ? (song.audio && song.audio.type === 'file' && !localAudioURL ? 'Re-load the audio file to play with it' : 'Tap the cues in the editor to play with the track') : 'Play along with the track';
+}
+// switch between the track and the click, keeping the place in the song
+window.setPlayWith = function(v){
+  const song = currentSong(); if(!song) return;
+  if((v === 'click') === click.on) return;
+  if(v === 'track' && !trackReady(song)){ showToast(document.querySelector('#tp-src [data-v="track"]').title, 'error'); return; }
+  const g = perfTL ? perfSongPos(perfTL, getAudioTime()) : 0;
+  cancelCountIn(true); pauseAudio();
+  song.playWith = v;
+  if(!sharedSong) window.save();
+  perfLoad(song, g);
+  showToast(v === 'click' ? 'Playing with the click' : 'Playing with the track');
 };
 window.stopPerf = function(){
   cancelCountIn();
+  clickStop(); click.on = false;
   cancelAnimationFrame(perfRAF); perfRAF = null;
   clearTimeout(perfChromeTimer);
   document.getElementById('perf-overlay').classList.remove('chrome-off');
@@ -5768,6 +6417,8 @@ window.stopPerf = function(){
   document.getElementById('perf-overlay').classList.remove('active');
   releaseWakeLock();
   if(!sharedSong) renderAudioBar();       // bring the editor's player back
+  document.getElementById('tp-up').hidden = true;
+  if(perfSet){ perfSet = null; window.goLibrary(); }   // leaving a set goes back to the set lists
 };
 
 // the controls, with their keys — the ⋯ button and right-click share them
@@ -5784,14 +6435,24 @@ function perfMenuItems(rowIdx){
     {id:'top', icon:'top', label:'Back to the first section', run:()=>window.perfToTop()},
     '---',
     ...(matchMedia(PERF_STAGE_Q).matches ? [{id:'view', icon:perfListView() ? 'focus' : 'list', label:perfListView() ? 'Stage view' : 'List view', run:()=>window.togglePerfView()}] : []),
-    {id:'mute', icon:trackMuted ? 'vol' : 'mute', label:trackMuted ? 'Unmute the track' : 'Mute the track', key:'⇧M', run:()=>window.toggleMute()},
+    ...(currentSong() && currentSong().audio ? [{id:'src', icon:click.on ? 'music' : 'metronome', label:click.on ? 'Play with the track' : 'Play with the click', disabled:click.on && !trackReady(currentSong()), run:()=>window.setPlayWith(click.on ? 'track' : 'click')}] : []),
+    {id:'mute', icon:trackMuted ? 'vol' : 'mute', label:(trackMuted ? 'Unmute the ' : 'Mute the ') + (click.on ? 'click' : 'track'), key:'⇧M', run:()=>window.toggleMute()},
     {id:'fs', icon:'focus', label: fullscreenOn() ? 'Leave full screen' : 'Full screen', key:'F', run:()=>window.toggleFullscreen()},
     {id:'lead', icon:'metronome', label:(PAPER ? 'Clicks before start: ' : 'Click the band in: ') + leadInLabel(), run:()=>window.cycleLeadIn()},
     {id:'ci', icon:'tap', label:(PAPER ? 'On-screen count: ' : 'On-screen count-in: ') + countInMode(), run:()=>window.cycleCountIn()},
     {id:'keys', icon:'keyboard', label:'Keyboard shortcuts', key:'/', run:()=>window.openShortcuts()},
     '---',
-    {id:'ex', icon:'exit', label:'Exit', key:'Esc', danger:true, run:()=>window.stopPerf()},
+    {id:'ex', icon:'exit', label:perfSet ? 'Leave the set' : 'Exit', key:'Esc', danger:true, run:()=>window.stopPerf()},
   );
+  if(perfSet){
+    const set = setById(perfSet.id), songs = setSongs(set);
+    items.unshift(
+      {heading:true, label:esc(set && set.name ? set.name : 'Set list')},
+      {id:'sn', icon:'down', label:'Next song', key:'N', disabled:perfSet.i >= songs.length - 1, run:()=>window.perfSetNext()},
+      {id:'sp', icon:'up', label:'Previous song', key:'P', disabled:perfSet.i <= 0, run:()=>window.perfSetPrev()},
+      {id:'ss', icon:'list', label:'Songs in this set', submenu:songs.map((x, k) => ({ id:'ss' + k, icon:k === perfSet.i ? 'check' : '', label:(k + 1) + '. ' + esc(x.name || 'Untitled'), run:()=>window.perfSetGo(k) }))},
+      '---');
+  }
   return items;
 }
 window.openPerfMenu = function(ev){
@@ -5799,6 +6460,282 @@ window.openPerfMenu = function(ev){
   const r = ev.currentTarget.getBoundingClientRect();
   showCtx(r.right, r.bottom + 6, perfMenuItems(null), { alignRight:true });
 };
+
+
+// ─── THE TEMPO LANE ───
+// The song's tempo drawn as a line across the whole chart, like an automation lane in a DAW.
+// Click (or tap) the lane to add a point, drag a point to move it, pick a point to type an
+// exact tempo or choose whether the tempo jumps there or ramps there from the point before.
+let laneSel = null;                 // the picked point: its stored object, 'start', or null
+let laneRange = null;               // the BPM range on screen, held still while dragging
+function tempoLaneOpen(song){
+  let pref = null; try{ pref = localStorage.getItem('drumcharts_tempolane'); }catch(_){}
+  return pref === 'open' || (pref !== 'closed' && !!(song && tempoPoints(song).length));
+}
+window.toggleTempoLane = function(){
+  const song = currentSong(); if(!song) return;
+  const open = !tempoLaneOpen(song);
+  try{ localStorage.setItem('drumcharts_tempolane', open ? 'open' : 'closed'); }catch(_){}
+  renderTempoLane();
+  if(open) document.getElementById('tempo-lane').scrollIntoView({ block:'nearest' });
+};
+function laneGrid(song, tm){
+  const beats = [];
+  song.sections.forEach((sec, i) => {
+    const lay = secLayout(song, sec), pass = lay.reduce((a, b) => a + b.len16, 0), bb0 = sixteenthsPerBeat(effTS(song, sec));
+    for(let r = 0; r < sec.repeats; r++) lay.forEach(b => {
+      const bb = b.s16b || bb0, n = Math.max(1, Math.round(b.len16 / bb));
+      for(let k = 0; k < n; k++) beats.push({ g:tm.G[i] + r * pass + b.start16 + k * bb, bar:k === 0 });
+    });
+  });
+  return beats;
+}
+function laneWhere(song, tm, g){
+  let i = 0; while(i < song.sections.length - 1 && g >= tm.G[i + 1]) i++;
+  const sec = song.sections[i], lay = secLayout(song, sec), pass = lay.reduce((a, b) => a + b.len16, 0);
+  const off = g - tm.G[i], rep = Math.floor(off / pass + 1e-9), bb = fillBarBeat(effTS(song, sec), off - rep * pass, lay);
+  const shown = bb.bar == null ? bb : { ...bb, bar:bb.bar + rep * countedBars(lay) };
+  return { i, at16:off, label:sectionDisplay(song, i) + ' · ' + barBeatLabel(shown, true) };
+}
+function laneRangeFor(song, pts){
+  const all = [song.bpm || 120, ...pts.map(p => p.bpm)];
+  let lo = Math.floor((Math.min(...all) - 12) / 10) * 10, hi = Math.ceil((Math.max(...all) + 12) / 10) * 10;
+  if(hi - lo < 40){ const mid = (hi + lo) / 2; lo = Math.round(mid - 20); hi = lo + 40; }
+  return { lo:Math.max(TEMPO_MIN - 10, lo), hi:Math.min(TEMPO_MAX + 10, hi) };
+}
+function renderTempoLane(){
+  const el = document.getElementById('tempo-lane'), song = currentSong();
+  const btn = document.getElementById('tempo-btn');
+  const open = !!(song && !sharedSong && tempoLaneOpen(song));
+  if(btn){ btn.setAttribute('aria-pressed', String(open)); btn.classList.toggle('on', open); }
+  el.hidden = !open;
+  if(!open){ el.innerHTML = ''; return; }
+  if(!song.sections.length){
+    el.innerHTML = `<div class="tl-head"><span class="tl-title">Tempo</span><span class="tl-hint">Add sections first, then draw the tempo across them.</span><button class="circ sm tl-close" onclick="toggleTempoLane()" title="Hide the tempo lane" aria-label="Hide the tempo lane">${ico('x')}</button></div>`;
+    return;
+  }
+  const tm = tempoMap(song);
+  if(laneSel && laneSel !== 'start' && !tm.pts.some(pt => pt.p === laneSel)) laneSel = null;
+  const touch = matchMedia('(pointer:coarse)').matches;
+  const bands = song.sections.map((sec, i) => `<i style="left:${tm.G[i] / tm.total16 * 100}%;width:${(tm.G[i + 1] - tm.G[i]) / tm.total16 * 100}%;--sec:${effColor(sec)}"><span>${esc(sectionDisplay(song, i))}</span></i>`).join('');
+  el.innerHTML = `
+    <div class="tl-head">
+      <span class="tl-title">Tempo</span>
+      <div class="tl-info" id="tl-info"></div>
+      <button class="circ sm tl-close" onclick="toggleTempoLane()" title="Hide the tempo lane" aria-label="Hide the tempo lane">${ico('x')}</button>
+    </div>
+    <div class="tl-lane" id="tl-lane" data-touch="${touch ? 1 : 0}">
+      <div class="tl-secs" aria-hidden="true">${bands}</div>
+      <svg class="tl-svg" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="tl-bars"/><path class="tl-area"/><path class="tl-line"/></svg>
+      <span class="tl-scale tl-hi" aria-hidden="true"></span><span class="tl-scale tl-lo" aria-hidden="true"></span>
+    </div>`;
+  laneButtons();
+  laneUpdate();
+  laneWire();
+}
+function laneButtons(){
+  const lane = document.getElementById('tl-lane');
+  lane.querySelectorAll('.tl-pt').forEach(b => b.remove());
+  lane.insertAdjacentHTML('beforeend', '<button type="button" class="tl-pt tl-start" data-k="start"><span></span></button>'
+    + tempoPoints(currentSong()).map((pt, k) => `<button type="button" class="tl-pt" data-k="${k}"><span></span></button>`).join(''));
+}
+// put everything where the data says, without rebuilding (keeps a drag going)
+function laneUpdate(){
+  const song = currentSong(), lane = document.getElementById('tl-lane');
+  if(!song || !lane) return;
+  const tm = tempoMap(song), pts = tm.pts;
+  const r = laneRange || laneRangeFor(song, pts);
+  const X = g => g / tm.total16 * 1000, Y = b => 8 + (r.hi - b) / (r.hi - r.lo) * 84;
+  let d = `M0 ${Y(song.bpm || 120)}`, prev = song.bpm || 120;
+  pts.forEach(pt => { d += pt.ramp ? ` L${X(pt.g)} ${Y(pt.bpm)}` : ` L${X(pt.g)} ${Y(prev)} L${X(pt.g)} ${Y(pt.bpm)}`; prev = pt.bpm; });
+  d += ` L1000 ${Y(prev)}`;
+  lane.querySelector('.tl-line').setAttribute('d', d);
+  lane.querySelector('.tl-area').setAttribute('d', d + ' L1000 100 L0 100 Z');
+  lane.querySelector('.tl-bars').setAttribute('d', laneGrid(song, tm).filter(b => b.bar).map(b => `M${X(b.g)} 94 V100`).join(''));
+  lane.querySelector('.tl-hi').textContent = r.hi;
+  lane.querySelector('.tl-lo').textContent = r.lo;
+  const els = lane.querySelectorAll('.tl-pt');
+  const place = (el, g, b, label, sel) => {
+    el.style.left = X(g) / 10 + '%'; el.style.top = Y(b) + '%';
+    el.classList.toggle('sel', sel);
+    el.classList.toggle('low', Y(b) < 30);
+    el.firstElementChild.textContent = fmtBpm(b);
+    el.setAttribute('aria-label', label);
+  };
+  place(els[0], 0, song.bpm || 120, 'Start tempo, ' + fmtBpm(song.bpm || 120) + ' BPM', laneSel === 'start');
+  pts.forEach((pt, k) => {
+    const el = els[k + 1]; if(!el) return;
+    el.classList.toggle('ramp', pt.ramp);
+    place(el, pt.g, pt.bpm, `${fmtBpm(pt.bpm)} BPM, ${pt.ramp ? 'ramps' : 'jumps'} at ${laneWhere(song, tm, pt.g).label}`, laneSel === pt.p);
+  });
+  laneInfo(song, tm);
+}
+// the line above the lane: a hint, or the picked point's details
+function laneInfo(song, tm){
+  const box = document.getElementById('tl-info'); if(!box) return;
+  const pt = laneSel && laneSel !== 'start' ? tm.pts.find(x => x.p === laneSel) : null;
+  const key = laneSel === 'start' ? 'start' : pt ? 'pt' : 'none';
+  if(box.dataset.key !== key){
+    box.dataset.key = key;
+    const touch = matchMedia('(pointer:coarse)').matches;
+    box.innerHTML = key === 'none'
+      ? `<span class="tl-hint">${touch ? 'Tap' : 'Click'} the lane to add a tempo change. Drag a point to move it.</span>`
+      : `<span class="tl-where" id="tl-where"></span>
+         <label class="tl-bpm"><input type="number" id="tl-bpm" min="${TEMPO_MIN}" max="${TEMPO_MAX}" step="1" inputmode="decimal" aria-label="Tempo in BPM"><span class="abbr">BPM</span></label>
+         ${key === 'pt' ? `<div class="tl-seg" role="group" aria-label="How the tempo gets there">
+           <button type="button" data-ramp="0" title="The tempo changes right on this beat">Jump</button>
+           <button type="button" data-ramp="1" title="The tempo moves evenly to this point from the one before">Ramp</button>
+         </div>
+         <button type="button" class="rect quiet tl-del" title="Remove this tempo change (Delete)">${ico('trash')}Remove</button>` : ''}`;
+    const inp = box.querySelector('#tl-bpm');
+    if(inp){
+      inp.addEventListener('change', () => laneSetBpm(parseFloat(inp.value)));
+      inp.addEventListener('keydown', e => { e.stopPropagation(); if(e.key === 'Enter') inp.blur(); });
+    }
+    box.querySelectorAll('[data-ramp]').forEach(b => b.onclick = () => laneSetRamp(b.dataset.ramp === '1'));
+    const del = box.querySelector('.tl-del'); if(del) del.onclick = () => laneRemove();
+  }
+  if(key === 'none') return;
+  const bpm = key === 'start' ? (song.bpm || 120) : pt.bpm;
+  document.getElementById('tl-where').textContent = key === 'start' ? 'Start of the song' : laneWhere(song, tm, pt.g).label;
+  const inp = document.getElementById('tl-bpm');
+  if(document.activeElement !== inp) inp.value = fmtBpm(bpm);
+  box.querySelectorAll('[data-ramp]').forEach(b => { const on = (b.dataset.ramp === '1') === !!(pt && pt.ramp); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+}
+function laneCommit(){ laneRange = null; window.save(); renderTempoLane(); if(document.getElementById('perf-overlay').classList.contains('active')) return; }
+function laneSetBpm(v){
+  const song = currentSong(); if(!song || !isFinite(v)) { laneUpdate(); return; }
+  v = Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, Math.round(v * 10) / 10));
+  if(laneSel === 'start'){ song.bpm = v; document.getElementById('bpm-input').value = v; }
+  else if(laneSel) laneSel.bpm = v;
+  laneCommit();
+}
+function laneSetRamp(on){ if(laneSel && laneSel !== 'start'){ laneSel.ramp = on; laneCommit(); } }
+function laneRemove(){
+  const song = currentSong(); if(!song || !laneSel || laneSel === 'start') return;
+  song.tempo = (song.tempo || []).filter(p => p !== laneSel);
+  laneSel = null;
+  laneCommit();
+  const lane = document.getElementById('tl-lane'); if(lane) lane.querySelector('.tl-start').focus();
+}
+function lanePick(sel, focus){
+  laneSel = sel; laneUpdate();
+  if(focus){
+    const song = currentSong(), k = sel === 'start' ? -1 : tempoPoints(song).findIndex(pt => pt.p === sel);
+    const el = document.querySelectorAll('#tl-lane .tl-pt')[k + 1]; if(el) el.focus();
+  }
+}
+// move a point to song position g (snapped already) and tempo b, keeping it between its neighbours
+function laneMove(p, g, b){
+  const song = currentSong(), tm = tempoMap(song);
+  const pts = tm.pts, k = pts.findIndex(pt => pt.p === p);
+  const lo = k > 0 ? pts[k - 1].g : 0, hi = k < pts.length - 1 ? pts[k + 1].g : tm.total16;
+  if(g != null && g > lo && g < hi){ const w = laneWhere(song, tm, g); p.sec = song.sections[w.i].id; p.at16 = w.at16; }
+  if(b != null) p.bpm = Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, b));
+}
+function laneWire(){
+  const lane = document.getElementById('tl-lane'), song = currentSong();
+  const tm0 = tempoMap(song), grid = laneGrid(song, tm0);
+  const fromX = (x, rect, fine) => {
+    const g = Math.max(0, Math.min(tm0.total16, (x - rect.left) / rect.width * tm0.total16));
+    if(fine) return Math.round(g);
+    let best = grid[0].g; for(const c of grid) if(Math.abs(c.g - g) < Math.abs(best - g)) best = c.g;
+    return best;
+  };
+  const fromY = (y, rect) => { const r = laneRange || laneRangeFor(song, tm0.pts); return Math.round(r.hi - ((y - rect.top) / rect.height * 100 - 8) / 84 * (r.hi - r.lo)); };
+  const drag = (e, p, fresh) => {          // p: a stored point, or 'start'; fresh: just added
+    const rect = lane.getBoundingClientRect();
+    laneRange = laneRange || laneRangeFor(song, tempoPoints(song));
+    try{ lane.setPointerCapture(e.pointerId); }catch(_){}
+    let moved = false;
+    const x0 = e.clientX, y0 = e.clientY;
+    const move = ev => {
+      if(!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 3 && !fresh) return;
+      moved = true;
+      if(p === 'start'){ song.bpm = Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, fromY(ev.clientY, rect))); document.getElementById('bpm-input').value = song.bpm; }
+      else laneMove(p, fromX(ev.clientX, rect, ev.altKey), fromY(ev.clientY, rect));
+      laneUpdate();
+    };
+    const up = () => {
+      lane.removeEventListener('pointermove', move); lane.removeEventListener('pointerup', up); lane.removeEventListener('pointercancel', up);
+      if(moved || fresh) laneCommit(); else laneRange = null;
+      lanePick(p, true);
+    };
+    lane.addEventListener('pointermove', move); lane.addEventListener('pointerup', up); lane.addEventListener('pointercancel', up);
+    return () => moved;
+  };
+  const add = (x, y) => {
+    const rect = lane.getBoundingClientRect(), g = fromX(x, rect, false);
+    if(g <= 0 || g >= tm0.total16 || tm0.pts.some(pt => Math.abs(pt.g - g) < 1e-6)) return null;
+    const w = laneWhere(song, tm0, g);
+    const p = { sec:song.sections[w.i].id, at16:w.at16, bpm:Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, fromY(y, rect))), ramp:false };
+    song.tempo = [...(Array.isArray(song.tempo) ? song.tempo : []), p];
+    laneSel = p;
+    return p;
+  };
+  lane.addEventListener('pointerdown', e => {
+    if(e.button) return;
+    const ptEl = e.target.closest('.tl-pt');
+    if(ptEl){
+      e.preventDefault();
+      const k = ptEl.dataset.k, p = k === 'start' ? 'start' : tempoPoints(song)[+k].p, now = performance.now();
+      if(p !== 'start' && laneLastDown.p === p && now - laneLastDown.t < 400){ laneLastDown = {}; laneSel = p; laneRemove(); return; }   // double-click removes it
+      laneLastDown = { p, t:now };
+      laneSel = p; laneUpdate();
+      drag(e, p);
+      return;
+    }
+    if(e.pointerType === 'mouse'){
+      e.preventDefault();
+      const p = add(e.clientX, e.clientY); if(!p) return;
+      laneButtons();                       // the new point needs its own button
+      laneUpdate();
+      drag(e, p, true);                    // keep the mouse down to place it exactly
+      return;
+    }
+    // touch: a tap adds a point; a swipe is left to scroll the page
+    const x0 = e.clientX, y0 = e.clientY, t0 = performance.now();
+    lane.addEventListener('pointerup', ev => {
+      if(Math.hypot(ev.clientX - x0, ev.clientY - y0) < 10 && performance.now() - t0 < 600 && add(x0, y0)){ laneCommit(); lanePick(laneSel, false); }
+    }, { once:true });
+  });
+  lane.addEventListener('contextmenu', e => {
+    const ptEl = e.target.closest('.tl-pt:not(.tl-start)'); if(!ptEl) return;
+    e.preventDefault();
+    const p = tempoPoints(song)[+ptEl.dataset.k].p; lanePick(p);
+    showCtx(e.clientX, e.clientY, [
+      { id:'j', icon:p.ramp ? '' : 'check', label:'Jump here', run:() => laneSetRamp(false) },
+      { id:'r', icon:p.ramp ? 'check' : '', label:'Ramp here from the point before', run:() => laneSetRamp(true) },
+      '---',
+      { id:'d', icon:'trash', label:'Remove', key:'Del', danger:true, run:() => laneRemove() }]);
+  });
+  // keyboard: ↑ ↓ change the tempo (Shift: by 10), ← → move a beat (Shift: a bar), Delete removes
+  lane.addEventListener('keydown', e => {
+    const ptEl = e.target.closest('.tl-pt'); if(!ptEl) return;
+    const k = ptEl.dataset.k, p = k === 'start' ? 'start' : tempoPoints(song)[+k].p;
+    const step = e.shiftKey ? 10 : 1;
+    if(e.key === 'ArrowUp' || e.key === 'ArrowDown'){
+      e.preventDefault(); e.stopPropagation();
+      laneSel = p; const cur = p === 'start' ? song.bpm : p.bpm, v = cur + (e.key === 'ArrowUp' ? step : -step);
+      if(p === 'start'){ song.bpm = Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, v)); document.getElementById('bpm-input').value = song.bpm; } else laneMove(p, null, v);
+      laneUpdate(); clearTimeout(laneKeyTimer); laneKeyTimer = setTimeout(() => window.save(), 500);
+    } else if((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && p !== 'start'){
+      e.preventDefault(); e.stopPropagation();
+      laneSel = p;
+      const tm = tempoMap(song), g = tm.pts.find(pt => pt.p === p).g, dir = e.key === 'ArrowLeft' ? -1 : 1;
+      const cands = laneGrid(song, tm).filter(c => !e.shiftKey || c.bar).map(c => c.g).filter(c => dir < 0 ? c < g - 1e-6 : c > g + 1e-6);
+      if(cands.length) laneMove(p, dir < 0 ? cands[cands.length - 1] : cands[0], null);
+      laneUpdate(); clearTimeout(laneKeyTimer); laneKeyTimer = setTimeout(() => window.save(), 500);
+    } else if((e.key === 'Delete' || e.key === 'Backspace') && p !== 'start'){
+      e.preventDefault(); e.stopPropagation(); laneSel = p; laneRemove();
+    } else if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault(); e.stopPropagation(); lanePick(p); const inp = document.getElementById('tl-bpm'); if(inp){ inp.focus(); inp.select(); }
+    } else if(e.key === 'Escape'){ e.stopPropagation(); lanePick(null); ptEl.blur(); }
+    else e.stopPropagation();              // letters here aren't section shortcuts
+  });
+  lane.addEventListener('focusin', e => { const ptEl = e.target.closest('.tl-pt'); if(ptEl){ const k = ptEl.dataset.k; laneSel = k === 'start' ? 'start' : tempoPoints(song)[+k].p; laneUpdate(); } });
+}
+let laneKeyTimer = null, laneLastDown = {};
 
 // ─── HELPERS ───
 // Change a section's bars while keeping each fill in the bar it belongs to. Every fill is held by
@@ -5994,16 +6931,16 @@ function fillLaneSeek(i, pos16){
   const song = currentSong(), sec = song && song.sections[i];
   if(!sec) return;
   if(!edAvailable()){ showToast(song.audio ? 'Re-load the audio file first' : 'Add a track to move through it', 'error'); return; }
-  const total16 = secTotal16(song, sec);
+  const tm = tempoMap(song), a = tm.time(tm.G[i]), dur = tm.time(tm.G[i + 1]) - a;
   let t;
   if(sec.time != null && playheadMode() === 'cue'){
     const next = song.sections.filter(s => s.time != null && s.time > sec.time).sort((a, b) => a.time - b.time)[0];
-    const end = next ? next.time : (songEndAfter(song, sec.time) || sec.time + secMs(song, sec) * sec.repeats / 1000);
-    t = sec.time + (pos16 / total16) * (end - sec.time);
+    const end = next ? next.time : (songEndAfter(song, sec.time) || sec.time + dur);
+    t = sec.time + (tm.time(tm.G[i] + pos16) - a) * (end - sec.time) / dur;
   } else {
     const start = sectionTrackTime(song, i);
     if(start == null){ showToast('Tap a cue first — T on the first downbeat', 'error'); return; }
-    t = start + pos16 * msPer16(song) / 1000;
+    t = start + tm.time(tm.G[i] + pos16) - a;
   }
   edNudgeTarget = null;                     // a fresh position, not part of an arrow-key run
   const wasPlaying = edPlaying();
@@ -6253,6 +7190,8 @@ document.addEventListener('keydown', e => {
   else if(e.key === 'ArrowUp'){ e.preventDefault(); if(!e.repeat) perfStep(-1); }
   else if(e.key === 'ArrowDown'){ e.preventDefault(); if(!e.repeat) perfStep(1); }
   else if(e.key === 'f' || e.key === 'F'){ if(!e.repeat){ e.preventDefault(); window.toggleFullscreen(); } }
+  else if(perfSet && (e.key === 'n' || e.key === 'N')){ if(!e.repeat){ e.preventDefault(); window.perfSetNext(); } }
+  else if(perfSet && (e.key === 'p' || e.key === 'P')){ if(!e.repeat){ e.preventDefault(); window.perfSetPrev(); } }
   else if(e.key === 'Escape'){ hideCtx(); if(fullscreenOn()) return; window.stopPerf(); }
 });
 
@@ -6704,6 +7643,7 @@ function renderShortcuts(){
     row('Volume down / up', K('[', ']')) +
     row('Mute / unmute track', K('⇧', '+', 'M')) +
     row('Full screen', K('F')) +
+    row('Next / previous song in a set', K('N', 'P')) +
     row('Play with count-in', K('Space')) +
     row('Jump to section or fill', gesture('click row or fill')) +
     row('Exit', K('Esc')));
