@@ -1795,6 +1795,16 @@ kbd{font-family:var(--mono)}
 #tp-play.loading{animation:tp-wait 1s ease-in-out infinite alternate}
 @keyframes tp-wait{to{opacity:.45}}
 @media (prefers-reduced-motion:reduce){ #tp-play.loading{animation:none;opacity:.6} }
+/* Phones: keep the playing section clear of the controls at the bottom, and on short screens
+   (iPhone SE and the like) set it a little smaller so the fills fit above them */
+@media (max-width:820px){ #perf-overlay:not(.list) .tp-row.now{padding-bottom:calc(132px + env(safe-area-inset-bottom))} }
+@media (max-width:820px) and (max-height:740px){
+  #perf-overlay:not(.list) .tp-row.now .tp-num{font-size:min(30vw,15vh)}
+  #perf-overlay:not(.list) .tp-row.now .tp-unit{font-size:min(21vw,10.5vh)}
+  #perf-overlay:not(.list) .tp-row.now .tp-name{font-size:min(12.5vw,6.4vh)}
+  #perf-overlay:not(.list) .tp-row.now .tp-notes{font-size:min(6vw,3.2vh)}
+  #perf-overlay:not(.list) .tp-row.now .tp-fills{padding-top:2vh}
+}
 </style>
 <script>if(document.documentElement.dataset.design === 'paper') document.getElementById('css-original').remove();</script>
 </head>

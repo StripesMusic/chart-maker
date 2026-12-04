@@ -2592,5 +2592,5 @@ sup{line-height:0;position:relative;vertical-align:baseline;top:-.5em}
 body::after{content:'';position:fixed;inset:0;z-index:10000;pointer-events:none;background:var(--stock),var(--crumple) 0 0/1300px;mix-blend-mode:soft-light;opacity:.8}
 @media (prefers-reduced-transparency:reduce){ body::after{display:none} }
 /* ink on the coloured sheets: a touch thin, so the paper's creases show through it */
-#perf-overlay .tp-row.now .tp-blk > *,#perf-overlay .tp-list:not(:has(.now)) > .tp-row.ahead .tp-blk > *,#perf-overlay .tp-row .tp-blk .tp-num,#view-editor .lg-name,.song-row .tile-art{mix-blend-mode:multiply}
+#perf-overlay .tp-row.now .tp-blk > *,#perf-overlay .tp-list:not(:has(.now)) > .tp-row.ahead .tp-blk > *,#perf-overlay .tp-row .tp-blk .tp-num{mix-blend-mode:multiply}
 #perf-overlay .tp-row.now .tp-blk > *,#perf-overlay .tp-list:not(:has(.now)) > .tp-row.ahead .tp-blk > *{opacity:.9}
