@@ -4972,14 +4972,22 @@ function seekAudioTo(t){
 }
 // YouTube's clock arrives in uneven steps. Run our own between its reports and ease towards
 // them, so beats and highlights move evenly.
-let clkT = 0, clkAt = 0;
+let clkT = 0, clkAt = 0, rawLast = -1, rawAt = 0;
+// A frame is drawn now but reaches the screen on the next refresh or two, so show the beat
+// that will be sounding by then.
+const SCREEN_LEAD = 0.03;
 function perfClock(){
   if(countIn) return countIn.target;
   const raw = getAudioTime(), now = performance.now(), dt = (now - clkAt) / 1000;
   clkAt = now;
-  if(!isAudioPlaying() || dt > 0.5) return clkT = raw;
-  const guess = clkT + dt, off = raw - guess;
-  return clkT = Math.abs(off) > 0.25 ? raw : Math.max(clkT, guess + off * Math.min(1, dt * 4));
+  if(raw !== rawLast){ rawLast = raw; rawAt = now; }
+  if(!isAudioPlaying()) return clkT = raw;
+  // Players report the time in steps. Carry it forward from the moment it last changed,
+  // so the count never sits behind the music between reports.
+  const est = raw + Math.min(0.5, (now - rawAt) / 1000) + SCREEN_LEAD;
+  if(dt > 0.5 || Math.abs(est - clkT) > 0.25) return clkT = est;
+  const guess = clkT + dt;
+  return clkT = Math.max(clkT, guess + (est - guess) * Math.min(1, dt * 8));
 }
 function onPerfYtState(e){
   if(e.data === 1){

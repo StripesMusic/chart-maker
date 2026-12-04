@@ -2546,3 +2546,34 @@ sup{line-height:0;position:relative;vertical-align:baseline;top:-.5em}
   #perf-overlay :is(.tp-row.now,.tp-list:not(:has(.now)) > .tp-row.ahead) .tp-boxes{gap:6px 0}
   #perf-overlay :is(.tp-row.now,.tp-list:not(:has(.now)) > .tp-row.ahead):has(.tp-boxes i:nth-child(17)) .tp-fill.past{display:none}
 }
+
+/* ══════════ PERFORMING, POLISHED ══════════ */
+/* section names in the plain face: they're read at a glance on stage */
+#perf-overlay .tp-name,#perf-overlay .tp-nn{font-family:var(--font)}
+
+@media (min-width:821px) and (min-height:561px){
+  /* "of 8" sits on the big number's baseline: both centred, then the small one dropped by the
+     gap between their baselines (Atkinson's baseline is .334em below the middle of its line) */
+  #perf-overlay :is(.tp-row.now,.tp-list:not(:has(.now)) > .tp-row.ahead) .tp-blk .tp-unit{align-self:center;margin:0 !important;translate:0 calc(.334 * (min(78cqh,28cqw) - min(26cqh,9cqw)))}
+}
+
+/* the bar you're on: a scrap of the highlight paper, torn like the big sheet, laid on fast */
+#perf-overlay .tp-boxes i.at::after{inset:-11px -2px !important;top:-11px !important;
+  background:url(lip-t.webp) var(--r1,0) 0/800px 24px repeat-x,url(lip-b.webp) var(--r2,340px) 100%/800px 24px repeat-x,var(--crumple) -40px -30px/500px,var(--hl) !important;
+  -webkit-mask:url(rip-t.webp) var(--r1,0) 0/800px 24px repeat-x,url(rip-b.webp) var(--r2,340px) 100%/800px 24px repeat-x,linear-gradient(#000,#000) 0 23px/100% calc(100% - 46px) no-repeat !important;
+  mask:url(rip-t.webp) var(--r1,0) 0/800px 24px repeat-x,url(rip-b.webp) var(--r2,340px) 100%/800px 24px repeat-x,linear-gradient(#000,#000) 0 23px/100% calc(100% - 46px) no-repeat !important;
+  animation:swipeOn .09s cubic-bezier(.2,.8,.3,1)}
+#perf-overlay .tp-boxes i:nth-child(4n+2){--r1:-410px;--r2:-90px}#perf-overlay .tp-boxes i:nth-child(4n+3){--r1:-730px;--r2:210px}#perf-overlay .tp-boxes i:nth-child(4n+4){--r1:-180px;--r2:-560px}
+
+/* upcoming sections each sit on their own torn scrap of the dark sheet (the side list on bigger screens) */
+@media (min-width:821px) and (min-height:561px){
+#perf-overlay :is(.tp-list:has(.now) > .tp-row:not(.now),.tp-list:not(:has(.now)) > .tp-row:not(.ahead)){position:relative;isolation:isolate;overflow:visible;border-top:0 !important;background:none;padding:20px 16px 20px 10px !important;margin-top:6px}
+#perf-overlay :is(.tp-list:has(.now) > .tp-row:not(.now),.tp-list:not(:has(.now)) > .tp-row:not(.ahead))::before{content:'';position:absolute;inset:-2px 0;z-index:-1;pointer-events:none;
+  background:url(lip-t.webp) var(--r1,0) 0/1200px 36px repeat-x,url(lip-b.webp) var(--r2,340px) 100%/1200px 36px repeat-x,var(--stock),var(--crumple) var(--px,0) var(--py,0)/1000px,var(--sheet);
+  -webkit-mask:url(rip-t.webp) var(--r1,0) 0/1200px 36px repeat-x,url(rip-b.webp) var(--r2,340px) 100%/1200px 36px repeat-x,linear-gradient(#000,#000) 0 35px/100% calc(100% - 70px) no-repeat;
+  mask:url(rip-t.webp) var(--r1,0) 0/1200px 36px repeat-x,url(rip-b.webp) var(--r2,340px) 100%/1200px 36px repeat-x,linear-gradient(#000,#000) 0 35px/100% calc(100% - 70px) no-repeat}
+#perf-overlay :is(.tp-list:has(.now) > .tp-row:not(.now),.tp-list:not(:has(.now)) > .tp-row:not(.ahead))::after{content:'';position:absolute;inset:1px -3px -7px 3px;z-index:-2;opacity:.55;pointer-events:none;background:#0c0c0b;
+  -webkit-mask:url(rip-t.webp) var(--r1,0) 0/1200px 36px repeat-x,url(rip-b.webp) var(--r2,340px) 100%/1200px 36px repeat-x,linear-gradient(#000,#000) 0 35px/100% calc(100% - 70px) no-repeat;
+  mask:url(rip-t.webp) var(--r1,0) 0/1200px 36px repeat-x,url(rip-b.webp) var(--r2,340px) 100%/1200px 36px repeat-x,linear-gradient(#000,#000) 0 35px/100% calc(100% - 70px) no-repeat}
+}
+#perf-overlay .tp-list > .tp-row:nth-child(4n+2){--r1:-410px;--r2:-90px;--px:-300px;--py:-120px}#perf-overlay .tp-list > .tp-row:nth-child(4n+3){--r1:-730px;--r2:210px;--px:-520px;--py:-40px}#perf-overlay .tp-list > .tp-row:nth-child(4n+4){--r1:-180px;--r2:-560px;--px:-140px;--py:-260px}
